@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PM SHRI Telangana Model School & Jr College Pegadapally - Admin Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 14px;
+      color: #f8fafc;
+      background: radial-gradient(circle at top left, #4c1d95 0%, #1e1b4b 38%, #0f172a 75%, #064e3b 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Vibrant Rangoli Mandalas & Floating Art */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .rangoli-corner {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      opacity: 0.22;
+      animation: spinSlow 48s linear infinite;
+    }
+    .rangoli-tl { top: -115px; left: -115px; }
+    .rangoli-br { bottom: -115px; right: -115px; animation-direction: reverse; }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .container { position: relative; z-index: 2; max-width: 1200px; margin: auto; }
+    .hidden { display: none !important; }
+        .rainbow-box {
+      position: relative;
+      background: rgba(15, 23, 42, 0.93);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), 0 0 28px rgba(236, 72, 153, 0.22);
+    }
+    .rainbow-box::before {
+      content: "";
+      position: absolute;
+      inset: -2.5px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #f43f5e, #f59e0b, #10b981, #38bdf8, #a855f7, #ec4899);
+      z-index: -1;
+    }
+
+    .school-header {
+      text-align: center;
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.18), rgba(245, 158, 11, 0.18), rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      margin-bottom: 14px;
+    }
+    .school-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .school-title {
+      margin: 0;
+      font-size: clamp(17px, 3.2vw, 25px);
+      line-height: 1.25;
+      background: linear-gradient(90deg, #fde047, #fb7185, #38bdf8, #34d399, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+    .welcome-sub { margin: 5px 0 0; font-size: 13.5px; color: #fef08a; font-weight: 700; }
+
+    .rangoli-divider {
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      margin: 10px 0 16px;
+      background: repeating-linear-gradient(
+        90deg,
+        #f43f5e 0px, #f43f5e 14px,
+        #f59e0b 14px, #f59e0b 28px,
+        #10b981 28px, #10b981 42px,
+        #38bdf8 42px, #38bdf8 56px,
+        #c084fc 56px, #c084fc 70px
+      );
+    }
+
+    .login-wrapper { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; min-height: 88vh; }
+    .login-card { padding: 28px; width: 100%; max-width: 480px; text-align: center; }
+
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #cbd5e1;
+      border: 1.5px solid #475569;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #2563eb);
+      color: #fff;
+      border-color: #fde047;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.45);
+    }
+
+    .panel { padding: 20px; margin-bottom: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    label { display: block; font-size: 12.5px; color: #e2e8f0; margin-bottom: 4px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1.5px solid #475569;
+      background: rgba(15, 23, 42, 0.95);
+      color: #fff;
+      margin-bottom: 11px;
+      font-size: 14px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #f472b6; }
+      button {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 13.5px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.blue { background: linear-gradient(135deg, #2563eb, #0284c7); }
+    button.purple { background: linear-gradient(135deg, #9333ea, #ec4899); }
+    button.amber { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    button.danger { background: linear-gradient(135deg, #e11d48, #dc2626); }
+    button.slate { background: #334155; }
+
+    .stat-card {
+      background: rgba(15, 23, 42, 0.9);
+      padding: 14px;
+      border-radius: 14px;
+      text-align: center;
+      border: 1.5px solid #334155;
+      border-top-width: 4px;
+    }
+    .stat-card.st-total { border-top-color: #38bdf8; }
+    .stat-card.st-active { border-top-color: #fbbf24; }
+    .stat-card.st-clean { border-top-color: #10b981; }
+    .stat-card.st-cheat { border-top-color: #f43f5e; }
+    .stat-card span { font-size: 11px; color: #cbd5e1; text-transform: uppercase; font-weight: 800; }
+    .stat-card h2 { margin: 5px 0 0; font-size: 28px; }
+
+    /* Topper Leaderboard Box */
+    .topper-panel {
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.35), rgba(49, 46, 129, 0.5));
+      border: 1.5px solid #fbbf24;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .topper-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .topper-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid #475569;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .topper-card.rank-1 { border-color: #fde047; box-shadow: 0 0 14px rgba(253, 224, 71, 0.25); }
+    .topper-card.rank-2 { border-color: #cbd5e1; }
+    .topper-card.rank-3 { border-color: #fdba74; }
+    .rank-medal { font-size: 26px; flex-shrink: 0; }
+
+    /* Published Exams Overview Grid */
+    .pub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .pub-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .pub-card.is-live { border-color: #10b981; }
+
+    /* Draft Question Cards & Diagram Preview */
+    .q-preview {
+      background: rgba(15, 23, 42, 0.92);
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border-left: 5px solid #f472b6;
+      border: 1px solid #334155;
+    }
+    .draft-diagram-box {
+      background: #020617;
+      border: 1.5px solid #38bdf8;
+      border-radius: 10px;
+      padding: 8px;
+      margin: 8px 0;
+      text-align: center;
+    }
+    .draft-diagram-box img, .draft-diagram-box svg { max-width: 100%; max-height: 180px; border-radius: 6px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 1.5px solid #475569;
+    }
+    .toggle-row input { width: auto; margin: 0; transform: scale(1.25); accent-color: #ec4899; }
+
+    table { width: 100%; border-collapse: collapse; background: rgba(15, 23, 42, 0.92); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #1e293b; font-size: 13.5px; }
+    th { background: linear-gradient(90deg, #1e1b4b, #311042); color: #fde047; text-transform: uppercase; font-size: 11.5px; }
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800; display: inline-block; }
+    .badge-active { background: #1d4ed8; color: #dbeafe; }
+    .badge-clean { background: #15803d; color: #dcfce7; }
+    .badge-cheat { background: #b91c1c; color: #fee2e2; }
+    .live-pill { background: linear-gradient(90deg, #059669, #10b981); color: #fff; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+    .offline-pill { background: #334155; color: #cbd5e1; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+  </style>
+</head>
+  <body>
+
+  <!-- VIBRANT RANGOLI MANDALAS -->
+  <div class="bg-decor">
+    <svg class="rangoli-corner rangoli-tl" viewBox="0 0 200 200">
+      <g transform="translate(100,100)">
+        <circle r="92" fill="none" stroke="#f43f5e" stroke-width="3" stroke-dasharray="8 6"/>
+        <circle r="74" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="12 6"/>
+        <circle r="54" fill="none" stroke="#10b981" stroke-width="3"/>
+        <polygon points="0,-88 22,-22 88,0 22,22 0,88 -22,22 -88,0 -22,-22" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <circle r="18" fill="#fbbf24"/>
+      </g>
+    </svg>
+    <svg class="rangoli-corner rangoli-br" viewBox="0 0 200 200">
+      <g transform="translate(100,100)">
+        <circle r="92" fill="none" stroke="#a855f7" stroke-width="3" stroke-dasharray="10 5"/>
+        <circle r="72" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 6"/>
+        <polygon points="0,-85 25,-25 85,0 25,25 0,85 -25,25 -85,0 -25,-25" fill="none" stroke="#fb7185" stroke-width="2.5"/>
+        <circle r="16" fill="#ec4899"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ADMIN LOGIN SCREEN -->
+  <div id="login-screen" class="login-wrapper">
+    <div class="login-card rainbow-box">
+      <div class="school-header" style="margin-bottom:14px;">
+        <span class="school-badge">✨ Faculty & Admin Portal ✨</span>
+        <h1 class="school-title" style="font-size:19px;">PM SHRI TELANGANA MODEL SCHOOL AND JR COLLEGE PEGADAPALLY</h1>
+        <p class="welcome-sub">🙏 Admin Panel Welcomes You</p>
+      </div>
+      <p style="color:#cbd5e1; font-size:13px; margin-bottom:16px;">Sign in to manage all 8 Champions subjects, diagrams, flash notices & toppers</p>
+      <input type="password" id="admin-pass-input" placeholder="Enter Admin Password" />
+      <button id="login-btn" class="purple" style="width:100%; padding:13px; font-size:15px;">🔓 Unlock Admin Control Center</button>
+      <p id="login-error" style="color:#fda4af; font-size:13px; margin-top:10px; font-weight:700;"></p>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN DASHBOARD -->
+  <div id="dashboard-screen" class="container hidden">
+    <div class="school-header">
+      <span class="school-badge">🌟 Official Examination Control Center 🌟</span>
+      <h1 class="school-title">PM SHRI TELANGANA MODEL SCHOOL AND JR COLLEGE PEGADAPALLY</h1>
+      <p class="welcome-sub">🙏 Admin Panel Welcomes You • 8-Subject Champions Studio (MPC • BiPC • English • తెలుగు వ్యాకరణం)</p>
+    </div>
+
+    <div class="top-bar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="live-tab">📊 Live Marks & Toppers</button>
+        <button class="tab-btn" data-tab="published-tab">📡 Published Exams (<span id="nav-live-count">0</span>/8)</button>
+        <button class="tab-btn" data-tab="builder-tab">🎨 Create Exam & Diagrams</button>
+        <button class="tab-btn" data-tab="notice-tab">📢 Flash Notice Ticker</button>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button id="export-btn" class="blue">📥 CSV</button>
+        <button id="clear-btn" class="danger">🗑️ Clear Logs</button>
+        <button id="logout-btn" class="slate">🔒 Lock</button>
+      </div>
+    </div>
+
+    <div class="rangoli-divider"></div>
+        <!-- TAB 1: LIVE STUDENT MARKS, LOGS & TOPPER LEADERBOARD -->
+    <div id="live-tab" class="panel rainbow-box">
+      <div class="grid-4">
+        <div class="stat-card st-total"><span>Total Entries</span><h2 id="stat-total" style="color:#38bdf8;">0</h2></div>
+        <div class="stat-card st-active"><span>Writing Now</span><h2 id="stat-active" style="color:#fbbf24;">0</h2></div>
+        <div class="stat-card st-clean"><span>Completed Clean</span><h2 id="stat-clean" style="color:#34d399;">0</h2></div>
+        <div class="stat-card st-cheat"><span>Violations Flagged</span><h2 id="stat-cheat" style="color:#fb7185;">0</h2></div>
+      </div>
+
+      <!-- TOPPER LEADERBOARD PANEL -->
+      <div class="topper-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="margin:0; color:#fde047;">🏆 Topper Students Leaderboard (Ranked by Marks)</h3>
+          <select id="topper-filter" style="width:220px; margin:0; border-color:#fbbf24;">
+            <option value="OVERALL">🏆 Overall Grand Total</option>
+            <option value="MPC">📐 MPC Stream (Maths/Phy/Chem)</option>
+            <option value="BiPC">🧬 BiPC Stream (Bot/Zoo/Phy/Chem)</option>
+            <option value="Maths-A">Maths-A Toppers</option>
+            <option value="Maths-B">Maths-B Toppers</option>
+            <option value="Physics">Physics Toppers</option>
+            <option value="Chemistry">Chemistry Toppers</option>
+            <option value="Botany">Botany Toppers</option>
+            <option value="Zoology">Zoology Toppers</option>
+            <option value="English">English Grammar Toppers</option>
+            <option value="Telugu">తెలుగు వ్యాకరణం Toppers</option>
+          </select>
+        </div>
+        <div class="topper-grid" id="topper-grid">
+          <p style="color:#cbd5e1; font-size:13px; margin:6px 0 0;">Waiting for student submissions to rank toppers...</p>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+        <h3 style="margin:0; color:#38bdf8;">📋 Automatic Student Attendance & Marks Log</h3>
+        <select id="filter-subject" style="width:220px; margin:0; border-color:#38bdf8;">
+          <option value="ALL">All 8 Subjects</option>
+          <option value="Maths-A">📐 Maths-A</option>
+          <option value="Maths-B">📈 Maths-B</option>
+          <option value="Physics">⚛️ Physics</option>
+          <option value="Chemistry">🧪 Chemistry</option>
+          <option value="Botany">🌿 Botany</option>
+          <option value="Zoology">🦁 Zoology</option>
+          <option value="English">📚 English Grammar</option>
+          <option value="Telugu">🪷 తెలుగు వ్యాకరణం</option>
+        </select>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Class</th>
+              <th>Subjects Attempted</th>
+              <th>Total Marks</th>
+              <th>Status</th>
+              <th>Live Activity / Proctoring Log</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <tr><td colspan="7" style="text-align:center; color:#cbd5e1;">Waiting for students to join...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: PUBLISHED EXAMS OVERVIEW -->
+    <div id="published-tab" class="panel rainbow-box hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0; color:#fde047;">📡 Currently Published Exams Overview</h2>
+          <p id="published-summary-line" style="margin:4px 0 0; font-size:13.5px; color:#34d399; font-weight:700;">Checking live exams...</p>
+        </div>
+        <button type="button" id="unpublish-all-btn" class="danger">🛑 Close All Live Exams</button>
+      </div>
+      <div class="pub-grid" id="published-cards-grid"></div>
+    </div>
+        <!-- TAB 3: EXAM BUILDER WITH DIAGRAMS & 8-SUBJECT GENERATORS -->
+    <div id="builder-tab" class="panel rainbow-box hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 style="margin:0; color:#fde047;">Configure & Release Subject Exam</h2>
+        <div id="subject-live-badge" class="offline-pill">Status: Not Published</div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Select Champion Subject (8 Subjects)</label>
+          <select id="exam-subject" style="border-color:#f472b6;">
+            <option value="Maths-A">📐 Maths-A (Intermediate / JEE)</option>
+            <option value="Maths-B">📈 Maths-B (Intermediate / JEE)</option>
+            <option value="Physics">⚛️ Physics (Intermediate / JEE / NEET)</option>
+            <option value="Chemistry">🧪 Chemistry (Intermediate / JEE / NEET)</option>
+            <option value="Botany">🌿 Botany (Intermediate / NEET)</option>
+            <option value="Zoology">🦁 Zoology (Intermediate / NEET)</option>
+            <option value="English">📚 English Grammar & Usage</option>
+            <option value="Telugu">🪷 తెలుగు వ్యాకరణం (Telugu Grammar)</option>
+          </select>
+        </div>
+        <div>
+          <label>Exam Mode (Proctored vs Self-Practice)</label>
+          <select id="exam-mode-select" style="border-color:#38bdf8;">
+            <option value="PROCTORED">🛡️ AI-Proctored Exam Mode (Camera + Fullscreen)</option>
+            <option value="PRACTICE">📖 Self-Practice Mode (No Camera Required)</option>
+          </select>
+        </div>
+        <div>
+          <label>Marks Per Correct Answer (+)</label>
+          <input type="number" id="marks-per-q" value="4" min="0.5" step="0.5" />
+        </div>
+        <div>
+          <label>Negative Marks Per Wrong Answer (-)</label>
+          <input type="number" id="neg-marks-per-q" value="1" min="0" step="0.25" />
+        </div>
+        <div>
+          <label>Exam Duration (Minutes)</label>
+          <input type="number" id="exam-duration" value="15" min="1" />
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <input type="checkbox" id="ai-explain-toggle" checked />
+        <label for="ai-explain-toggle" style="margin:0; cursor:pointer;">
+          Show Answer Explanations to Students after submission
+        </label>
+      </div>
+
+      <!-- 1-CLICK BUILT-IN GENERATOR (INTERMEDIATE / JEE / NEET + DIAGRAMS) -->
+      <div style="background: linear-gradient(135deg, rgba(6, 78, 59, 0.55), rgba(15, 23, 42, 0.92)); padding:16px; border-radius:14px; border:1.5px solid #10b981; margin-bottom:16px;">
+        <h3 style="color:#34d399; margin-bottom:6px;">✨ 1-Click Built-In Question Bank (No API Key Needed)</h3>
+        <p style="font-size:12.5px; color:#e2e8f0; margin-top:0; margin-bottom:10px;">
+          Includes Intermediate, JEE & NEET questions with labeled scientific diagrams for <strong>Zoology, Botany, Chemistry, Physics, Maths</strong> & pure Unicode <strong>తెలుగు వ్యాకరణం</strong>.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select id="builtin-mix" style="width:215px; margin:0; border-color:#34d399;">
+            <option value="MIXED">Mixed (Diagram + Text Qs)</option>
+            <option value="DIAGRAM">Diagram Questions Only</option>
+            <option value="TEXT">Text Questions Only</option>
+          </select>
+          <select id="builtin-count" style="width:140px; margin:0; border-color:#34d399;">
+            <option value="5">5 Questions</option>
+            <option value="10">10 Questions</option>
+          </select>
+          <button type="button" id="builtin-gen-btn">⚡ Generate Questions</button>
+          <span id="builtin-status" style="font-size:12.5px; color:#6ee7b7; font-weight:700;"></span>
+        </div>
+      </div>
+
+      <!-- OPTIONAL GEMINI AI GENERATOR -->
+      <details style="margin-bottom:16px; background: linear-gradient(135deg, rgba(88, 28, 135, 0.45), rgba(15, 23, 42, 0.92)); padding:14px; border-radius:14px; border:1.5px solid #c084fc;">
+        <summary style="cursor:pointer; font-weight:800; color:#e879f9; font-size:14.5px;">🤖 Optional: AI Generator with Gemini API Key (All 8 Subjects + SVG Diagrams)</summary>
+        <div style="margin-top:12px;">
+          <div class="grid-2">
+            <div>
+              <label>Gemini API Key</label>
+              <input type="password" id="gemini-key" placeholder="Paste Google AI Studio API Key" />
+            </div>
+            <div>
+              <label>Chapter / Topic Name</label>
+              <input type="text" id="ai-topic" placeholder="e.g., Human Heart, Chloroplast, సంధులు, Thermodynamics" />
+            </div>
+            <div>
+              <label>Exam Standard</label>
+              <select id="ai-difficulty">
+                <option value="Intermediate Board + JEE/NEET Level">Intermediate + JEE / NEET Level</option>
+                <option value="NEET Medical Entrance Level">NEET Medical Level (BiPC)</option>
+                <option value="JEE Main Engineering Level">JEE Main Level (MPC)</option>
+              </select>
+            </div>
+            <div>
+              <label>Number of Questions</label>
+              <input type="number" id="ai-count" value="5" min="1" max="20" />
+            </div>
+          </div>
+          <div class="toggle-row" style="margin-bottom:10px;">
+            <input type="checkbox" id="ai-diagram-toggle" checked />
+            <label for="ai-diagram-toggle" style="margin:0; cursor:pointer;">Include labeled SVG diagrams where helpful</label>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" id="ai-gen-btn" class="purple">✨ Generate AI Questions</button>
+            <span id="ai-gen-status" style="font-size:12.5px; color:#f0abfc; font-weight:700;"></span>
+          </div>
+        </div>
+      </details>
+
+      <!-- MANUAL QUESTION ADDER WITH DIAGRAM IMAGE UPLOAD -->
+      <details style="margin-bottom:16px; background: rgba(15, 23, 42, 0.9); padding:14px; border-radius:12px; border:1.5px solid #38bdf8;">
+        <summary style="cursor:pointer; font-weight:800; color:#7dd3fc; font-size:14.5px;">➕ Add Custom Question Manually (With Diagram Image Upload)</summary>
+        <div style="margin-top:12px;">
+          <label>🖼️ Upload Diagram Image (Optional — PNG, JPG, WEBP)</label>
+          <input type="file" id="m-diagram-file" accept="image/*" style="padding:8px;" />
+          <div id="m-diagram-preview-wrap" class="hidden" style="margin-bottom:10px; text-align:center; background:#020617; padding:10px; border-radius:10px; border:1px solid #38bdf8;">
+            <img id="m-diagram-preview-img" src="" style="max-height:170px; max-width:100%; border-radius:8px;" />
+            <div style="margin-top:6px;">
+              <button type="button" id="m-clear-diagram-btn" class="danger" style="padding:4px 10px; font-size:11.5px;">Remove Diagram</button>
+            </div>
+          </div>
+
+          <label>Question Text</label>
+          <input type="text" id="m-q" placeholder="Type your question (e.g., Identify part X shown in the diagram above)..." />
+          <div class="grid-2">
+            <input type="text" id="m-opt0" placeholder="Option A" />
+            <input type="text" id="m-opt1" placeholder="Option B" />
+            <input type="text" id="m-opt2" placeholder="Option C" />
+            <input type="text" id="m-opt3" placeholder="Option D" />
+          </div>
+          <div class="grid-2">
+            <div>
+              <label>Correct Option</label>
+              <select id="m-ans">
+                <option value="0">Option A</option>
+                <option value="1">Option B</option>
+                <option value="2">Option C</option>
+                <option value="3">Option D</option>
+              </select>
+            </div>
+            <div>
+              <label>Explanation</label>
+              <input type="text" id="m-exp" placeholder="Explain why this option is correct" />
+            </div>
+          </div>
+          <button type="button" id="add-manual-btn" class="blue">Add Question to List</button>
+        </div>
+      </details>
+
+      <!-- DRAFT VERIFICATION LIST -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; color:#f472b6;">🔍 Verify Questions & Diagrams Before Publishing (<span id="q-count">0</span>)</h3>
+        <button type="button" id="clear-drafts-btn" class="slate" style="padding:6px 12px; font-size:12px;">Clear List</button>
+      </div>
+      <div id="draft-list"></div>
+
+      <div class="toggle-row" style="margin-top:12px;">
+        <input type="checkbox" id="auto-broadcast-toggle" checked />
+        <label for="auto-broadcast-toggle" style="margin:0; cursor:pointer;">
+          📢 Automatically update the Live Flash Notice on Student Portal when publishing
+        </label>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+        <button type="button" id="publish-exam-btn" style="flex:2; padding:14px; font-size:15.5px; background: linear-gradient(135deg, #10b981, #059669, #0284c7);">
+          🚀 Publish & Release Exam Live
+        </button>
+        <button type="button" id="unpublish-exam-btn" class="danger" style="flex:1; padding:14px; font-size:14.5px;">
+          🛑 Close Subject
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 4: LIVE FLASH NOTICE BROADCASTER -->
+    <div id="notice-tab" class="panel rainbow-box hidden">
+      <h2 style="color:#fde047; margin-bottom:6px;">📢 Broadcast Live Flash Notice to Students</h2>
+      <p style="font-size:13px; color:#cbd5e1; margin-top:0; margin-bottom:14px;">
+        Any notice you publish here immediately appears as a glowing ticker banner at the top of the Student Portal.
+      </p>
+
+      <label>Flash Notice Message</label>
+      <textarea id="notice-input" rows="3" placeholder="e.g., 📢 Botany, Zoology & Telugu Grammar Exams are now LIVE! Attempt today to earn your Merit Certificate."></textarea>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button type="button" class="slate" style="font-size:12px;" onclick="document.getElementById('notice-input').value='📢 New Intermediate, JEE & NEET Practice Quizzes are now LIVE across all 8 subjects! Attempt now!'">Preset: All 8 Live</button>
+        <button type="button" class="slate" style="font-size:12px;" onclick="document.getElementById('notice-input').value='🧬 BiPC Special: Botany & Zoology Diagram Quizzes are LIVE! Test your NEET readiness today.'">Preset: BiPC Diagram Test</button>
+        <button type="button" class="slate" style="font-size:12px;" onclick="document.getElementById('notice-input').value='🪷 తెలుగు వ్యాకరణం & English Grammar Quizzes are LIVE! Earn your Merit Certificate today.'">Preset: Languages Live</button>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="save-notice-btn" class="amber" style="flex:2;">📢 Broadcast Flash Notice Live</button>
+        <button type="button" id="hide-notice-btn" class="danger" style="flex:1;">🚫 Hide Notice</button>
+      </div>
+      <p id="notice-status-msg" style="color:#34d399; font-size:13px; font-weight:700; margin-top:10px;"></p>
+    </div>
+  </div>
+      <script type="module">
+    import { db, playSound } from "./firebase-config.js";
+    import { ref, set, onValue, remove, get } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    const ADMIN_PASSWORD = "admin123";
+    const ALL_SUBJECTS = ["Maths-A", "Maths-B", "Physics", "Chemistry", "Botany", "Zoology", "English", "Telugu"];
+    const SUBJECT_LABELS = {
+      "Maths-A": "📐 Maths-A",
+      "Maths-B": "📈 Maths-B",
+      "Physics": "⚛️ Physics",
+      "Chemistry": "🧪 Chemistry",
+      "Botany": "🌿 Botany",
+      "Zoology": "🦁 Zoology",
+      "English": "📚 English Grammar",
+      "Telugu": "🪷 తెలుగు వ్యాకరణం"
+    };
+
+    function sanitizePlainText(str) {
+      if (!str || typeof str !== "string") return "";
+      let s = str.replace(/\$\$/g, "").replace(/\$/g, "");
+      s = s.replace(/\\text\{([^}]*)\}/g, "$1");
+      s = s.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "($1/$2)");
+      s = s.replace(/\\sqrt\{([^}]*)\}/g, "√($1)").replace(/\\sqrt/g, "√");
+      s = s.replace(/\\theta/g, "θ").replace(/\\pi/g, "π").replace(/\\rightarrow|\\to/g, "→");
+      s = s.replace(/\\[a-zA-Z]+/g, " ").replace(/[{}]/g, "");
+      return s.replace(/\s+/g, " ").trim();
+    }
+
+    function sanitizeQuestionObj(item) {
+      return {
+        q: sanitizePlainText(item.q),
+        options: (item.options || []).map(o => sanitizePlainText(o)),
+        answer: Number(item.answer) || 0,
+        explanation: sanitizePlainText(item.explanation || ""),
+        diagram: item.diagram || ""
+      };
+    }
+
+    // Admin Auth
+    const loginScreen = document.getElementById("login-screen");
+    const dashboardScreen = document.getElementById("dashboard-screen");
+    const passInput = document.getElementById("admin-pass-input");
+
+    function unlockDashboard() {
+      sessionStorage.setItem("admin_unlocked", "true");
+      loginScreen.classList.add("hidden");
+      dashboardScreen.classList.remove("hidden");
+      loadSubjectDraft();
+    }
+
+    if (sessionStorage.getItem("admin_unlocked") === "true") unlockDashboard();
+
+    document.getElementById("login-btn").addEventListener("click", () => {
+      playSound("click");
+      if (passInput.value === ADMIN_PASSWORD) {
+        playSound("submit");
+        unlockDashboard();
+      } else {
+        playSound("alert");
+        document.getElementById("login-error").textContent = "Incorrect password.";
+      }
+    });
+
+    passInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") document.getElementById("login-btn").click();
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      sessionStorage.removeItem("admin_unlocked");
+      location.reload();
+    });
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      ["live-tab", "published-tab", "builder-tab", "notice-tab"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== tabId);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playSound("click");
+        switchTab(btn.dataset.tab);
+      });
+    });
+        // Crisp Self-Contained Labeled Scientific SVG Diagrams (Zero External Storage Required)
+    const SVG_DIAGRAMS = {
+      heart: `<svg viewBox="0 0 320 200" width="300" height="185">
+        <rect width="320" height="200" rx="12" fill="#0f172a"/>
+        <ellipse cx="160" cy="105" rx="75" ry="68" fill="rgba(244,63,94,0.25)" stroke="#fb7185" stroke-width="3"/>
+        <line x1="160" y1="40" x2="160" y2="170" stroke="#fde047" stroke-width="3"/>
+        <line x1="88" y1="100" x2="232" y2="100" stroke="#fde047" stroke-width="3"/>
+        <text x="115" y="82" fill="#38bdf8" font-size="13" font-weight="bold">RA</text>
+        <text x="188" y="82" fill="#f472b6" font-size="13" font-weight="bold">LA</text>
+        <text x="112" y="135" fill="#34d399" font-size="13" font-weight="bold">RV</text>
+        <text x="186" y="135" fill="#fde047" font-size="14" font-weight="bold">Part X</text>
+        <text x="82" y="24" fill="#e2e8f0" font-size="12" font-weight="bold">Human Heart Chambers (Anterior View)</text>
+      </svg>`,
+
+      nephron: `<svg viewBox="0 0 320 200" width="300" height="185">
+        <rect width="320" height="200" rx="12" fill="#0f172a"/>
+        <path d="M85,55 C55,55 55,105 85,105" fill="none" stroke="#38bdf8" stroke-width="5"/>
+        <circle cx="88" cy="80" r="14" fill="rgba(244,63,94,0.45)" stroke="#fb7185" stroke-width="2.5"/>
+        <path d="M85,105 L140,105 L140,165 Q155,180 170,165 L170,95 L235,95 L235,175" fill="none" stroke="#34d399" stroke-width="4"/>
+        <text x="30" y="42" fill="#fde047" font-size="12" font-weight="bold">Structure A (Cup)</text>
+        <text x="122" y="188" fill="#7dd3fc" font-size="12" font-weight="bold">Loop of Henle</text>
+        <text x="205" y="82" fill="#f472b6" font-size="12" font-weight="bold">Collecting Duct</text>
+      </svg>`,
+
+      chloroplast: `<svg viewBox="0 0 320 200" width="300" height="185">
+        <rect width="320" height="200" rx="12" fill="#0f172a"/>
+        <ellipse cx="160" cy="105" rx="120" ry="62" fill="rgba(16,185,129,0.2)" stroke="#34d399" stroke-width="3.5"/>
+        <ellipse cx="160" cy="105" rx="110" ry="52" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <g fill="#10b981" stroke="#fde047" stroke-width="1.5">
+          <rect x="95" y="80" width="32" height="10" rx="4"/>
+          <rect x="95" y="93" width="32" height="10" rx="4"/>
+          <rect x="95" y="106" width="32" height="10" rx="4"/>
+          <rect x="185" y="85" width="32" height="10" rx="4"/>
+          <rect x="185" y="98" width="32" height="10" rx="4"/>
+        </g>
+        <line x1="127" y1="98" x2="185" y2="98" stroke="#fde047" stroke-width="2.5"/>
+        <text x="86" y="70" fill="#fde047" font-size="12" font-weight="bold">Stack X (Grana)</text>
+        <text x="135" y="142" fill="#7dd3fc" font-size="12" font-weight="bold">Fluid Matrix (Stroma)</text>
+      </svg>`,
+
+      stomata: `<svg viewBox="0 0 320 200" width="300" height="185">
+        <rect width="320" height="200" rx="12" fill="#0f172a"/>
+        <path d="M150,45 Q105,100 150,155 Q135,100 150,45 Z" fill="#10b981" stroke="#fde047" stroke-width="2.5"/>
+        <path d="M170,45 Q215,100 170,155 Q185,100 170,45 Z" fill="#10b981" stroke="#fde047" stroke-width="2.5"/>
+        <ellipse cx="160" cy="100" rx="9" ry="38" fill="#020617" stroke="#38bdf8" stroke-width="2"/>
+        <text x="45" y="95" fill="#86efac" font-size="12" font-weight="bold">Bean Cell Y</text>
+        <text x="198" y="105" fill="#7dd3fc" font-size="12" font-weight="bold">Central Pore</text>
+      </svg>`,
+
+      benzene: `<svg viewBox="0 0 320 200" width="300" height="185">
+        <rect width="320" height="200" rx="12" fill="#0f172a"/>
+        <polygon points="160,42 212,72 212,132 160,162 108,132 108,72" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" stroke-width="3.5"/>
+        <circle cx="160" cy="102" r="32" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <line x1="160" y1="42" x2="160" y2="18" stroke="#f472b6" stroke-width="3"/>
+        <text x="148" y="15" fill="#f472b6" font-size="14" font-weight="bold">-OH</text>
+        <text x="72" y="185" fill="#e2e8f0" font-size="12" font-weight="bold">Identify Aromatic Compound Above</text>
+      </svg>`,
+
+      circuit: `<svg viewBox="0 0 320 200" width="300" height="185">
+        <rect width="320" height="200" rx="12" fill="#0f172a"/>
+        <rect x="65" y="45" width="190" height="110" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        <rect x="120" y="35" width="75" height="20" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+        <text x="143" y="49" fill="#fde047" font-size="12" font-weight="bold">6 Ω</text>
+        <rect x="120" y="145" width="75" height="20" fill="#1e293b" stroke="#34d399" stroke-width="2.5"/>
+        <text x="135" y="159" fill="#6ee7b7" font-size="12" font-weight="bold">12 V DC</text>
+        <text x="102" y="104" fill="#f472b6" font-size="13" font-weight="bold">Find Current I = ?</text>
+      </svg>`,
+
+      triangle: `<svg viewBox="0 0 320 200" width="300" height="185">
+        <rect width="320" height="200" rx="12" fill="#0f172a"/>
+        <polygon points="85,155 235,155 85,50" fill="rgba(244,63,94,0.2)" stroke="#fb7185" stroke-width="3.5"/>
+        <rect x="85" y="139" width="16" height="16" fill="none" stroke="#fde047" stroke-width="2"/>
+        <text x="52" y="108" fill="#38bdf8" font-size="14" font-weight="bold">3</text>
+        <text x="155" y="176" fill="#34d399" font-size="14" font-weight="bold">4</text>
+        <text x="165" y="96" fill="#fde047" font-size="14" font-weight="bold">5</text>
+        <text x="195" y="147" fill="#f472b6" font-size="14" font-weight="bold">θ</text>
+      </svg>`
+    };
+         const BUILTIN_BANKS = {
+      "Zoology": [
+        {
+          q: "In the human heart diagram above, which chamber labeled 'Part X' pumps oxygenated blood into the systemic aorta?",
+          options: ["Right Atrium", "Right Ventricle", "Left Ventricle", "Left Atrium"],
+          answer: 2,
+          diagram: SVG_DIAGRAMS.heart,
+          explanation: "The Left Ventricle (Part X) has the thickest muscular wall and pumps oxygenated blood to the entire body via the aorta."
+        },
+        {
+          q: "Identify 'Structure A' in the nephron diagram above that surrounds the glomerulus for ultrafiltration:",
+          options: ["Bowman's Capsule", "Loop of Henle", "Collecting Duct", "Distal Convoluted Tubule"],
+          answer: 0,
+          diagram: SVG_DIAGRAMS.nephron,
+          explanation: "Bowman's capsule is the double-walled cup-like structure enclosing the glomerulus."
+        },
+        {
+          q: "Which cranial nerve in humans is responsible for both hearing and equilibrium (balance)?",
+          options: ["Optic nerve", "Vagus nerve", "Vestibulocochlear (Auditory) nerve", "Olfactory nerve"],
+          answer: 2,
+          explanation: "The 8th cranial nerve (Vestibulocochlear nerve) transmits sound and balance signals from the inner ear to the brain."
+        },
+        {
+          q: "During muscle contraction (Sliding Filament Theory), which band shortens while the A-band retains its length?",
+          options: ["I-band (Isotropic band)", "M-line", "Z-disc thickness", "Myosin filament"],
+          answer: 0,
+          explanation: "Actin filaments slide inward over myosin, shortening the I-band and H-zone while the A-band length remains unchanged."
+        },
+        {
+          q: "Which antibody class is most abundant in human colostrum and provides passive immunity to newborns?",
+          options: ["IgE", "IgA", "IgM", "IgD"],
+          answer: 1,
+          explanation: "Secretory IgA is abundant in mother's colostrum and protects the infant's mucosal surfaces."
+        }
+      ],
+
+      "Botany": [
+        {
+          q: "In the chloroplast diagram above, light-dependent reactions (photophosphorylation) occur inside 'Stack X'. What is Stack X?",
+          options: ["Grana (Thylakoid stacks)", "Stroma lamellae", "Outer membrane", "Ribosome"],
+          answer: 0,
+          diagram: SVG_DIAGRAMS.chloroplast,
+          explanation: "Grana are stacks of thylakoids containing chlorophyll where ATP and NADPH are synthesized during light reactions."
+        },
+        {
+          q: "In the stomatal apparatus diagram above, 'Bean Cell Y' regulates the opening and closing of the stomatal pore. Name Bean Cell Y:",
+          options: ["Subsidiary cell", "Guard cell", "Companion cell", "Mesophyll cell"],
+          answer: 1,
+          diagram: SVG_DIAGRAMS.stomata,
+          explanation: "Guard cells control stomatal opening and closing through changes in their turgor pressure."
+        },
+        {
+          q: "In C4 plants like maize and sugarcane, the primary CO₂ acceptor in mesophyll cells is:",
+          options: ["RuBP (5-carbon)", "PEP (Phosphoenolpyruvate, 3-carbon)", "Oxaloacetic acid", "Pyruvic acid"],
+          answer: 1,
+          explanation: "In the Hatch-Slack (C4) pathway, PEP carboxylase fixes CO₂ with PEP to form 4-carbon oxaloacetic acid."
+        },
+        {
+          q: "Which plant hormone promotes apical dominance and is widely used to induce rooting in stem cuttings?",
+          options: ["Gibberellin", "Cytokinin", "Auxin (IAA / IBA)", "Abscisic acid"],
+          answer: 2,
+          explanation: "Auxins like IAA and IBA stimulate adventitious root initiation in stem cuttings and maintain apical dominance."
+        },
+        {
+          q: "Double fertilization, resulting in a diploid zygote and triploid primary endosperm nucleus (PEN), is unique to:",
+          options: ["Bryophytes", "Pteridophytes", "Gymnosperms", "Angiosperms"],
+          answer: 3,
+          explanation: "Double fertilization (syngamy + triple fusion) is a hallmark characteristic of flowering plants (Angiosperms)."
+        }
+      ],
+
+      "Telugu": [
+        {
+          q: "'రామాలయం' అనే పదం ఏ సంధికి ఉదాహరణ?",
+          options: ["గుణ సంధి", "సవర్ణదీర్ఘ సంధి", "వృద్ధి సంధి", "యణాదేశ సంధి"],
+          answer: 1,
+          explanation: "రామ + ఆలయం = రామాలయం. అ, ఇ, ఉ, ఋ లకు సవర్ణములైన అచ్చులు పరమైనప్పుడు వాటి దీర్ఘము ఏకాదేశమగును (సవర్ణదీర్ఘ సంధి)."
+        },
+        {
+          q: "'తల్లిదండ్రులు' అనే పదం ఏ సమాసమునకు చెందినది?",
+          options: ["ద్విగు సమాసం", "ద్వంద్వ సమాసం", "తత్పురుష సమాసం", "బహువ్రీహి సమాసం"],
+          answer: 1,
+          explanation: "తల్లియును తండ్రియును — రెండు నామవాచక పదాలకు ప్రాధాన్యం ఉన్న సమాసం కనుక ఇది ద్వంద్వ సమాసం."
+        },
+        {
+          q: "'ముక్కంటి' అనే పదం ఏ సమాసము?",
+          options: ["ద్విగు సమాసం", "బహువ్రీహి సమాసం", "కర్మధారయ సమాసం", "అవ్యయీభావ సమాసం"],
+          answer: 1,
+          explanation: "మూడు కన్నులు కలవాడు (శివుడు) — అన్యపదార్థ ప్రధానమైన సమాసం కనుక ఇది బహువ్రీహి సమాసం."
+        },
+        {
+          q: "'ఆమె ముఖం చంద్రబింబం వలె అందంగా ఉంది' — ఇందులోని అలంకారం ఏది?",
+          options: ["రూపక అలంకారం", "ఉపమాలంకారం", "ఉత్ప్రేక్ష అలంకారం", "అతిశయోక్తి అలంకారం"],
+          answer: 1,
+          explanation: "'వలె' అనే ఉపమావాచకం ఉపయోగించి ఉపమేయమైన ముఖాన్ని ఉపమానమైన చంద్రబింబంతో పోల్చారు కనుక ఇది ఉపమాలంకారం."
+        },
+        {
+          q: "ఉత్పలమాల పద్య పాదంలోని గణాల వరుస క్రమం ఏది?",
+          options: ["భ, ర, న, భ, భ, ర, వ", "న, జ, భ, జ, జ, జ, ర", "మ, స, జ, స, త, త, గ", "స, భ, ర, న, మ, య, వ"],
+          answer: 0,
+          explanation: "ఉత్పలమాల వృత్త పద్యంలో ప్రతి పాదానికి 'భ, ర, న, భ, భ, ర, వ' అనే గణాలు మరియు 20 అక్షరాలు ఉంటాయి."
+        },
+        {
+          q: "'అగ్ని' అనే పదానికి సరైన పర్యాయపదాలు ఏవి?",
+          options: ["జలధి, సముద్రం", "అనలం, పావకుడు", "గగనం, అంబరం", "వసుధ, ధరణి"],
+          answer: 1,
+          explanation: "అనలం, పావకుడు, వహ్ని, హుతాశనుడు మొదలైనవి 'అగ్ని' పదానికి పర్యాయపదాలు."
+        },
+        {
+          q: "'విద్యార్థి' అనే పదాన్ని విడదీసి సంధి పేరు గుర్తించండి:",
+          options: ["విద్య + అర్థి (సవర్ణదీర్ఘ సంధి)", "విద్యా + అర్థి (గుణ సంధి)", "విద్య + ఆర్థి (వృద్ధి సంధి)", "విది + అర్థి (ఇత్వ సంధి)"],
+          answer: 0,
+          explanation: "విద్య + అర్థి = విద్యార్థి. అకారమునకు అకారము పరమై దీర్ఘము వచ్చింది కనుక ఇది సవర్ణదీర్ఘ సంధి."
+        }
+      ],
+          "Chemistry": [
+        {
+          q: "Identify the aromatic organic compound shown in the structural diagram above:",
+          options: ["Aniline", "Phenol", "Benzaldehyde", "Toluene"],
+          answer: 1,
+          diagram: SVG_DIAGRAMS.benzene,
+          explanation: "A hydroxyl group (-OH) directly attached to a benzene ring forms Phenol (C₆H₅OH)."
+        },
+        {
+          q: "What is the hybridization of carbon atoms in ethyne (acetylene) gas?",
+          options: ["sp³", "sp²", "sp", "dsp²"],
+          answer: 2,
+          explanation: "Each carbon in ethyne forms two sigma and two pi bonds, resulting in linear sp hybridization."
+        },
+        {
+          q: "What is the oxidation state of Chromium in potassium dichromate (K₂Cr₂O₇)?",
+          options: ["+3", "+5", "+6", "+7"],
+          answer: 2,
+          explanation: "2(+1) + 2(Cr) + 7(-2) = 0 gives Cr = +6."
+        },
+        {
+          q: "Which reagent is used in the Lucas test to distinguish primary, secondary, and tertiary alcohols?",
+          options: ["Anhydrous ZnCl₂ + Conc. HCl", "Alkaline KMnO₄", "Ammoniacal AgNO₃", "Fehling's solution"],
+          answer: 0,
+          explanation: "Lucas reagent (anhydrous ZnCl₂ in concentrated HCl) reacts immediately with tertiary alcohols to form turbidity."
+        }
+      ],
+
+      "Physics": [
+        {
+          q: "In the simple DC circuit diagram above, calculate the electric current I flowing through the 6 Ω resistor:",
+          options: ["0.5 A", "2.0 A", "6.0 A", "72.0 A"],
+          answer: 1,
+          diagram: SVG_DIAGRAMS.circuit,
+          explanation: "By Ohm's Law, I = V / R = 12 V / 6 Ω = 2.0 A."
+        },
+        {
+          q: "What is the escape velocity from the surface of the Earth approximately?",
+          options: ["7.9 km/s", "9.8 km/s", "11.2 km/s", "3.0 × 10⁸ m/s"],
+          answer: 2,
+          explanation: "The minimum speed needed to escape Earth's gravity without propulsion is 11.2 km/s."
+        },
+        {
+          q: "Which wave phenomenon proves that light waves are transverse in nature?",
+          options: ["Interference", "Diffraction", "Polarization", "Reflection"],
+          answer: 2,
+          explanation: "Only transverse waves can undergo polarization."
+        },
+        {
+          q: "What is the SI unit of magnetic flux?",
+          options: ["Tesla", "Weber", "Henry", "Gauss"],
+          answer: 1,
+          explanation: "Magnetic flux is measured in Weber (Wb)."
+        }
+      ],
+
+      "Maths-A": [
+        {
+          q: "From the right-angled triangle diagram above, what is the value of sin θ + cos θ?",
+          options: ["7/5", "3/4", "4/3", "1"],
+          answer: 0,
+          diagram: SVG_DIAGRAMS.triangle,
+          explanation: "sin θ = Opposite/Hypotenuse = 3/5 and cos θ = Adjacent/Hypotenuse = 4/5. Sum = 3/5 + 4/5 = 7/5."
+        },
+        {
+          q: "What is the exact value of sin 30° + cos 60°?",
+          options: ["0", "1/2", "1", "√3"],
+          answer: 2,
+          explanation: "sin 30° = 1/2 and cos 60° = 1/2, so 1/2 + 1/2 = 1."
+        },
+        {
+          q: "What is the modulus of the complex number z = 3 + 4i?",
+          options: ["5", "7", "12", "25"],
+          answer: 0,
+          explanation: "Modulus = √(3² + 4²) = √25 = 5."
+        },
+        {
+          q: "If A is a 3 by 3 matrix with determinant 5, what is the determinant of 2A?",
+          options: ["10", "20", "40", "80"],
+          answer: 2,
+          explanation: "det(2A) = 2³ × det(A) = 8 × 5 = 40."
+        }
+      ],
+
+      "Maths-B": [
+        {
+          q: "Using the triangle diagram above, what is the value of tan θ × sec θ?",
+          options: ["15/16", "12/20", "3/5", "4/5"],
+          answer: 0,
+          diagram: SVG_DIAGRAMS.triangle,
+          explanation: "tan θ = 3/4 and sec θ = 5/4. Multiplying gives (3/4) × (5/4) = 15/16."
+        },
+        {
+          q: "What is the limit of (sin 5x) / x as x approaches 0?",
+          options: ["0", "1", "5", "1/5"],
+          answer: 2,
+          explanation: "Using the standard limit (sin kx)/x → k as x → 0, the answer is 5."
+        },
+        {
+          q: "What is the slope of the straight line 3x + 4y - 12 = 0?",
+          options: ["3/4", "-3/4", "4/3", "-4/3"],
+          answer: 1,
+          explanation: "y = (-3/4)x + 3 gives slope m = -3/4."
+        },
+        {
+          q: "What is the radius of the circle x² + y² - 6x + 8y - 11 = 0?",
+          options: ["4", "5", "6", "36"],
+          answer: 2,
+          explanation: "Radius = √(3² + 4² - (-11)) = √36 = 6."
+        }
+      ],
+
+      "English": [
+        {
+          q: "Choose the correct preposition: She has been studying in this college ___ 2024.",
+          options: ["for", "since", "from", "by"],
+          answer: 1,
+          explanation: "'Since' is used with a specific starting point in time (2024)."
+        },
+        {
+          q: "Identify the correct passive voice form: 'The teacher praised the diligent student.'",
+          options: [
+            "The diligent student is praised by the teacher.",
+            "The diligent student was praised by the teacher.",
+            "The diligent student has been praised by the teacher.",
+            "The diligent student was being praised by the teacher."
+          ],
+          answer: 1,
+          explanation: "Simple past active ('praised') changes to 'was praised' in passive voice."
+        },
+        {
+          q: "Fill in the blank with the right article: He is ___ honest officer.",
+          options: ["a", "an", "the", "no article"],
+          answer: 1,
+          explanation: "'Honest' starts with a silent 'h' and a vowel sound, so 'an' is used."
+        },
+        {
+          q: "Choose the correct verb form: Neither the captain nor the players ___ present.",
+          options: ["was", "were", "is", "has been"],
+          answer: 1,
+          explanation: "With 'neither...nor', the verb agrees with the nearer plural subject ('players')."
+        },
+        {
+          q: "Choose the right question tag: They completed the project on time, ___?",
+          options: ["didn't they", "don't they", "did they", "haven't they"],
+          answer: 0,
+          explanation: "A positive simple past statement takes a negative past question tag ('didn't they')."
+        }
+      ]
+    };
+       // 1-Click Built-In Question Bank Generator (Mixed / Diagram Only / Text Only)
+    document.getElementById("builtin-gen-btn").addEventListener("click", () => {
+      const sub = subjectSelect.value;
+      const mixMode = document.getElementById("builtin-mix").value;
+      const count = parseInt(document.getElementById("builtin-count").value) || 5;
+
+      let pool = [...(BUILTIN_BANKS[sub] || BUILTIN_BANKS["Physics"])];
+      if (mixMode === "DIAGRAM") {
+        const diagOnly = pool.filter(q => q.diagram);
+        if (diagOnly.length) pool = diagOnly;
+      } else if (mixMode === "TEXT") {
+        const textOnly = pool.filter(q => !q.diagram);
+        if (textOnly.length) pool = textOnly;
+      }
+
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      const selected = pool.slice(0, Math.min(count, pool.length)).map(sanitizeQuestionObj);
+      draftQuestions = draftQuestions.concat(selected);
+      renderDrafts();
+      playSound("submit");
+      document.getElementById("builtin-status").textContent = `Added ${selected.length} ${sub} questions!`;
+    });
+
+    // Gemini AI Generator (All 8 Subjects + Telugu Unicode + Optional SVG Diagrams)
+    const geminiInput = document.getElementById("gemini-key");
+    geminiInput.value = localStorage.getItem("gemini_api_key") || "";
+    geminiInput.addEventListener("input", () => localStorage.setItem("gemini_api_key", geminiInput.value.trim()));
+
+    document.getElementById("ai-gen-btn").addEventListener("click", async () => {
+      playSound("click");
+      const apiKey = geminiInput.value.trim();
+      const subject = subjectSelect.value;
+      const topic = document.getElementById("ai-topic").value.trim();
+      const difficulty = document.getElementById("ai-difficulty").value;
+      const count = parseInt(document.getElementById("ai-count").value) || 5;
+      const includeDiagrams = document.getElementById("ai-diagram-toggle").checked;
+      const status = document.getElementById("ai-gen-status");
+      const btn = document.getElementById("ai-gen-btn");
+
+      if (!apiKey) return alert("Paste your Gemini API Key first, or use the 1-Click Built-In Question Bank above.");
+      if (!topic) return alert("Enter a Chapter or Topic name.");
+
+      btn.disabled = true;
+      status.textContent = "Generating questions...";
+
+      let subjectInstruction = "";
+      if (subject === "Telugu") {
+        subjectInstruction = "Write ALL questions, options, and explanations in pure, accurate Telugu Unicode script (తెలుగు వ్యాకరణం — సంధులు, సమాసాలు, అలంకారాలు, ఛందస్సు, పర్యాయపదాలు).";
+      } else if (subject === "English") {
+        subjectInstruction = "Focus on Intermediate English Grammar, Tenses, Articles, Prepositions, Active/Passive Voice, Reported Speech, and Vocabulary.";
+      } else {
+        subjectInstruction = "Create high-yield conceptual and numerical questions matching Intermediate, JEE, and NEET standards.";
+      }
+
+      const diagramInstruction = (includeDiagrams && subject !== "Telugu" && subject !== "English")
+        ? `For 1 or 2 questions where a diagram helps identification, include a clean self-contained inline <svg viewBox="0 0 320 200" width="300" height="185">...</svg> string with dark background #0f172a and bright labeled parts in the "diagram" field; for other questions set "diagram": "".`
+        : `Set "diagram": "" for all items.`;
+
+      const promptText = `Create ${count} multiple-choice questions for Subject: ${subject}, Topic: ${topic}, Level: ${difficulty}.
+${subjectInstruction}
+${diagramInstruction}
+RULES:
+1. NEVER use LaTeX syntax or dollar signs ($). Use clean Unicode symbols (θ, π, √, ², ³, H₂O, →).
+2. Return ONLY a valid raw JSON array (no markdown fences):
+[
+  {
+    "q": "Question text",
+    "options": ["Option A", "Option B", "Option C", "Option D"],
+    "answer": 0,
+    "diagram": "",
+    "explanation": "Clear 1-2 sentence explanation."
+  }
+]`;
+
+      const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+      let success = false;
+      let lastErr = "";
+
+      for (const model of models) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            lastErr = data.error?.message || `HTTP ${res.status}`;
+            continue;
+          }
+          let raw = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          raw = raw.replace(/```json|```/gi, "").trim();
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            const cleaned = parsed.map(sanitizeQuestionObj);
+            draftQuestions = draftQuestions.concat(cleaned);
+            renderDrafts();
+            playSound("submit");
+            status.textContent = `Added ${cleaned.length} questions!`;
+            success = true;
+            break;
+          }
+        } catch (err) {
+          lastErr = err.message;
+        }
+      }
+
+      if (!success) {
+        playSound("alert");
+        status.textContent = `Error: ${lastErr}`;
+      }
+      btn.disabled = false;
+    });
+      // Publish Exam Live
+    document.getElementById("publish-exam-btn").addEventListener("click", async () => {
+      if (!draftQuestions.length) return alert("Add at least 1 question before publishing.");
+      const sub = subjectSelect.value;
+      const proctored = document.getElementById("exam-mode-select").value === "PROCTORED";
+      const marksPerQuestion = parseFloat(document.getElementById("marks-per-q").value) || 1;
+      const negativeMarks = parseFloat(document.getElementById("neg-marks-per-q").value) || 0;
+      const durationSeconds = (parseInt(document.getElementById("exam-duration").value) || 15) * 60;
+      const aiExplanationEnabled = document.getElementById("ai-explain-toggle").checked;
+      const updatedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const cleanQuestions = draftQuestions.map(sanitizeQuestionObj);
+
+      await set(ref(db, "exams/" + sub), {
+        subject: sub,
+        proctored,
+        marksPerQuestion,
+        negativeMarks,
+        durationSeconds,
+        aiExplanationEnabled,
+        questions: cleanQuestions,
+        updatedAt
+      });
+
+      if (document.getElementById("auto-broadcast-toggle").checked) {
+        const noticeMsg = `📢 ${SUBJECT_LABELS[sub]} Exam (${cleanQuestions.length} Qs • ${proctored ? "AI-Proctored" : "Practice Mode"}) is now LIVE! Attempt now!`;
+        await set(ref(db, "school_notice"), { active: true, message: noticeMsg, updatedAt });
+      }
+
+      liveBadge.className = "live-pill";
+      liveBadge.textContent = `LIVE (${cleanQuestions.length} Qs • ${proctored ? "Proctored" : "Practice"})`;
+      playSound("submit");
+      alert(`${SUBJECT_LABELS[sub]} Exam is now LIVE for students!`);
+    });
+
+    document.getElementById("unpublish-exam-btn").addEventListener("click", async () => {
+      const sub = subjectSelect.value;
+      if (confirm(`Close and unpublish ${SUBJECT_LABELS[sub]}?`)) {
+        await remove(ref(db, "exams/" + sub));
+        liveBadge.className = "offline-pill";
+        liveBadge.textContent = "Status: Not Published";
+        playSound("click");
+      }
+    });
+
+    // Live Sync for Published Exams Overview Tab
+    onValue(ref(db, "exams"), (snapshot) => {
+      const exams = snapshot.val() || {};
+      let liveCount = 0;
+      let totalPublishedQs = 0;
+
+      const cardsHTML = ALL_SUBJECTS.map(sub => {
+        const ex = exams[sub];
+        const isLive = Boolean(ex && ex.questions?.length);
+        if (isLive) {
+          liveCount++;
+          totalPublishedQs += ex.questions.length;
+        }
+        const mins = isLive ? Math.round((ex.durationSeconds || 600) / 60) : 0;
+        const modeTxt = isLive ? (ex.proctored === false ? "📖 Self-Practice" : "🛡️ AI-Proctored") : "";
+
+        return `
+          <div class="pub-card ${isLive ? "is-live" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:15px; color:#f8fafc;">${SUBJECT_LABELS[sub]}</strong>
+              <span class="${isLive ? "live-pill" : "offline-pill"}">${isLive ? "LIVE" : "Offline"}</span>
+            </div>
+            ${isLive
+              ? `<p style="margin:4px 0 10px; font-size:12.5px; color:#cbd5e1; line-height:1.45;">
+                  <strong>${ex.questions.length} Questions</strong> • ${mins} Mins • +${ex.marksPerQuestion}/-${ex.negativeMarks || 0}<br>
+                  <span style="color:#fde047;">${modeTxt}</span> • Updated ${ex.updatedAt || ""}
+                </p>`
+              : `<p style="margin:4px 0 10px; font-size:12.5px; color:#94a3b8;">Not currently published for students.</p>`
+            }
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="blue" style="flex:1; padding:7px; font-size:12px;" onclick="window.editSubjectFromOverview('${sub}')">✏️ Edit</button>
+              ${isLive ? `<button type="button" class="danger" style="flex:1; padding:7px; font-size:12px;" onclick="window.quickUnpublish('${sub}')">🛑 Close</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("nav-live-count").textContent = liveCount;
+      document.getElementById("published-summary-line").textContent =
+        `${liveCount} out of 8 Subjects Live Right Now • ${totalPublishedQs} Total Questions Active`;
+      document.getElementById("published-cards-grid").innerHTML = cardsHTML;
+    });
+
+    window.editSubjectFromOverview = (sub) => {
+      playSound("click");
+      subjectSelect.value = sub;
+      loadSubjectDraft();
+      switchTab("builder-tab");
+    };
+
+    window.quickUnpublish = async (sub) => {
+      if (confirm(`Close ${SUBJECT_LABELS[sub]} now?`)) {
+        await remove(ref(db, "exams/" + sub));
+        playSound("click");
+      }
+    };
+
+    document.getElementById("unpublish-all-btn").addEventListener("click", async () => {
+      if (confirm("Close ALL live exams across all 8 subjects?")) {
+        await remove(ref(db, "exams"));
+        playSound("click");
+      }
+    });
+
+    // Flash Notice Broadcaster
+    onValue(ref(db, "school_notice"), (snapshot) => {
+      const data = snapshot.val();
+      if (data && data.message) {
+        document.getElementById("notice-input").value = data.message;
+        document.getElementById("notice-status-msg").textContent = data.active
+          ? `✅ Active on Student Portal (Updated ${data.updatedAt || ""})`
+          : "Notice is currently hidden.";
+      }
+    });
+
+    document.getElementById("save-notice-btn").addEventListener("click", async () => {
+      const message = document.getElementById("notice-input").value.trim();
+      if (!message) return alert("Type a notice message first.");
+      const updatedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      await set(ref(db, "school_notice"), { active: true, message, updatedAt });
+      playSound("submit");
+    });
+
+    document.getElementById("hide-notice-btn").addEventListener("click", async () => {
+      await set(ref(db, "school_notice"), { active: false, message: "" });
+      playSound("click");
+      document.getElementById("notice-status-msg").textContent = "Notice hidden from Student Portal.";
+    });
+     let allRecords = [];
+    const filterSub = document.getElementById("filter-subject");
+    const topperFilter = document.getElementById("topper-filter");
+
+    filterSub.addEventListener("change", renderLiveAndToppers);
+    topperFilter.addEventListener("change", renderLiveAndToppers);
+
+    onValue(ref(db, "exam_sessions"), (snapshot) => {
+      const data = snapshot.val();
+      allRecords = data ? Object.values(data).reverse() : [];
+      renderLiveAndToppers();
+    });
+
+    function computeFilteredTopperScore(rec, mode) {
+      const subScores = rec.subjectScores || {};
+      if (mode === "OVERALL") {
+        return { score: Number(rec.score) || 0, max: Number(rec.maxMarks) || 0 };
+      }
+      if (mode === "MPC") {
+        const mpcSubs = ["Maths-A", "Maths-B", "Physics", "Chemistry"];
+        let s = 0, m = 0;
+        mpcSubs.forEach(k => { if (subScores[k]) { s += subScores[k].score; m += subScores[k].maxMarks; } });
+        return { score: Math.round(s * 100) / 100, max: m };
+      }
+      if (mode === "BiPC") {
+        const bipcSubs = ["Botany", "Zoology", "Physics", "Chemistry"];
+        let s = 0, m = 0;
+        bipcSubs.forEach(k => { if (subScores[k]) { s += subScores[k].score; m += subScores[k].maxMarks; } });
+        return { score: Math.round(s * 100) / 100, max: m };
+      }
+      if (subScores[mode]) {
+        return { score: subScores[mode].score, max: subScores[mode].maxMarks };
+      }
+      if (rec.subject === mode) {
+        return { score: Number(rec.score) || 0, max: Number(rec.maxMarks) || 0 };
+      }
+      return { score: 0, max: 0 };
+    }
+
+    function renderLiveAndToppers() {
+      const tbody = document.getElementById("table-body");
+      const selectedSub = filterSub.value;
+      const filtered = selectedSub === "ALL"
+        ? allRecords
+        : allRecords.filter(r => r.subject?.includes(selectedSub) || r.subjectScores?.[selectedSub]);
+
+      let total = filtered.length, active = 0, clean = 0, cheat = 0;
+      filtered.forEach(r => {
+        if (r.status === "Submitted") clean++;
+        else if (r.status?.includes("Flagged")) cheat++;
+        else active++;
+      });
+
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-active").textContent = active;
+      document.getElementById("stat-clean").textContent = clean;
+      document.getElementById("stat-cheat").textContent = cheat;
+
+      // Render Topper Leaderboard
+      const tMode = topperFilter.value;
+      const ranked = allRecords
+        .map(rec => {
+          const res = computeFilteredTopperScore(rec, tMode);
+          return { ...rec, rankScore: res.score, rankMax: res.max };
+        })
+        .filter(rec => rec.rankMax > 0)
+        .sort((a, b) => b.rankScore - a.rankScore)
+        .slice(0, 6);
+
+      const topperGrid = document.getElementById("topper-grid");
+      if (!ranked.length) {
+        topperGrid.innerHTML = `<p style="color:#cbd5e1; font-size:13px; margin:4px 0 0;">No completed scores in this category yet.</p>`;
+      } else {
+        const medals = ["🥇", "🥈", "🥉", "🏅", "🏅", "🏅"];
+        topperGrid.innerHTML = ranked.map((t, idx) => `
+          <div class="topper-card rank-${idx + 1}">
+            <div class="rank-medal">${medals[idx]}</div>
+            <div>
+              <div style="font-size:11px; color:#fde047; font-weight:800;">RANK #${idx + 1}</div>
+              <strong style="font-size:14.5px; color:#fff;">${t.name}</strong>
+              <div style="font-size:12px; color:#cbd5e1;">${t.class}</div>
+              <div style="font-size:13.5px; color:#34d399; font-weight:900; margin-top:2px;">Marks: ${t.rankScore} / ${t.rankMax}</div>
+            </div>
+          </div>
+        `).join("");
+        }
+             // Render Live Student Attendance & Marks Table
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#cbd5e1;">No student records found yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(row => {
+        let badge = "badge-active";
+        if (row.status === "Submitted") badge = "badge-clean";
+        else if (row.status?.includes("Flagged")) badge = "badge-cheat";
+
+        return `
+          <tr>
+            <td><strong>${row.name}</strong></td>
+            <td>${row.class}</td>
+            <td><strong style="color:#38bdf8;">${row.subject}</strong></td>
+            <td><strong style="color:#34d399;">${row.score} / ${row.maxMarks}</strong></td>
+            <td><span class="badge ${badge}">${row.status}</span></td>
+            <td>${row.reason}</td>
+            <td>${row.submittedAt || row.startedAt}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Export CSV
+    document.getElementById("export-btn").addEventListener("click", () => {
+      playSound("click");
+      if (!allRecords.length) return alert("No records to export.");
+      let csv = "Name,Class,Subjects,TotalMarks,MaxMarks,Status,Log,Time\n";
+      allRecords.forEach(r => {
+        csv += `"${r.name}","${r.class}","${r.subject}",${r.score},${r.maxMarks},"${r.status}","${r.reason}","${r.submittedAt || r.startedAt}"\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "TGMS_Pegadapally_Toppers_and_Results.csv";
+      a.click();
+    });
+
+    // Clear Logs
+    document.getElementById("clear-btn").addEventListener("click", async () => {
+      if (confirm("Delete all student logs and topper records permanently?")) {
+        await remove(ref(db, "exam_sessions"));
+        playSound("click");
+      }
+    });
+       </script>
+</body>
+</html>
+
