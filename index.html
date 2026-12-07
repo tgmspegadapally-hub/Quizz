@@ -1,0 +1,2757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TGMS Exam" />
+  <link rel="manifest" href="./manifest-student.json" />
+  <title>PM SHRI Telangana Model School & Jr College Pegadapally - Student Exam Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      color: #f8fafc;
+      background: radial-gradient(circle at top left, #4c1d95 0%, #1e1b4b 38%, #0f172a 75%, #064e3b 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+      /* Vibrant Rangoli Mandalas & Floating STEM / Language Art */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .rangoli-corner {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      opacity: 0.24;
+      animation: spinSlow 48s linear infinite;
+    }
+    .rangoli-tl { top: -115px; left: -115px; }
+    .rangoli-br { bottom: -115px; right: -115px; animation-direction: reverse; }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .stem-float {
+      position: absolute;
+      opacity: 0.26;
+      animation: floatBob 6.5s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.25));
+    }
+    @keyframes floatBob {
+      from { transform: translateY(0px) rotate(-4deg); }
+      to { transform: translateY(-15px) rotate(6deg); }
+    }
+
+    /* Main Glass Card with Luminous Rangoli Gradient Border */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(16px);
+      padding: 18px 16px;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 780px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(236, 72, 153, 0.25);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -2.5px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #f43f5e, #f59e0b, #10b981, #38bdf8, #a855f7, #ec4899);
+      z-index: -1;
+    }
+    /* Ceremonial School Header */
+    .school-header {
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(245, 158, 11, 0.16), rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      margin-bottom: 12px;
+    }
+    .school-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #f59e0b, #ec4899);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .school-title {
+      margin: 0;
+      font-size: clamp(16.5px, 3.5vw, 24px);
+      line-height: 1.25;
+      background: linear-gradient(90deg, #fde047, #fb7185, #38bdf8, #34d399, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+    .school-subtitle {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    /* PWA "Download as App" Banner */
+    .pwa-install-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.25));
+      border: 1.5px solid #34d399;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pwa-install-info {
+      flex: 1;
+      min-width: 190px;
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: #ecfdf5;
+    }
+    .pwa-install-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn-install-app {
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 9px;
+      width: auto;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+    .btn-dismiss-app {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid #475569;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 9px;
+      width: auto;
+      box-shadow: none;
+    }
+
+    /* Live Admin Flash Notice Ticker */
+    .flash-notice-bar {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(236, 72, 153, 0.28), rgba(56, 189, 248, 0.25));
+      border: 1.5px solid #fbbf24;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22);
+    }
+    .flash-pill {
+      background: linear-gradient(135deg, #f43f5e, #f59e0b);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .flash-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fef08a;
+      line-height: 1.35;
+    }
+    /* Crash-Recovery Resume Banner */
+    .resume-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(220, 38, 38, 0.25));
+      border: 1.5px solid #fbbf24;
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile Step Progress Pills */
+    .wizard-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .w-step {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1.5px solid #334155;
+      border-radius: 10px;
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+    .w-step.active {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.3), rgba(59, 130, 246, 0.3));
+      border-color: #f472b6;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(244, 114, 182, 0.3);
+    }
+    .w-step.done {
+      border-color: #10b981;
+      color: #34d399;
+    }
+
+    /* Principal's Desk Message Card */
+    .principal-card {
+      background: linear-gradient(135deg, rgba(49, 46, 129, 0.72), rgba(112, 26, 117, 0.55));
+      border: 1.5px solid #f472b6;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .principal-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .principal-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      border: 2px solid #fde047;
+    }
+    .principal-name { font-size: 13.5px; font-weight: 800; color: #fde047; margin: 0; }
+    .principal-role { font-size: 11px; color: #fbcfe8; font-weight: 600; margin: 0; }
+    .principal-text { margin: 0; font-size: 12.5px; line-height: 1.48; color: #f8fafc; }
+       label { font-size: 13px; font-weight: 700; color: #e2e8f0; display: block; margin-bottom: 5px; }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+      border-radius: 11px;
+      border: 1.5px solid #475569;
+      background: rgba(30, 41, 59, 0.96);
+      color: #fff;
+      font-size: 15px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #f472b6;
+      box-shadow: 0 0 12px rgba(244, 114, 182, 0.35);
+    }
+
+    .target-pill-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: #7dd3fc;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+      color: white;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.38);
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .hidden { display: none !important; }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn-back {
+      background: #334155;
+      box-shadow: none;
+      font-size: 14px;
+    }
+    /* Stream & Quick Select Header */
+    .stream-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .class-target-tag {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(236, 72, 153, 0.25));
+      border: 1px solid #fbbf24;
+      color: #fde047;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .stream-pill {
+      background: #1e293b;
+      border: 1.5px solid #10b981;
+      color: #34d399;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      width: auto;
+      box-shadow: none;
+    }
+
+    /* 6-Subject Class-Specific Responsive Grid */
+    .subject-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .subject-grid-6 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .sub-card {
+      position: relative;
+      background: rgba(30, 41, 59, 0.92);
+      border: 2px solid #334155;
+      padding: 11px 7px;
+      border-radius: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .sub-card.selected {
+      border-color: #fde047;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.32), rgba(37, 99, 235, 0.32));
+      box-shadow: 0 0 15px rgba(253, 224, 71, 0.4);
+      transform: translateY(-2px);
+    }
+    .sub-card.locked-attempt {
+      opacity: 0.65;
+      border-color: #64748b;
+    }
+    .queue-num {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: none;
+    }
+    .sub-card.selected .queue-num { display: inline-block; }
+
+    .sub-icon { font-size: 21px; display: block; margin-bottom: 3px; }
+    .sub-title { font-weight: 800; font-size: 13.5px; display: block; margin-bottom: 2px; }
+    .sub-topic {
+      display: block;
+      font-size: 10.5px;
+      color: #7dd3fc;
+      font-weight: 700;
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+    .sub-status { font-size: 10px; padding: 2px 8px; border-radius: 12px; font-weight: 700; display: inline-block; }
+    .status-live { background: linear-gradient(90deg, #059669, #10b981); color: #fff; }
+    .status-off { background: #334155; color: #94a3b8; }
+    .status-done { background: #475569; color: #fde047; }
+    .mode-tag { display: block; font-size: 9.5px; color: #fde047; margin-top: 3px; font-weight: 700; }
+       /* Optional Readiness Box on Step 3 */
+    .optional-check-box {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1.5px dashed #38bdf8;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-mini {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+      width: auto;
+      font-weight: 700;
+      box-shadow: none;
+    }
+    .preview-frame {
+      width: 112px;
+      height: 80px;
+      border-radius: 10px;
+      background: #020617;
+      border: 2px solid #475569;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .preview-frame.ready { border-color: #10b981; }
+    #preview-video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: none; }
+    #preview-placeholder { font-size: 10px; color: #94a3b8; text-align: center; padding: 4px; }
+
+    /* Rules & Queue Summary */
+    .rules-box {
+      font-size: 12px;
+      color: #fef3c7;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.65), rgba(88, 28, 135, 0.5));
+      border: 1px solid #f59e0b;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+     /* 2-Second Highlighted Camera Privacy Banner */
+    #camera-privacy-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 94%;
+      max-width: 620px;
+      background: linear-gradient(135deg, #065f46, #047857, #0f766e);
+      color: #ecfdf5;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 13.5px;
+      line-height: 1.45;
+      z-index: 1200;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.7), 0 0 0 3px #fde047;
+      text-align: center;
+      animation: privacyGlow 0.45s ease-in-out infinite alternate;
+    }
+    @keyframes privacyGlow {
+      from { transform: translateX(-50%) scale(1); }
+      to { transform: translateX(-50%) scale(1.02); }
+    }
+
+    /* Red 7-Second Warning Banner */
+    #face-warning-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 540px;
+      background: linear-gradient(90deg, #dc2626, #ea580c);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13.5px;
+      z-index: 1100;
+      box-shadow: 0 6px 25px rgba(220, 38, 38, 0.85);
+      border: 2px solid #fef08a;
+      text-align: center;
+    }
+
+    /* Compact Freely Draggable Floating Camera Proctor + 1-Tap Corner Switcher */
+    #proctor-box {
+      position: fixed;
+      bottom: 84px;
+      right: 10px;
+      width: 106px;
+      background: #000;
+      border: 2.5px solid #10b981;
+      border-radius: 12px;
+      overflow: hidden;
+      z-index: 999;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+      cursor: grab;
+      touch-action: none;
+    }
+    #proctor-box:active { cursor: grabbing; }
+    #proctor-box.danger { border-color: #ef4444; }
+    #webcam {
+      width: 100%;
+      height: 68px;
+      object-fit: cover;
+      transform: scaleX(-1);
+      display: block;
+      pointer-events: none;
+    }
+    #ai-status {
+      font-size: 9px;
+      padding: 3px 4px;
+      background: #0f172a;
+      color: #34d399;
+      font-weight: 800;
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #cam-corner-btn {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid #fde047;
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 18px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: none;
+      z-index: 5;
+    }
+    /* ZONE 1: Clean Compact Exam Header */
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .conn-pill {
+      background: rgba(6, 78, 59, 0.85);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .conn-pill.offline {
+      background: rgba(127, 29, 29, 0.9);
+      border-color: #f87171;
+      color: #fecaca;
+    }
+    .tool-mini-btn {
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #e2e8f0;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      width: auto;
+      box-shadow: none;
+    }
+    .music-btn {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      width: auto;
+      box-shadow: none;
+    }
+    .timer {
+      background: linear-gradient(135deg, #e11d48, #f97316);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .timer.urgent {
+      animation: timerPulse 0.65s ease-in-out infinite alternate;
+      box-shadow: 0 0 14px rgba(244, 63, 94, 0.85);
+    }
+    @keyframes timerPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+    .progress-wrap { background: #1e293b; height: 7px; border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+    .progress-fill { background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981, #38bdf8); height: 100%; width: 0%; transition: width 0.3s; }
+
+    .palette-legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 10.5px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .leg-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+
+    .palette { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .pal-btn {
+      position: relative;
+      width: 31px;
+      height: 31px;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1.5px solid #475569;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .pal-btn.current {
+      border-color: #fde047;
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.75);
+      transform: scale(1.08);
+    }
+    .pal-btn.answered {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #34d399;
+      color: #fff;
+    }
+    .pal-btn.reviewed {
+      background: linear-gradient(135deg, #9333ea, #7e22ce);
+      border-color: #d8b4fe;
+      color: #fff;
+    }
+    .pal-btn.answered.reviewed::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      border: 1px solid #fff;
+    }
+     /* ZONE 2: Clean Single-Question Card */
+    .single-q-card {
+      background: rgba(30, 41, 59, 0.88);
+      padding: 15px;
+      border-radius: 16px;
+      border: 1.5px solid #334155;
+      margin-bottom: 14px;
+    }
+    .q-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .clear-resp-btn {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid #fb7185;
+      color: #fda4af;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      width: auto;
+      box-shadow: none;
+    }
+
+    /* Collapsible Reading / Legal Passage Box (CLAT & English) */
+    .passage-box {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #818cf8;
+      border-radius: 11px;
+      padding: 9px 11px;
+      margin-bottom: 11px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e0e7ff;
+    }
+    .passage-box summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: #a5b4fc;
+      font-size: 12.5px;
+    }
+
+    /* Diagram Box */
+    .diagram-box {
+      background: #0f172a;
+      border: 1.5px solid #38bdf8;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+      cursor: zoom-in;
+    }
+    .diagram-box img, .diagram-box svg {
+      max-width: 100%;
+      max-height: 215px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .diagram-hint { font-size: 11px; color: #7dd3fc; margin-top: 4px; font-weight: 700; }
+    /* Dynamic Font Scaling (A- / A+) */
+    .font-sm .q-text-body { font-size: 14px; }
+    .font-sm .option-label span { font-size: 13.5px; }
+    .font-md .q-text-body { font-size: 16px; }
+    .font-md .option-label span { font-size: 15px; }
+    .font-lg .q-text-body { font-size: 18.5px; }
+    .font-lg .option-label span { font-size: 17px; }
+
+    .q-text-body {
+      margin-top: 0;
+      margin-bottom: 12px;
+      line-height: 1.55;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      margin: 8px 0;
+      background: rgba(15, 23, 42, 0.94);
+      border-radius: 11px;
+      cursor: pointer;
+      border: 1.5px solid #334155;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .option-label.picked {
+      border-color: #ec4899;
+      background: rgba(131, 24, 67, 0.38);
+    }
+    .option-label input { width: auto; margin: 0; transform: scale(1.2); accent-color: #ec4899; }
+
+    /* ZONE 3: Separated Bottom Controls (Zero Accidental Taps) */
+    .nav-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 8px;
+    }
+    .btn-review-flag {
+      background: linear-gradient(135deg, #9333ea, #6d28d9);
+      font-size: 13.5px;
+      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.35);
+    }
+    .submit-zone-divider {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #334155;
+    }
+    .btn-submit-exam {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+       /* Smart Submit Summary Modal & Diagram Zoom Modal */
+    .overlay-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.9);
+      z-index: 1500;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 18px;
+      padding: 18px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+    }
+    .modal-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .modal-stat {
+      background: #1e293b;
+      border-radius: 10px;
+      padding: 9px 6px;
+      border: 1px solid #334155;
+    }
+    .modal-stat span { display: block; font-size: 10.5px; color: #94a3b8; font-weight: 700; }
+    .modal-stat strong { font-size: 20px; }
+
+    #zoom-content img, #zoom-content svg {
+      max-width: 94vw;
+      max-height: 76vh;
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #38bdf8;
+    }
+
+    /* Result Screen Summary */
+    .score-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+    .sum-box { background: rgba(30, 41, 59, 0.88); padding: 10px; border-radius: 12px; border: 1px solid #475569; }
+    .sum-box span { font-size: 10.5px; color: #cbd5e1; text-transform: uppercase; font-weight: 700; }
+    .sum-box strong { display: block; font-size: 20px; margin-top: 3px; }
+      .result-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) {
+      .result-action-row { grid-template-columns: 1fr; }
+    }
+    .cert-btn { background: linear-gradient(135deg, #f59e0b, #d97706, #ec4899); }
+    .share-btn { background: linear-gradient(135deg, #0284c7, #10b981); }
+
+    /* Post-Exam Portal Review & Suggestions Box */
+    .feedback-card {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(49, 46, 129, 0.65));
+      border: 1.5px solid #a855f7;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 14px 0;
+      text-align: left;
+    }
+    .star-row {
+      display: flex;
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    .star-btn {
+      background: #1e293b;
+      border: 1.5px solid #475569;
+      color: #94a3b8;
+      font-size: 18px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      width: auto;
+      box-shadow: none;
+    }
+    .star-btn.active {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: #fbbf24;
+      color: #fde047;
+    }
+
+    /* Answer Review Cards */
+    .review-card {
+      text-align: left;
+      background: rgba(30, 41, 59, 0.88);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border-left: 5px solid #f43f5e;
+    }
+    .review-card.correct { border-left-color: #10b981; }
+    .review-card.skipped { border-left-color: #f59e0b; }
+    .ai-exp-box {
+      background: rgba(49, 46, 129, 0.85);
+      border: 1px solid #818cf8;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: #e0e7ff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VIBRANT RANGOLI MANDALAS & FLOATING STEM / LANGUAGE ART -->
+  <div class="bg-decor">
+    <svg class="rangoli-corner rangoli-tl" viewBox="0 0 200 200">
+      <g transform="translate(100,100)">
+        <circle r="92" fill="none" stroke="#f43f5e" stroke-width="3" stroke-dasharray="8 6"/>
+        <circle r="74" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="12 6"/>
+        <circle r="54" fill="none" stroke="#10b981" stroke-width="3"/>
+        <polygon points="0,-88 22,-22 88,0 22,22 0,88 -22,22 -88,0 -22,-22" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <polygon points="0,-88 22,-22 88,0 22,22 0,88 -22,22 -88,0 -22,-22" fill="none" stroke="#e879f9" stroke-width="2.5" transform="rotate(45)"/>
+        <circle r="18" fill="#fbbf24"/>
+      </g>
+    </svg>
+
+    <svg class="rangoli-corner rangoli-br" viewBox="0 0 200 200">
+      <g transform="translate(100,100)">
+        <circle r="92" fill="none" stroke="#a855f7" stroke-width="3" stroke-dasharray="10 5"/>
+        <circle r="72" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 6"/>
+        <polygon points="0,-85 25,-25 85,0 25,25 0,85 -25,25 -85,0 -25,-25" fill="none" stroke="#fb7185" stroke-width="2.5"/>
+        <polygon points="0,-85 25,-25 85,0 25,25 0,85 -25,25 -85,0 -25,-25" fill="none" stroke="#34d399" stroke-width="2.5" transform="rotate(45)"/>
+        <circle r="16" fill="#ec4899"/>
+      </g>
+    </svg>
+
+    <svg class="stem-float" style="top: 6%; right: 4%; width: 78px;" viewBox="0 0 100 100">
+      <path d="M30,10 Q70,30 30,50 T30,90" fill="none" stroke="#34d399" stroke-width="4"/>
+      <path d="M70,10 Q30,30 70,50 T70,90" fill="none" stroke="#f472b6" stroke-width="4"/>
+      <line x1="35" y1="25" x2="65" y2="25" stroke="#fde047" stroke-width="2.5"/>
+      <line x1="35" y1="50" x2="65" y2="50" stroke="#38bdf8" stroke-width="2.5"/>
+      <line x1="35" y1="75" x2="65" y2="75" stroke="#fde047" stroke-width="2.5"/>
+    </svg>
+
+    <svg class="stem-float" style="bottom: 8%; left: 3%; width: 88px; animation-delay: 1.2s;" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 4"/>
+      <text x="24" y="46" fill="#fde047" font-size="16" font-weight="bold">అ ఆ ఇ</text>
+      <text x="28" y="68" fill="#7dd3fc" font-size="14" font-weight="bold">A – Z</text>
+    </svg>
+  </div>
+
+  <!-- 2-SECOND CAMERA PRIVACY ASSURANCE BANNER -->
+  <div id="camera-privacy-banner" class="hidden">
+    🔒 PRIVACY ASSURANCE: This camera is used ONLY for live quiz monitoring. Your photos and videos are NEVER stored anywhere.
+  </div>
+
+  <!-- RED 7-SECOND CAMERA GRACE ALERT BANNER -->
+  <div id="face-warning-banner" class="hidden">
+    ⚠️ FACE NOT VISIBLE! Look at camera within <span id="grace-countdown">7</span>s!
+  </div>
+
+  <!-- DIAGRAM TAP-TO-ZOOM MODAL -->
+  <div id="zoom-modal" class="overlay-modal hidden" onclick="this.classList.add('hidden')">
+    <div id="zoom-content"></div>
+    <p style="color:#fde047; font-size:13px; margin-top:10px; font-weight:700;">Tap anywhere to close diagram</p>
+  </div>
+
+  <!-- SMART SUBMIT SUMMARY POPUP MODAL -->
+  <div id="submit-modal" class="overlay-modal hidden">
+    <div class="modal-box">
+      <h3 style="margin:0 0 4px; color:#fde047; font-size:18px;">📋 Exam Submission Summary</h3>
+      <p id="submit-modal-subtitle" style="margin:0; font-size:12.5px; color:#cbd5e1;"></p>
+      <div class="modal-stat-grid">
+        <div class="modal-stat">
+          <span>Answered</span>
+          <strong id="m-stat-ans" style="color:#34d399;">0</strong>
+        </div>
+        <div class="modal-stat">
+          <span>Marked Review</span>
+          <strong id="m-stat-rev" style="color:#d8b4fe;">0</strong>
+        </div>
+        <div class="modal-stat">
+          <span>Unanswered</span>
+          <strong id="m-stat-unans" style="color:#fbbf24;">0</strong>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" id="cancel-submit-btn" class="btn-back">← Go Back & Review</button>
+        <button type="button" id="confirm-submit-btn" class="btn-submit-exam">✅ Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+  <!-- MOBILE-FIRST 3-STEP STUDENT WIZARD SETUP CARD -->
+  <div id="setup-screen" class="card">
+    <div class="school-header">
+      <span class="school-badge">🌟 Official Digital Assessment Portal 🌟</span>
+      <h1 class="school-title">PM SHRI TELANGANA MODEL SCHOOL AND JR COLLEGE PEGADAPALLY</h1>
+      <p class="school-subtitle">1st & 2nd Year CBT Portal • MPC (JEE / TG EAPCET) • BiPC (NEET) • CEC (CLAT)</p>
+    </div>
+
+    <!-- DOWNLOAD AS APP (PWA INSTALL) BANNER -->
+    <div id="pwa-install-banner" class="pwa-install-banner hidden">
+      <div class="pwa-install-info">
+        <strong style="color:#fde047;">📲 Download TGMS Exam as App</strong><br>
+        <span id="pwa-install-desc">Install on your home screen for fast 1-tap exam access!</span>
+      </div>
+      <div class="pwa-install-actions">
+        <button type="button" id="pwa-install-btn" class="btn-install-app">Install App</button>
+        <button type="button" id="pwa-dismiss-btn" class="btn-dismiss-app">Not Now</button>
+      </div>
+    </div>
+
+    <!-- CRASH / SIGNAL-DROP AUTO-SAVE RESUME BANNER -->
+    <div id="resume-exam-banner" class="resume-banner hidden">
+      <div style="flex:1; min-width:190px; font-size:12.5px; color:#fef3c7;">
+        <strong>⚡ Unfinished Exam Found!</strong><br>
+        <span id="resume-exam-desc">Tap Resume to continue right where you left off.</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" id="resume-exam-btn" class="btn-install-app" style="background:linear-gradient(135deg,#f59e0b,#dc2626);">Resume Exam</button>
+        <button type="button" id="discard-resume-btn" class="btn-dismiss-app">Discard</button>
+      </div>
+    </div>
+
+    <!-- LIVE ADMIN FLASH NOTICE TICKER -->
+    <div id="flash-notice-bar" class="flash-notice-bar hidden">
+      <span class="flash-pill">📢 Notice</span>
+      <span class="flash-text" id="flash-notice-text"></span>
+    </div>
+
+    <!-- 3-STEP PROGRESS PILLS -->
+    <div class="wizard-steps">
+      <div class="w-step active" id="wpill-1">1. Details</div>
+      <div class="w-step" id="wpill-2">2. Subjects</div>
+      <div class="w-step" id="wpill-3">3. Enter Exam</div>
+    </div>
+     <!-- STEP 1: STUDENT DETAILS & 6-CLASS STREAM SELECTOR -->
+    <div id="wizard-step-1">
+      <div class="principal-card">
+        <div class="principal-header">
+          <div class="principal-avatar">🎓</div>
+          <div>
+            <p class="principal-name">From the Desk of Principal Sri Prabhakar Reddy Kotha</p>
+            <p class="principal-role">Principal • PM SHRI Telangana Model School & Jr College, Pegadapally</p>
+          </div>
+        </div>
+        <p class="principal-text">
+          "Dear Students, regular online CBT tests across <strong>1st & 2nd Year MPC, BiPC, and CEC</strong> build strong accuracy for <strong>TG EAPCET, JEE, NEET, and CLAT</strong>. Attempt every exam sincerely!"
+        </p>
+      </div>
+
+      <label for="student-name">Student Full Name</label>
+      <input type="text" id="student-name" placeholder="Enter your full name (for Merit Certificate)" autocomplete="off" />
+
+      <label for="student-class">Select Your Class & Group</label>
+      <select id="student-class">
+        <option value="">-- Choose Your Class & Group --</option>
+        <option value="1st Year MPC">1st Year MPC (JEE / TG EAPCET Foundation Trainers)</option>
+        <option value="1st Year BiPC">1st Year BiPC (NEET Foundation Trainers)</option>
+        <option value="1st Year CEC">1st Year CEC (CLAT Foundation Trainers)</option>
+        <option value="2nd Year MPC">2nd Year MPC (JEE Main & TG EAPCET Target)</option>
+        <option value="2nd Year BiPC">2nd Year BiPC (NEET Target)</option>
+        <option value="2nd Year CEC">2nd Year CEC (CLAT Target)</option>
+      </select>
+
+      <div id="class-target-preview" class="target-pill-box hidden"></div>
+
+      <button type="button" id="to-step-2-btn">Next: View Your 6 Subjects →</button>
+    </div>
+     <!-- STEP 2: CLASS-FILTERED 6-SUBJECT MULTI-EXAM QUEUE SELECTOR -->
+    <div id="wizard-step-2" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12.5px; color:#7dd3fc; font-weight:700; flex-wrap:wrap; gap:6px;">
+        <span id="greet-student-bar"></span>
+        <span>Tap 1 or multiple LIVE subjects</span>
+      </div>
+
+      <div class="stream-bar">
+        <span class="class-target-tag" id="step2-target-badge"></span>
+        <button type="button" id="select-all-live-btn" class="stream-pill">+ Select All Live</button>
+      </div>
+
+      <!-- Populated dynamically with the exact 6 subjects for the selected Class -->
+      <div class="subject-grid-6" id="subject-grid"></div>
+
+      <div class="btn-row-2">
+        <button type="button" id="back-to-1-btn" class="btn-back">← Back</button>
+        <button type="button" id="to-step-3-btn">Next: Review & Enter →</button>
+      </div>
+    </div>
+     <!-- STEP 3: SELECTED QUEUE SUMMARY, OPTIONAL CAMERA/SOUND CHECK & LAUNCH -->
+    <div id="wizard-step-3" class="hidden">
+      <div class="rules-box" id="selected-queue-summary"></div>
+
+      <!-- COMPLETELY OPTIONAL CAMERA & BEEP CHECK -->
+      <div class="optional-check-box" id="optional-check-wrapper">
+        <div style="flex:1; min-width:190px;">
+          <strong style="color:#7dd3fc; font-size:13px;">📸 Optional Camera & Sound Test (You can skip this)</strong>
+          <p id="readiness-status-text" style="margin:4px 0 8px; font-size:11.5px; color:#cbd5e1;">
+            Camera is used ONLY for live quiz monitoring—no photos or videos are saved anywhere.
+          </p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="test-cam-btn" class="btn-mini" style="background:#0284c7;">Test Camera</button>
+            <button type="button" id="test-beep-btn" class="btn-mini" style="background:#d97706;">Test 1900 Hz Beep</button>
+          </div>
+        </div>
+        <div class="preview-frame" id="preview-frame">
+          <video id="preview-video" autoplay playsinline muted></video>
+          <span id="preview-placeholder">Optional Preview</span>
+        </div>
+      </div>
+
+      <div class="rules-box">
+        <strong>🛡️ Exam Policy:</strong>
+        <br>• <strong>Books & Pens Allowed:</strong> Rough notebooks and pens are allowed for calculations.
+        <br>• <strong>Movable Camera Window:</strong> Drag the small camera box anywhere or tap <strong>⇄</strong> on it to switch corners.
+        <br>• <strong>Strict Electronics Ban:</strong> Mobile phones, laptops, or tablets in camera view trigger an immediate 1900 Hz alert and auto-submit.
+      </div>
+
+      <div class="btn-row-2">
+        <button type="button" id="back-to-2-btn" class="btn-back">← Back</button>
+        <button type="button" id="start-btn">🚀 Enter Exam & Allow Camera</button>
+      </div>
+    </div>
+
+    <p id="setup-msg" style="color:#fda4af; margin-top:10px; font-size:13px; font-weight:700; text-align:center;"></p>
+  </div>
+  <!-- ACTIVE EXAM SCREEN: CLEAN 3-ZONE MOBILE CBT LAYOUT -->
+  <div id="quiz-screen" class="card font-md hidden">
+    <!-- ZONE 1: COMPACT TOP BAR -->
+    <div class="header-bar">
+      <div>
+        <strong id="display-name" style="font-size:14.5px;"></strong> • <span id="display-class" style="color:#cbd5e1; font-size:12.5px;"></span>
+        <div style="font-size:12px; color:#fbbf24; font-weight:800;" id="display-subject"></div>
+      </div>
+      <div class="header-tools">
+        <span id="conn-status-pill" class="conn-pill">🟢 Online</span>
+        <button id="font-size-btn" class="tool-mini-btn" type="button" title="Change text size">A±</button>
+        <button id="music-toggle-btn" class="music-btn" type="button">🎵 ON</button>
+        <div class="timer" id="timer-display">00:00</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <div class="palette-legend">
+      <span><i class="leg-dot" style="background:#10b981;"></i>Answered</span>
+      <span><i class="leg-dot" style="background:#9333ea;"></i>Marked Review</span>
+      <span><i class="leg-dot" style="background:#1e293b; border:1px solid #475569;"></i>Not Visited</span>
+    </div>
+    <div class="palette" id="question-palette"></div>
+
+    <!-- ZONE 2: SINGLE FOCUSED QUESTION CARD -->
+    <div class="single-q-card" id="single-q-card"></div>
+
+    <!-- ZONE 3: SEPARATED NAVIGATION & SUBMIT CONTROLS -->
+    <div class="nav-row-3">
+      <button type="button" id="prev-q-btn" class="btn-back">← Prev</button>
+      <button type="button" id="mark-review-btn" class="btn-review-flag">🔖 Mark Review</button>
+      <button type="button" id="next-q-btn" style="background: linear-gradient(135deg, #2563eb, #0284c7);">Next →</button>
+    </div>
+
+    <div class="submit-zone-divider">
+      <button type="button" id="submit-btn" class="btn-submit-exam">✅ Submit Exam</button>
+    </div>
+  </div>
+  <!-- FINAL COMBINED RESULT, CERTIFICATE, SHARE & PORTAL FEEDBACK SCREEN -->
+  <div id="result-screen" class="card hidden" style="text-align:center;">
+    <div class="school-header" style="padding:10px;">
+      <h1 class="school-title" style="font-size:17px;">PM SHRI TELANGANA MODEL SCHOOL AND JR COLLEGE PEGADAPALLY</h1>
+    </div>
+    <h2 id="result-title" style="margin:6px 0 4px; font-size:22px;">🎉 Exam Completed</h2>
+    <p id="result-reason" style="color:#fde047; font-weight:700; font-size:13.5px; margin-bottom:6px;"></p>
+    <h2 id="score-display" style="font-size:29px; margin:8px 0; color:#34d399;"></h2>
+
+    <div class="score-summary">
+      <div class="sum-box"><span>Correct</span><strong id="sum-correct" style="color:#34d399;">0</strong></div>
+      <div class="sum-box"><span>Wrong</span><strong id="sum-wrong" style="color:#fb7185;">0</strong></div>
+      <div class="sum-box"><span>Skipped</span><strong id="sum-skipped" style="color:#fbbf24;">0</strong></div>
+    </div>
+
+    <div class="result-action-row">
+      <button id="download-cert-btn" class="cert-btn hidden" type="button">🏅 Download Merit Certificate</button>
+      <button id="share-score-btn" class="share-btn" type="button">📲 Share Score Summary</button>
+    </div>
+    <canvas id="cert-canvas" width="1200" height="820" class="hidden"></canvas>
+
+    <!-- POST-EXAM PORTAL REVIEW & SUGGESTIONS BOX -->
+    <div class="feedback-card" id="portal-feedback-box">
+      <strong style="color:#fde047; font-size:14px;">💬 Rate & Suggest Portal Improvements</strong>
+      <p style="margin:4px 0 6px; font-size:12px; color:#cbd5e1;">
+        How was your exam experience? Tap a star rating and type any improvements or ideas for our school portal:
+      </p>
+      <div class="star-row" id="feedback-stars">
+        <button type="button" class="star-btn" data-star="1">1★</button>
+        <button type="button" class="star-btn" data-star="2">2★</button>
+        <button type="button" class="star-btn" data-star="3">3★</button>
+        <button type="button" class="star-btn" data-star="4">4★</button>
+        <button type="button" class="star-btn active" data-star="5">5★</button>
+      </div>
+      <textarea id="feedback-comment" rows="2" placeholder="Type your suggestions or portal improvements here..."></textarea>
+      <button type="button" id="submit-feedback-btn" style="background:linear-gradient(135deg,#9333ea,#ec4899); padding:10px; font-size:13.5px;">
+        📩 Send Portal Review
+      </button>
+      <p id="feedback-status-msg" style="margin:6px 0 0; font-size:12px; font-weight:700; color:#34d399;"></p>
+    </div>
+
+    <div id="review-container" style="margin-top:14px;"></div>
+  </div>
+
+  <!-- COMPACT FREELY DRAGGABLE WEBCAM PROCTOR -->
+  <div id="proctor-box" class="hidden" title="Drag anywhere or tap ⇄ to switch corner">
+    <button type="button" id="cam-corner-btn" title="Switch corner">⇄</button>
+    <video id="webcam" autoplay playsinline muted></video>
+    <div id="ai-status">AI: Ready</div>
+  </div>
+    <script type="module">
+    import { db, playSound } from "./firebase-config.js";
+    import { ref, set, push, update, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+    import { FaceLandmarker, ObjectDetector, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+
+    // 24 Subjects Mapped by Class & Stream (Common Subjects Shared Automatically)
+    const CLASS_CONFIG = {
+      "1st Year MPC": {
+        targetLabel: "🎯 Target: JEE & TG EAPCET (1st Yr Foundation Trainers)",
+        subjects: ["Telugu-1", "English-1", "Maths-1A", "Maths-1B", "Physics-1", "Chemistry-1"]
+      },
+      "1st Year BiPC": {
+        targetLabel: "🎯 Target: NEET (1st Yr Foundation Trainers)",
+        subjects: ["Telugu-1", "English-1", "Botany-1", "Zoology-1", "Physics-1", "Chemistry-1"]
+      },
+      "1st Year CEC": {
+        targetLabel: "🎯 Target: CLAT (1st Yr Foundation Trainers)",
+        subjects: ["Telugu-1", "English-1", "Political-Science-1", "Commerce-1", "Economics-1", "Accountancy-1"]
+      },
+      "2nd Year MPC": {
+        targetLabel: "🎯 Target: JEE Main & TG EAPCET (2nd Yr Target)",
+        subjects: ["Telugu-2", "English-2", "Maths-2A", "Maths-2B", "Physics-2", "Chemistry-2"]
+      },
+      "2nd Year BiPC": {
+        targetLabel: "🎯 Target: NEET (2nd Yr Target)",
+        subjects: ["Telugu-2", "English-2", "Botany-2", "Zoology-2", "Physics-2", "Chemistry-2"]
+      },
+      "2nd Year CEC": {
+        targetLabel: "🎯 Target: CLAT (2nd Yr Target)",
+        subjects: ["Telugu-2", "English-2", "Political-Science-2", "Commerce-2", "Economics-2", "Accountancy-2"]
+      }
+    };
+
+    const SUBJECT_META = {
+      "Telugu-1":            { label: "తెలుగు 1st Yr", icon: "🪷", color: "#fde047" },
+      "English-1":           { label: "English 1st Yr", icon: "📚", color: "#e879f9" },
+      "Maths-1A":            { label: "Maths-1A", icon: "📐", color: "#fda4af" },
+      "Maths-1B":            { label: "Maths-1B", icon: "📈", color: "#fcd34d" },
+      "Physics-1":           { label: "Physics 1st Yr", icon: "⚛️", color: "#7dd3fc" },
+      "Chemistry-1":         { label: "Chemistry 1st Yr", icon: "🧪", color: "#6ee7b7" },
+      "Botany-1":            { label: "Botany 1st Yr", icon: "🌿", color: "#86efac" },
+      "Zoology-1":           { label: "Zoology 1st Yr", icon: "🦁", color: "#fdba74" },
+      "Political-Science-1": { label: "Political Science 1st Yr", icon: "⚖️", color: "#93c5fd" },
+      "Commerce-1":          { label: "Commerce 1st Yr", icon: "🏢", color: "#f9a8d4" },
+      "Economics-1":         { label: "Economics 1st Yr", icon: "📊", color: "#fde047" },
+      "Accountancy-1":       { label: "Accountancy 1st Yr", icon: "📒", color: "#6ee7b7" },
+
+      "Telugu-2":            { label: "తెలుగు 2nd Yr", icon: "🪷", color: "#fde047" },
+      "English-2":           { label: "English 2nd Yr", icon: "📚", color: "#e879f9" },
+      "Maths-2A":            { label: "Maths-2A", icon: "📐", color: "#fda4af" },
+      "Maths-2B":            { label: "Maths-2B", icon: "📈", color: "#fcd34d" },
+      "Physics-2":           { label: "Physics 2nd Yr", icon: "⚛️", color: "#7dd3fc" },
+      "Chemistry-2":         { label: "Chemistry 2nd Yr", icon: "🧪", color: "#6ee7b7" },
+      "Botany-2":            { label: "Botany 2nd Yr", icon: "🌿", color: "#86efac" },
+      "Zoology-2":           { label: "Zoology 2nd Yr", icon: "🦁", color: "#fdba74" },
+      "Political-Science-2": { label: "Political Science 2nd Yr", icon: "⚖️", color: "#93c5fd" },
+      "Commerce-2":          { label: "Commerce 2nd Yr", icon: "🏢", color: "#f9a8d4" },
+      "Economics-2":         { label: "Economics 2nd Yr", icon: "📊", color: "#fde047" },
+      "Accountancy-2":       { label: "Accountancy 2nd Yr", icon: "📒", color: "#6ee7b7" }
+    };
+
+    let liveExamsMap = {};
+    let selectedQueue = [];
+    let currentQueueIndex = 0;
+    let activeExamData = null;
+    let activeQuestionsList = [];
+    let studentAnswers = [];
+    let markedForReview = [];
+    let currentQIdx = 0;
+
+    let masterSessionId = "";
+    let completedSubjectSummaries = [];
+    let grandScore = 0;
+    let grandMaxMarks = 0;
+    let grandCorrect = 0;
+    let grandWrong = 0;
+    let grandSkipped = 0;
+    let anyFlagged = false;
+
+    let examActive = false;
+    let isTransitioning = false;
+    let currentProctorMode = true;
+    let noFaceOrAwaySeconds = 0;
+    let multiFaceSeconds = 0;
+    let faceLandmarker = null;
+    let objectDetector = null;
+    let timerInterval = null;
+    let timeLeft = 600;
+    let sharedStream = null;
+    let privacyTimer = null;
+    let selectedFeedbackStars = 5;
+     // Register Service Worker for Installable App (PWA)
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    // "Download as App" Prompt Logic (Android/PC + iOS Safari)
+    let deferredInstallPrompt = null;
+    const pwaBanner = document.getElementById("pwa-install-banner");
+    const pwaInstallBtn = document.getElementById("pwa-install-btn");
+    const pwaDismissBtn = document.getElementById("pwa-dismiss-btn");
+    const pwaDesc = document.getElementById("pwa-install-desc");
+
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const dismissedPWA = localStorage.getItem("tgms_pwa_dismissed") === "1";
+
+    if (!isStandalone && !dismissedPWA) {
+      if (isIOS) {
+        pwaBanner.classList.remove("hidden");
+        pwaDesc.innerHTML = "On iPhone/iPad: tap <strong>Share (⬆️)</strong> then <strong>Add to Home Screen</strong>.";
+        pwaInstallBtn.classList.add("hidden");
+      }
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        pwaBanner.classList.remove("hidden");
+      });
+    }
+
+    pwaInstallBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === "accepted") {
+        pwaBanner.classList.add("hidden");
+      }
+      deferredInstallPrompt = null;
+    });
+
+    pwaDismissBtn.addEventListener("click", () => {
+      pwaBanner.classList.add("hidden");
+      localStorage.setItem("tgms_pwa_dismissed", "1");
+    });
+
+    // Live Connection Indicator & Offline Submission Queue
+    function updateConnectionUI() {
+      const pill = document.getElementById("conn-status-pill");
+      if (!pill) return;
+      if (navigator.onLine) {
+        pill.textContent = "🟢 Online";
+        pill.classList.remove("offline");
+        flushPendingSubmissions();
+      } else {
+        pill.textContent = "🔴 Offline (Saved Locally)";
+        pill.classList.add("offline");
+      }
+    }
+
+    async function safeFirebaseUpdate(sessionPath, payload) {
+      if (navigator.onLine) {
+        try {
+          await update(ref(db, sessionPath), payload);
+          return;
+        } catch (e) {}
+      }
+      const pending = JSON.parse(localStorage.getItem("tgms_pending_submissions") || "[]");
+      pending.push({ path: sessionPath, payload });
+      localStorage.setItem("tgms_pending_submissions", JSON.stringify(pending));
+    }
+
+    async function flushPendingSubmissions() {
+      const pending = JSON.parse(localStorage.getItem("tgms_pending_submissions") || "[]");
+      if (!pending.length || !navigator.onLine) return;
+      const remaining = [];
+      for (const item of pending) {
+        try {
+          await update(ref(db, item.path), item.payload);
+        } catch (e) {
+          remaining.push(item);
+        }
+      }
+      localStorage.setItem("tgms_pending_submissions", JSON.stringify(remaining));
+    }
+
+    window.addEventListener("online", updateConnectionUI);
+    window.addEventListener("offline", updateConnectionUI);
+    updateConnectionUI();
+    // Web Audio Engine: 1900 Hz Warning Beep, 60s Chime & Soft Focus Chords
+    let audioCtx = null;
+    let bgMusicInterval = null;
+    let musicEnabled = true;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function showTwoSecondPrivacyNotice() {
+      const banner = document.getElementById("camera-privacy-banner");
+      banner.classList.remove("hidden");
+      if (privacyTimer) clearTimeout(privacyTimer);
+      privacyTimer = setTimeout(() => banner.classList.add("hidden"), 2000);
+    }
+
+    function playHighWarningBeep() {
+      try {
+        ensureAudioContext();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(1900, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(2150, audioCtx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.36, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.26);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.27);
+      } catch (e) {}
+    }
+
+    function playOneMinuteChime() {
+      try {
+        ensureAudioContext();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(1174.66, audioCtx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.36);
+      } catch (e) {}
+    }
+
+    function startEnjoyableBgMusic() {
+      stopEnjoyableBgMusic();
+      ensureAudioContext();
+      const chords = [
+        [261.63, 329.63, 392.00, 493.88],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 349.23],
+        [196.00, 246.94, 293.66, 392.00]
+      ];
+      let step = 0;
+      const playChord = () => {
+        if (!examActive || !musicEnabled) return;
+        try {
+          ensureAudioContext();
+          const notes = chords[step % chords.length];
+          step++;
+          notes.forEach((freq) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.025, audioCtx.currentTime + 0.6);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.4);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 3.5);
+          });
+        } catch (e) {}
+      };
+      playChord();
+      bgMusicInterval = setInterval(playChord, 3600);
+    }
+
+    function stopEnjoyableBgMusic() {
+      if (bgMusicInterval) {
+        clearInterval(bgMusicInterval);
+        bgMusicInterval = null;
+      }
+    }
+
+    document.getElementById("music-toggle-btn").addEventListener("click", () => {
+      musicEnabled = !musicEnabled;
+      const btn = document.getElementById("music-toggle-btn");
+      if (musicEnabled) {
+        btn.textContent = "🎵 ON";
+        startEnjoyableBgMusic();
+      } else {
+        btn.textContent = "🔇 OFF";
+        stopEnjoyableBgMusic();
+      }
+    });
+
+    function sanitizePlainText(str) {
+      if (!str || typeof str !== "string") return "";
+      let s = str.replace(/\$\$/g, "").replace(/\$/g, "");
+      s = s.replace(/\\text\{([^}]*)\}/g, "$1");
+      s = s.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "($1/$2)");
+      s = s.replace(/\\sqrt\{([^}]*)\}/g, "√($1)").replace(/\\sqrt/g, "√");
+      s = s.replace(/\\theta/g, "θ").replace(/\\pi/g, "π").replace(/\\rightarrow|\\to/g, "→");
+      s = s.replace(/\\[a-zA-Z]+/g, " ").replace(/[{}]/g, "");
+      return s.replace(/\s+/g, " ").trim();
+    }
+     // Restore saved student details
+    const nameInput = document.getElementById("student-name");
+    const classSelect = document.getElementById("student-class");
+    const targetPreview = document.getElementById("class-target-preview");
+
+    nameInput.value = localStorage.getItem("tgms_student_name") || "";
+    const savedClass = localStorage.getItem("tgms_student_class") || "";
+    if (CLASS_CONFIG[savedClass]) {
+      classSelect.value = savedClass;
+      targetPreview.textContent = CLASS_CONFIG[savedClass].targetLabel;
+      targetPreview.classList.remove("hidden");
+    }
+
+    classSelect.addEventListener("change", () => {
+      const val = classSelect.value;
+      if (CLASS_CONFIG[val]) {
+        targetPreview.textContent = CLASS_CONFIG[val].targetLabel;
+        targetPreview.classList.remove("hidden");
+      } else {
+        targetPreview.classList.add("hidden");
+      }
+    });
+
+    // Live Admin Flash Notice Listener
+    onValue(ref(db, "school_notice"), (snapshot) => {
+      const data = snapshot.val();
+      const bar = document.getElementById("flash-notice-bar");
+      const textEl = document.getElementById("flash-notice-text");
+      if (data && data.active && data.message) {
+        textEl.textContent = data.message;
+        bar.classList.remove("hidden");
+      } else {
+        bar.classList.add("hidden");
+      }
+    });
+
+    // Live 24-Subject Exams Listener
+    onValue(ref(db, "exams"), (snapshot) => {
+      liveExamsMap = snapshot.val() || {};
+      if (classSelect.value && CLASS_CONFIG[classSelect.value]) {
+        renderClassSubjectCards(classSelect.value);
+      }
+    });
+
+    function getAttemptKey(studentName, studentClass, subKey, examUpdatedAt) {
+      const cleanName = studentName.trim().toLowerCase().replace(/[^a-z0-9]/g, "_");
+      const cleanClass = studentClass.replace(/[^a-zA-Z0-9]/g, "_");
+      return `tgms_done_${cleanName}_${cleanClass}_${subKey}_${examUpdatedAt || "v1"}`;
+    }
+
+    function hasAlreadyAttemptedLockedExam(studentName, studentClass, subKey, ex) {
+      if (!ex || ex.singleAttempt !== true) return false;
+      const key = getAttemptKey(studentName, studentClass, subKey, ex.updatedAt);
+      return localStorage.getItem(key) === "1";
+    }
+
+    function renderClassSubjectCards(selectedClass) {
+      const grid = document.getElementById("subject-grid");
+      const config = CLASS_CONFIG[selectedClass];
+      if (!config) return;
+
+      const sName = nameInput.value.trim();
+      selectedQueue = selectedQueue.filter(sub => config.subjects.includes(sub) && liveExamsMap[sub]?.questions?.length);
+
+      grid.innerHTML = config.subjects.map(sub => {
+        const meta = SUBJECT_META[sub] || { label: sub, icon: "📘", color: "#fff" };
+        const ex = liveExamsMap[sub];
+        const isLive = ex && Array.isArray(ex.questions) && ex.questions.length > 0;
+        const isLockedDone = isLive && hasAlreadyAttemptedLockedExam(sName, selectedClass, sub, ex);
+        const qIdx = selectedQueue.indexOf(sub);
+        const isSelected = qIdx !== -1 && !isLockedDone;
+
+        let badgeHTML = `<span class="sub-status status-off">Not Released</span>`;
+        let topicHTML = "";
+        let modeHTML = "";
+
+        if (isLive) {
+          if (ex.topicName) {
+            topicHTML = `<span class="sub-topic">📌 ${sanitizePlainText(ex.topicName)}</span>`;
+          }
+          if (isLockedDone) {
+            badgeHTML = `<span class="sub-status status-done">✔ Attempted</span>`;
+            modeHTML = `<span class="mode-tag">🔒 Single Attempt Used</span>`;
+          } else {
+            badgeHTML = `<span class="sub-status status-live">LIVE (${ex.questions.length} Qs)</span>`;
+            const pText = ex.proctored === false ? "📖 Practice" : "🛡️ AI Proctored";
+            const lockText = ex.singleAttempt === true ? " • 🔒 1 Attempt" : "";
+            modeHTML = `<span class="mode-tag">${pText}${lockText}</span>`;
+          }
+        }
+
+        return `
+          <div class="sub-card ${isSelected ? "selected" : ""} ${isLockedDone ? "locked-attempt" : ""}" data-sub="${sub}">
+            <span class="queue-num">${isSelected ? `#${qIdx + 1}` : ""}</span>
+            <span class="sub-icon">${meta.icon}</span>
+            <span class="sub-title" style="color:${meta.color};">${meta.label}</span>
+            ${topicHTML}
+            ${badgeHTML}
+            ${modeHTML}
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".sub-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const sub = card.dataset.sub;
+          const ex = liveExamsMap[sub];
+          const msg = document.getElementById("setup-msg");
+
+          if (!ex || !ex.questions?.length) {
+            playHighWarningBeep();
+            msg.textContent = `${SUBJECT_META[sub].label} is not published yet. Choose a LIVE subject.`;
+            return;
+          }
+          if (hasAlreadyAttemptedLockedExam(nameInput.value.trim(), classSelect.value, sub, ex)) {
+            playHighWarningBeep();
+            msg.textContent = `🔒 Single-Attempt Lock: You have already completed ${SUBJECT_META[sub].label}.`;
+            return;
+          }
+
+          playSound("click");
+          msg.textContent = "";
+          const idx = selectedQueue.indexOf(sub);
+          if (idx !== -1) {
+            selectedQueue.splice(idx, 1);
+          } else {
+            selectedQueue.push(sub);
+          }
+          renderClassSubjectCards(classSelect.value);
+        });
+      });
+    }
+
+    function setWizardStep(stepNum) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`wizard-step-${n}`).classList.toggle("hidden", n !== stepNum);
+        const pill = document.getElementById(`wpill-${n}`);
+        pill.classList.remove("active", "done");
+        if (n < stepNum) pill.classList.add("done");
+        if (n === stepNum) pill.classList.add("active");
+      });
+      document.getElementById("setup-msg").textContent = "";
+    }
+
+    // Step 1 -> Step 2
+    document.getElementById("to-step-2-btn").addEventListener("click", () => {
+      playSound("click");
+      const name = nameInput.value.trim();
+      const sClass = classSelect.value;
+      const msg = document.getElementById("setup-msg");
+      if (!name || !sClass || !CLASS_CONFIG[sClass]) {
+        playHighWarningBeep();
+        msg.textContent = "Please enter your Full Name and choose your Class & Group.";
+        return;
+      }
+      localStorage.setItem("tgms_student_name", name);
+      localStorage.setItem("tgms_student_class", sClass);
+      document.getElementById("greet-student-bar").textContent = `👤 ${name} • ${sClass}`;
+      document.getElementById("step2-target-badge").textContent = CLASS_CONFIG[sClass].targetLabel;
+      renderClassSubjectCards(sClass);
+      setWizardStep(2);
+    });
+
+    document.getElementById("back-to-1-btn").addEventListener("click", () => {
+      playSound("click");
+      setWizardStep(1);
+    });
+     // Select All Live Subjects for Chosen Class
+    document.getElementById("select-all-live-btn").addEventListener("click", () => {
+      playSound("click");
+      const sClass = classSelect.value;
+      const sName = nameInput.value.trim();
+      const config = CLASS_CONFIG[sClass];
+      if (!config) return;
+      config.subjects.forEach(sub => {
+        const ex = liveExamsMap[sub];
+        if (ex?.questions?.length && !hasAlreadyAttemptedLockedExam(sName, sClass, sub, ex) && !selectedQueue.includes(sub)) {
+          selectedQueue.push(sub);
+        }
+      });
+      renderClassSubjectCards(sClass);
+    });
+
+    // Step 2 -> Step 3
+    document.getElementById("to-step-3-btn").addEventListener("click", () => {
+      playSound("click");
+      const msg = document.getElementById("setup-msg");
+      if (!selectedQueue.length) {
+        playHighWarningBeep();
+        msg.textContent = "Please select at least 1 LIVE subject exam to continue.";
+        return;
+      }
+
+      const needsCameraAny = selectedQueue.some(sub => liveExamsMap[sub]?.proctored !== false);
+      const summaryLines = selectedQueue.map((sub, i) => {
+        const ex = liveExamsMap[sub];
+        const mins = Math.round((ex.durationSeconds || 600) / 60);
+        const modeTxt = ex.proctored === false ? "Practice Mode" : "AI-Proctored";
+        const topicTxt = ex.topicName ? ` [${sanitizePlainText(ex.topicName)}]` : "";
+        return `<strong>#${i + 1} ${SUBJECT_META[sub].label}${topicTxt}</strong> — ${ex.questions.length} Qs • ${mins} Mins (${modeTxt})`;
+      }).join("<br>");
+
+      document.getElementById("selected-queue-summary").innerHTML =
+        `<div style="color:#fde047; font-weight:800; margin-bottom:4px;">📋 Selected Exam Queue (${selectedQueue.length} Subject${selectedQueue.length > 1 ? "s" : ""}):</div>${summaryLines}`;
+
+      const optBox = document.getElementById("optional-check-wrapper");
+      const startBtn = document.getElementById("start-btn");
+      if (needsCameraAny) {
+        optBox.classList.remove("hidden");
+        startBtn.textContent = "🚀 Enter Exam & Allow Camera";
+      } else {
+        optBox.classList.add("hidden");
+        startBtn.textContent = "🚀 Start Practice Quiz (No Camera)";
+      }
+
+      setWizardStep(3);
+    });
+
+    document.getElementById("back-to-2-btn").addEventListener("click", () => {
+      playSound("click");
+      setWizardStep(2);
+    });
+
+    // Optional Camera & Beep Test on Step 3
+    document.getElementById("test-beep-btn").addEventListener("click", () => {
+      playHighWarningBeep();
+      document.getElementById("readiness-status-text").innerHTML =
+        "<span style='color:#fde047; font-weight:700;'>🔊 1900 Hz Alert Beep tested!</span>";
+    });
+
+    document.getElementById("test-cam-btn").addEventListener("click", async () => {
+      const statusText = document.getElementById("readiness-status-text");
+      const previewVideo = document.getElementById("preview-video");
+      const placeholder = document.getElementById("preview-placeholder");
+      const frame = document.getElementById("preview-frame");
+      try {
+        if (!sharedStream) {
+          sharedStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+        }
+        showTwoSecondPrivacyNotice();
+        previewVideo.srcObject = sharedStream;
+        previewVideo.style.display = "block";
+        placeholder.style.display = "none";
+        frame.classList.add("ready");
+        playSound("submit");
+        statusText.innerHTML = "<span style='color:#34d399; font-weight:700;'>✅ Camera Ready! Live-only—zero photos or videos saved.</span>";
+      } catch (err) {
+        playHighWarningBeep();
+        statusText.innerHTML = "<span style='color:#fda4af; font-weight:700;'>❌ Camera blocked. Allow camera permission in browser settings.</span>";
+      }
+    });
+
+    const video = document.getElementById("webcam");
+    const aiStatus = document.getElementById("ai-status");
+    const proctorBox = document.getElementById("proctor-box");
+    const warningBanner = document.getElementById("face-warning-banner");
+
+    async function initDualAI() {
+      if (faceLandmarker && objectDetector) return;
+      const vision = await FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+      );
+
+      faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
+        baseOptions: {
+          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+          delegate: "GPU"
+        },
+        runningMode: "VIDEO",
+        numFaces: 3
+      });
+
+      objectDetector = await ObjectDetector.createFromOptions(vision, {
+        baseOptions: {
+          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite",
+          delegate: "GPU"
+        },
+        scoreThreshold: 0.45,
+        categoryAllowlist: ["cell phone", "laptop", "tablet", "tv", "remote"],
+        runningMode: "VIDEO"
+      });
+          }
+     // Fisher-Yates Question Shuffler (Anti-Copying)
+    function prepareQuestionsList(rawQuestions, shouldShuffle) {
+      const copy = rawQuestions.map(q => ({ ...q, options: [...q.options] }));
+      if (!shouldShuffle) return copy;
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Auto-Save Exam Progress Locally (Crash / Signal-Drop Protection)
+    function saveExamBackup() {
+      if (!examActive || !selectedQueue.length) return;
+      const backup = {
+        savedAt: Date.now(),
+        studentName: nameInput.value.trim(),
+        studentClass: classSelect.value,
+        masterSessionId,
+        selectedQueue,
+        currentQueueIndex,
+        activeQuestionsList,
+        studentAnswers,
+        markedForReview,
+        currentQIdx,
+        timeLeft,
+        completedSubjectSummaries,
+        grandScore,
+        grandMaxMarks,
+        grandCorrect,
+        grandWrong,
+        grandSkipped,
+        anyFlagged
+      };
+      localStorage.setItem("tgms_active_exam_backup", JSON.stringify(backup));
+    }
+
+    function clearExamBackup() {
+      localStorage.removeItem("tgms_active_exam_backup");
+    }
+
+    // Check for Unfinished Exam Backup on Load (Valid for 2 Hours)
+    (() => {
+      try {
+        const raw = localStorage.getItem("tgms_active_exam_backup");
+        if (!raw) return;
+        const b = JSON.parse(raw);
+        if (Date.now() - b.savedAt > 2 * 60 * 60 * 1000) {
+          clearExamBackup();
+          return;
+        }
+        const subName = SUBJECT_META[b.selectedQueue[b.currentQueueIndex]]?.label || b.selectedQueue[b.currentQueueIndex];
+        document.getElementById("resume-exam-desc").textContent =
+          `${b.studentName} (${b.studentClass}) • ${subName} (Q${b.currentQIdx + 1})`;
+        document.getElementById("resume-exam-banner").classList.remove("hidden");
+
+        document.getElementById("discard-resume-btn").addEventListener("click", () => {
+          clearExamBackup();
+          document.getElementById("resume-exam-banner").classList.add("hidden");
+        });
+
+        document.getElementById("resume-exam-btn").addEventListener("click", async () => {
+          ensureAudioContext();
+          nameInput.value = b.studentName;
+          classSelect.value = b.studentClass;
+          masterSessionId = b.masterSessionId;
+          selectedQueue = b.selectedQueue;
+          currentQueueIndex = b.currentQueueIndex;
+          activeExamData = liveExamsMap[selectedQueue[currentQueueIndex]] || {
+            questions: b.activeQuestionsList,
+            marksPerQuestion: 1,
+            negativeMarks: 0,
+            proctored: false
+          };
+          activeQuestionsList = b.activeQuestionsList;
+          studentAnswers = b.studentAnswers;
+          markedForReview = b.markedForReview;
+          currentQIdx = b.currentQIdx;
+          timeLeft = Math.max(15, b.timeLeft);
+          completedSubjectSummaries = b.completedSubjectSummaries || [];
+          grandScore = b.grandScore || 0;
+          grandMaxMarks = b.grandMaxMarks || 0;
+          grandCorrect = b.grandCorrect || 0;
+          grandWrong = b.grandWrong || 0;
+          grandSkipped = b.grandSkipped || 0;
+          anyFlagged = b.anyFlagged || false;
+          currentProctorMode = activeExamData.proctored !== false;
+
+          if (currentProctorMode) {
+            try {
+              sharedStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+              video.srcObject = sharedStream;
+              await video.play();
+              await initDualAI();
+              proctorBox.classList.remove("hidden");
+            } catch (e) {}
+          }
+
+          document.getElementById("display-name").textContent = b.studentName;
+          document.getElementById("display-class").textContent = b.studentClass;
+          document.getElementById("setup-screen").classList.add("hidden");
+          document.getElementById("quiz-screen").classList.remove("hidden");
+
+          examActive = true;
+          isTransitioning = false;
+          updateSubjectBanner();
+          renderPalette();
+          renderCurrentQuestion();
+          startEnjoyableBgMusic();
+          startTimer();
+          runAIProctorLoop();
+        });
+      } catch (e) {
+        clearExamBackup();
+      }
+    })();
+
+    // Launch Fresh Multi-Exam Session
+    document.getElementById("start-btn").addEventListener("click", async () => {
+      ensureAudioContext();
+      playSound("click");
+      const name = nameInput.value.trim();
+      const sClass = classSelect.value;
+      const msg = document.getElementById("setup-msg");
+      const startBtn = document.getElementById("start-btn");
+
+      startBtn.disabled = true;
+      msg.textContent = "Preparing your exam session...";
+
+      try {
+        const needsCameraAny = selectedQueue.some(sub => liveExamsMap[sub]?.proctored !== false);
+
+        if (needsCameraAny) {
+          if (!sharedStream) {
+            sharedStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+          }
+          video.srcObject = sharedStream;
+          await video.play();
+          showTwoSecondPrivacyNotice();
+          await initDualAI();
+
+          if (document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen().catch(() => {});
+          }
+        }
+
+        currentQueueIndex = 0;
+        completedSubjectSummaries = [];
+        grandScore = 0;
+        grandMaxMarks = 0;
+        grandCorrect = 0;
+        grandWrong = 0;
+        grandSkipped = 0;
+        anyFlagged = false;
+
+        const totalPlannedMax = selectedQueue.reduce((acc, sub) => {
+          const ex = liveExamsMap[sub];
+          return acc + (ex.questions.length * (parseFloat(ex.marksPerQuestion) || 1));
+        }, 0);
+
+        masterSessionId = Date.now() + "_" + name.replace(/[^a-zA-Z0-9]/g, "_");
+        await set(ref(db, "exam_sessions/" + masterSessionId), {
+          name,
+          class: sClass,
+          subject: selectedQueue.length > 1 ? `Combined (${selectedQueue.join(", ")})` : selectedQueue[0],
+          subjectsList: selectedQueue,
+          subjectScores: {},
+          status: "In Progress",
+          reason: `Writing ${selectedQueue[0]} (1/${selectedQueue.length})`,
+          score: 0,
+          maxMarks: totalPlannedMax,
+          startedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+
+        document.getElementById("display-name").textContent = name;
+        document.getElementById("display-class").textContent = sClass;
+        document.getElementById("setup-screen").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.remove("hidden");
+
+        playSound("submit");
+        startSubjectInQueue(0);
+        startTimer();
+        runAIProctorLoop();
+
+      } catch (err) {
+        playHighWarningBeep();
+        startBtn.disabled = false;
+        msg.textContent = "Camera permission is required for AI-Proctored exams. Please allow camera access and try again.";
+        console.error(err);
+      }
+    });
+
+    function updateSubjectBanner() {
+      const sub = selectedQueue[currentQueueIndex];
+      const topicTxt = activeExamData.topicName ? ` — ${sanitizePlainText(activeExamData.topicName)}` : "";
+      const negText = activeExamData.negativeMarks ? ` | -${activeExamData.negativeMarks} Wrong` : "";
+      const queueLabel = selectedQueue.length > 1 ? `[Exam ${currentQueueIndex + 1}/${selectedQueue.length}] ` : "";
+      document.getElementById("display-subject").textContent =
+        `${queueLabel}${SUBJECT_META[sub].label}${topicTxt} (+${activeExamData.marksPerQuestion}${negText})`;
+    }
+
+    function startSubjectInQueue(qIndex) {
+      currentQueueIndex = qIndex;
+      const sub = selectedQueue[qIndex];
+      activeExamData = liveExamsMap[sub];
+      currentProctorMode = activeExamData.proctored !== false;
+      timeLeft = activeExamData.durationSeconds || 600;
+      activeQuestionsList = prepareQuestionsList(activeExamData.questions, activeExamData.shuffleQuestions === true);
+      studentAnswers = new Array(activeQuestionsList.length).fill(-1);
+      markedForReview = new Array(activeQuestionsList.length).fill(false);
+      currentQIdx = 0;
+      noFaceOrAwaySeconds = 0;
+      multiFaceSeconds = 0;
+      isTransitioning = false;
+      examActive = true;
+
+      if (currentProctorMode) {
+        proctorBox.classList.remove("hidden");
+      } else {
+        proctorBox.classList.add("hidden");
+        warningBanner.classList.add("hidden");
+      }
+
+      updateSubjectBanner();
+      renderPalette();
+      renderCurrentQuestion();
+      saveExamBackup();
+      startEnjoyableBgMusic();
+      }
+       // Quick Text Size Toggle (A- / A+)
+    const fontClasses = ["font-md", "font-lg", "font-sm"];
+    let fontIdx = 0;
+    document.getElementById("font-size-btn").addEventListener("click", () => {
+      playSound("click");
+      const qScreen = document.getElementById("quiz-screen");
+      qScreen.classList.remove(fontClasses[fontIdx]);
+      fontIdx = (fontIdx + 1) % fontClasses.length;
+      qScreen.classList.add(fontClasses[fontIdx]);
+    });
+
+    function renderPalette() {
+      const palette = document.getElementById("question-palette");
+      const totalQ = activeQuestionsList.length;
+      palette.innerHTML = activeQuestionsList.map((_, idx) => {
+        const isAns = studentAnswers[idx] !== -1;
+        const isRev = markedForReview[idx] === true;
+        const isCur = idx === currentQIdx;
+        return `<div class="pal-btn ${isAns ? "answered" : ""} ${isRev ? "reviewed" : ""} ${isCur ? "current" : ""}" data-jump="${idx}">${idx + 1}</div>`;
+      }).join("");
+
+      palette.querySelectorAll(".pal-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          playSound("click");
+          currentQIdx = parseInt(btn.dataset.jump);
+          renderPalette();
+          renderCurrentQuestion();
+          saveExamBackup();
+        });
+      });
+
+      const answeredCount = studentAnswers.filter(v => v !== -1).length;
+      document.getElementById("progress-fill").style.width = `${(answeredCount / totalQ) * 100}%`;
+    }
+
+    window.openDiagramZoom = (idx) => {
+      const item = activeQuestionsList[idx];
+      if (!item || !item.diagram) return;
+      const modal = document.getElementById("zoom-modal");
+      const content = document.getElementById("zoom-content");
+      if (item.diagram.trim().startsWith("<svg")) {
+        content.innerHTML = item.diagram;
+      } else {
+        content.innerHTML = `<img src="${item.diagram}" alt="Zoomed Diagram" />`;
+      }
+      modal.classList.remove("hidden");
+    };
+
+    function renderCurrentQuestion() {
+      const card = document.getElementById("single-q-card");
+      const totalQ = activeQuestionsList.length;
+      const item = activeQuestionsList[currentQIdx];
+      const savedChoice = studentAnswers[currentQIdx];
+      const isFlaggedReview = markedForReview[currentQIdx];
+
+      let passageHTML = "";
+      if (item.passage && item.passage.trim().length > 5) {
+        passageHTML = `
+          <details class="passage-box" open>
+            <summary>📖 Reading / Legal Passage (Tap to collapse/expand)</summary>
+            <div style="margin-top:6px;">${sanitizePlainText(item.passage)}</div>
+          </details>
+        `;
+      }
+
+      let diagramHTML = "";
+      if (item.diagram && item.diagram.trim().length > 10) {
+        const isSvg = item.diagram.trim().startsWith("<svg");
+        diagramHTML = `
+          <div class="diagram-box" onclick="window.openDiagramZoom(${currentQIdx})">
+            ${isSvg ? item.diagram : `<img src="${item.diagram}" alt="Question Diagram" />`}
+            <div class="diagram-hint">🔍 Tap diagram to zoom in</div>
+          </div>
+        `;
+      }
+
+      const clearBtnHTML = savedChoice !== -1
+        ? `<button type="button" id="clear-resp-btn" class="clear-resp-btn">✖ Clear</button>`
+        : `<span style="font-size:11.5px; color:#94a3b8; font-weight:700;">Not Answered</span>`;
+
+      card.innerHTML = `
+        <div class="q-top-meta">
+          <span style="font-size:12px; color:#7dd3fc; font-weight:800;">Question ${currentQIdx + 1} of ${totalQ}</span>
+          ${clearBtnHTML}
+        </div>
+        ${passageHTML}
+        ${diagramHTML}
+        <p class="q-text-body">
+          <strong>Q${currentQIdx + 1}.</strong> ${sanitizePlainText(item.q)}
+        </p>
+        <div>
+          ${item.options.map((opt, optIdx) => `
+            <label class="option-label ${savedChoice === optIdx ? "picked" : ""}">
+              <input type="radio" name="active_q" value="${optIdx}" ${savedChoice === optIdx ? "checked" : ""} />
+              <span>${sanitizePlainText(opt)}</span>
+            </label>
+          `).join("")}
+        </div>
+      `;
+
+      const clearBtn = document.getElementById("clear-resp-btn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          playSound("click");
+          studentAnswers[currentQIdx] = -1;
+          renderPalette();
+          renderCurrentQuestion();
+          saveExamBackup();
+        });
+      }
+
+      card.querySelectorAll("input[type='radio']").forEach(radio => {
+        radio.addEventListener("change", (e) => {
+          playSound("click");
+          studentAnswers[currentQIdx] = parseInt(e.target.value);
+          renderPalette();
+          renderCurrentQuestion();
+          saveExamBackup();
+        });
+      });
+
+      document.getElementById("prev-q-btn").disabled = currentQIdx === 0;
+      const reviewBtn = document.getElementById("mark-review-btn");
+      reviewBtn.textContent = isFlaggedReview ? "🔖 Unmark Review" : "🔖 Mark Review";
+
+      const nextBtn = document.getElementById("next-q-btn");
+      if (currentQIdx < totalQ - 1) {
+        nextBtn.disabled = false;
+        nextBtn.textContent = "Next →";
+      } else {
+        nextBtn.disabled = true;
+        nextBtn.textContent = "Last Q";
+      }
+
+      const submitBtn = document.getElementById("submit-btn");
+      const isLastSubject = currentQueueIndex === selectedQueue.length - 1;
+      submitBtn.textContent = isLastSubject
+        ? "✅ Submit Exam"
+        : `✅ Submit & Next (${SUBJECT_META[selectedQueue[currentQueueIndex + 1]].label}) →`;
+    }
+
+    document.getElementById("prev-q-btn").addEventListener("click", () => {
+      if (currentQIdx > 0) {
+        playSound("click");
+        currentQIdx--;
+        renderPalette();
+        renderCurrentQuestion();
+        saveExamBackup();
+      }
+    });
+
+    document.getElementById("mark-review-btn").addEventListener("click", () => {
+      playSound("click");
+      markedForReview[currentQIdx] = !markedForReview[currentQIdx];
+      renderPalette();
+      renderCurrentQuestion();
+      saveExamBackup();
+    });
+
+    document.getElementById("next-q-btn").addEventListener("click", () => {
+      if (currentQIdx < activeQuestionsList.length - 1) {
+        playSound("click");
+        currentQIdx++;
+        renderPalette();
+        renderCurrentQuestion();
+        saveExamBackup();
+      }
+    });
+
+    // Smart Submit Summary Popup Modal
+    const submitModal = document.getElementById("submit-modal");
+    document.getElementById("submit-btn").addEventListener("click", () => {
+      playSound("click");
+      const sub = selectedQueue[currentQueueIndex];
+      const ansCount = studentAnswers.filter(v => v !== -1).length;
+      const revCount = markedForReview.filter(Boolean).length;
+      const unansCount = activeQuestionsList.length - ansCount;
+
+      document.getElementById("submit-modal-subtitle").textContent =
+        `Review your counts for ${SUBJECT_META[sub].label} before submitting:`;
+      document.getElementById("m-stat-ans").textContent = ansCount;
+      document.getElementById("m-stat-rev").textContent = revCount;
+      document.getElementById("m-stat-unans").textContent = unansCount;
+      submitModal.classList.remove("hidden");
+    });
+
+    document.getElementById("cancel-submit-btn").addEventListener("click", () => {
+      playSound("click");
+      submitModal.classList.add("hidden");
+    });
+
+    document.getElementById("confirm-submit-btn").addEventListener("click", () => {
+      submitModal.classList.add("hidden");
+      finishCurrentSubject("Normal Submission", false);
+    });
+     function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!examActive) return;
+        timeLeft--;
+        const timerEl = document.getElementById("timer-display");
+        const mins = String(Math.floor(Math.max(0, timeLeft) / 60)).padStart(2, "0");
+        const secs = String(Math.max(0, timeLeft) % 60).padStart(2, "0");
+        timerEl.textContent = `${mins}:${secs}`;
+
+        if (timeLeft === 60) {
+          playOneMinuteChime();
+        }
+        if (timeLeft <= 60 && timeLeft > 0) {
+          timerEl.classList.add("urgent");
+        } else {
+          timerEl.classList.remove("urgent");
+        }
+
+        if (timeLeft % 5 === 0) saveExamBackup();
+        if (timeLeft <= 0) finishCurrentSubject("Time Expired", true);
+      }, 1000);
+    }
+
+    function isStudentReadingScreen(landmarks) {
+      if (!landmarks || landmarks.length < 455) return true;
+      const noseTip = landmarks[1];
+      const leftCheek = landmarks[234];
+      const rightCheek = landmarks[454];
+      const faceWidth = Math.abs(rightCheek.x - leftCheek.x);
+      if (faceWidth < 0.05) return false;
+      const noseRatio = (noseTip.x - leftCheek.x) / faceWidth;
+      return noseRatio >= 0.24 && noseRatio <= 0.76;
+    }
+
+    function runAIProctorLoop() {
+      setInterval(() => {
+        if (!examActive || !currentProctorMode || !faceLandmarker || !objectDetector || video.readyState < 2) return;
+
+        const track = video.srcObject?.getVideoTracks()[0];
+        if (!track || !track.enabled || track.muted) {
+          finishCurrentSubject("Cheating Detected: Camera Disabled/Blocked", true);
+          return;
+        }
+
+        const now = performance.now();
+
+        // 1. Prohibited Electronics Detection (Books & Pens Allowed)
+        const objResult = objectDetector.detectForVideo(video, now);
+        const prohibitedDevice = (objResult.detections || []).find(det => {
+          const label = det.categories?.[0]?.categoryName?.toLowerCase() || "";
+          return ["cell phone", "laptop", "tablet", "tv", "remote"].includes(label);
+        });
+
+        if (prohibitedDevice) {
+          const detectedName = prohibitedDevice.categories[0].categoryName.toUpperCase();
+          proctorBox.classList.add("danger");
+          warningBanner.classList.remove("hidden");
+          warningBanner.innerHTML = `🚫 PROHIBITED DEVICE DETECTED (${detectedName})! Auto-submitting...`;
+          aiStatus.style.color = "#f87171";
+          aiStatus.textContent = `${detectedName} BANNED!`;
+          playHighWarningBeep();
+          finishCurrentSubject(`Cheating Detected: Prohibited Device (${detectedName})`, true);
+          return;
+        }
+
+        // 2. Face & Reading Gaze Tracking
+        const faceResult = faceLandmarker.detectForVideo(video, now);
+        const faces = faceResult.faceLandmarks || [];
+        const faceCount = faces.length;
+
+        if (faceCount === 1) {
+          if (isStudentReadingScreen(faces[0])) {
+            noFaceOrAwaySeconds = 0;
+            multiFaceSeconds = 0;
+            proctorBox.classList.remove("danger");
+            warningBanner.classList.add("hidden");
+            aiStatus.style.color = "#34d399";
+            aiStatus.textContent = "AI: OK ✓";
+          } else {
+            noFaceOrAwaySeconds++;
+            const remaining = Math.max(0, 7 - noFaceOrAwaySeconds);
+            proctorBox.classList.add("danger");
+            warningBanner.classList.remove("hidden");
+            warningBanner.innerHTML = `⚠️ LOOKING AWAY! Focus on screen within <span id="grace-countdown">${remaining}</span>s!`;
+            aiStatus.style.color = "#f87171";
+            aiStatus.textContent = `Away! (${noFaceOrAwaySeconds}/7s)`;
+            playHighWarningBeep();
+            if (noFaceOrAwaySeconds >= 7) {
+              finishCurrentSubject("AI Alert: Looked Away From Screen (7s Timeout)", true);
+            }
+          }
+        } else if (faceCount === 0) {
+          noFaceOrAwaySeconds++;
+          const remaining = Math.max(0, 7 - noFaceOrAwaySeconds);
+          proctorBox.classList.add("danger");
+          warningBanner.classList.remove("hidden");
+          warningBanner.innerHTML = `⚠️ FACE NOT VISIBLE! Look at camera within <span id="grace-countdown">${remaining}</span>s!`;
+          aiStatus.style.color = "#f87171";
+          aiStatus.textContent = `No Face! (${noFaceOrAwaySeconds}/7s)`;
+          playHighWarningBeep();
+          if (noFaceOrAwaySeconds >= 7) {
+            finishCurrentSubject("AI Alert: Left Camera Frame (7s Timeout)", true);
+          }
+        } else if (faceCount > 1) {
+          multiFaceSeconds++;
+          proctorBox.classList.add("danger");
+          warningBanner.classList.remove("hidden");
+          warningBanner.innerHTML = `⚠️ MULTIPLE FACES DETECTED (${faceCount})!`;
+          aiStatus.style.color = "#f87171";
+          aiStatus.textContent = `${faceCount} Faces!`;
+          playHighWarningBeep();
+          if (multiFaceSeconds >= 3) {
+            finishCurrentSubject("AI Alert: Multiple People Detected", true);
+          }
+        }
+      }, 1000);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (examActive && currentProctorMode && document.hidden) {
+        finishCurrentSubject("Cheating Detected: Switched Tab / Minimized", true);
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (examActive && currentProctorMode) {
+        finishCurrentSubject("Cheating Detected: Opened Another App / AI Tool", true);
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (examActive && currentProctorMode && !document.fullscreenElement) {
+        finishCurrentSubject("Cheating Detected: Exited Fullscreen Mode", true);
+      }
+    });
+
+    document.addEventListener("contextmenu", e => e.preventDefault());
+    document.addEventListener("copy", e => e.preventDefault());
+    document.addEventListener("paste", e => e.preventDefault());
+    document.addEventListener("cut", e => e.preventDefault());
+
+    async function finishCurrentSubject(reason, forceEndEntireQueue) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      examActive = false;
+      warningBanner.classList.add("hidden");
+      submitModal.classList.add("hidden");
+
+      const isCheating = reason !== "Normal Submission" && reason !== "Time Expired";
+      if (isCheating) {
+        anyFlagged = true;
+        playHighWarningBeep();
+      } else {
+        playSound("submit");
+      }
+
+      const sub = selectedQueue[currentQueueIndex];
+      const marksPerQ = parseFloat(activeExamData.marksPerQuestion) || 1;
+      const negMarks = parseFloat(activeExamData.negativeMarks) || 0;
+      const subMaxMarks = activeQuestionsList.length * marksPerQ;
+
+      // Record Single-Attempt Lock if enabled
+      if (activeExamData.singleAttempt === true) {
+        const lockKey = getAttemptKey(nameInput.value.trim(), classSelect.value, sub, activeExamData.updatedAt);
+        localStorage.setItem(lockKey, "1");
+      }
+
+      let subScore = 0;
+      let subCorrect = 0;
+      let subWrong = 0;
+      let subSkipped = 0;
+      const topicHeading = activeExamData.topicName ? ` (${sanitizePlainText(activeExamData.topicName)})` : "";
+      let subReviewHTML = `<h3 style="text-align:left; color:#fde047; margin:16px 0 8px;">📘 ${SUBJECT_META[sub].label}${topicHeading} — Review</h3>`;
+
+      activeQuestionsList.forEach((item, idx) => {
+        const chosenIdx = studentAnswers[idx];
+        const isSkipped = chosenIdx === -1;
+        const isCorrect = chosenIdx === item.answer;
+
+        if (isSkipped) {
+          subSkipped++;
+        } else if (isCorrect) {
+          subScore += marksPerQ;
+          subCorrect++;
+        } else {
+          subScore -= negMarks;
+          subWrong++;
+        }
+
+        const chosenText = isSkipped ? "Not Answered" : sanitizePlainText(item.options[chosenIdx]);
+        const correctText = sanitizePlainText(item.options[item.answer]);
+        const cardClass = isCorrect ? "correct" : (isSkipped ? "skipped" : "");
+
+        subReviewHTML += `
+          <div class="review-card ${cardClass}">
+            <p style="margin:0 0 5px; font-size:14px;"><strong>Q${idx + 1}. ${sanitizePlainText(item.q)}</strong></p>
+            <p style="margin:0; font-size:13px;">
+              Your Answer: <span style="color:${isCorrect ? "#34d399" : (isSkipped ? "#fbbf24" : "#fb7185")}; font-weight:700;">${chosenText}</span>
+              ${!isCorrect ? `<br>Correct Answer: <span style="color:#34d399; font-weight:700;">${correctText}</span>` : ""}
+            </p>
+            ${(!isCorrect && activeExamData.aiExplanationEnabled && item.explanation)
+              ? `<div class="ai-exp-box"><strong>💡 Explanation:</strong> ${sanitizePlainText(item.explanation)}</div>`
+              : ""}
+          </div>
+        `;
+      });
+
+      subScore = Math.round(subScore * 100) / 100;
+      grandScore = Math.round((grandScore + subScore) * 100) / 100;
+      grandMaxMarks += subMaxMarks;
+      grandCorrect += subCorrect;
+      grandWrong += subWrong;
+      grandSkipped += subSkipped;
+
+      completedSubjectSummaries.push({
+        subject: sub,
+        label: SUBJECT_META[sub].label + topicHeading,
+        score: subScore,
+        maxMarks: subMaxMarks,
+        reviewHTML: subReviewHTML
+      });
+
+      const subjectScoresObj = {};
+      completedSubjectSummaries.forEach(s => {
+        subjectScoresObj[s.subject] = { score: s.score, maxMarks: s.maxMarks };
+      });
+
+      const hasMoreSubjects = !forceEndEntireQueue && (currentQueueIndex + 1 < selectedQueue.length);
+
+      await safeFirebaseUpdate("exam_sessions/" + masterSessionId, {
+        subjectScores: subjectScoresObj,
+        score: grandScore,
+        maxMarks: grandMaxMarks,
+        status: hasMoreSubjects
+          ? "In Progress"
+          : (anyFlagged ? "Auto-Submitted (Flagged)" : "Submitted"),
+        reason: hasMoreSubjects
+          ? `Completed ${sub} (${subScore}/${subMaxMarks}) • Writing ${selectedQueue[currentQueueIndex + 1]}`
+          : reason,
+        submittedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+
+      if (hasMoreSubjects) {
+        startSubjectInQueue(currentQueueIndex + 1);
+      } else {
+        finalizeEntireSession(reason);
+      }
+                                 }
+       function generateAndDownloadCertificate(studentName, studentClass, subjectLine, score, maxMarks) {
+      const canvas = document.getElementById("cert-canvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, "#1e1b4b");
+      bgGrad.addColorStop(0.5, "#311042");
+      bgGrad.addColorStop(1, "#064e3b");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      const drawRangoli = (cx, cy, r) => {
+        const colors = ["#f43f5e", "#f59e0b", "#10b981", "#38bdf8", "#e879f9"];
+        colors.forEach((col, i) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r - i * 24, 0, Math.PI * 2);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 4;
+          ctx.setLineDash([12, 8]);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+      };
+      drawRangoli(80, 80, 150);
+      drawRangoli(W - 80, 80, 150);
+      drawRangoli(80, H - 80, 150);
+      drawRangoli(W - 80, H - 80, 150);
+
+      const borderGrad = ctx.createLinearGradient(0, 0, W, H);
+      borderGrad.addColorStop(0, "#f43f5e");
+      borderGrad.addColorStop(0.35, "#fbbf24");
+      borderGrad.addColorStop(0.7, "#10b981");
+      borderGrad.addColorStop(1, "#38bdf8");
+      ctx.strokeStyle = borderGrad;
+      ctx.lineWidth = 14;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(48, 48, W - 96, H - 96);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fde047";
+      ctx.font = "bold 27px 'Segoe UI', sans-serif";
+      ctx.fillText("PM SHRI TELANGANA MODEL SCHOOL AND JR COLLEGE PEGADAPALLY", W / 2, 130);
+
+      ctx.fillStyle = "#f472b6";
+      ctx.font = "900 46px 'Segoe UI', sans-serif";
+      ctx.fillText("CERTIFICATE OF MERIT", W / 2, 205);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(W / 2 - 220, 225, 440, 4);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "24px 'Segoe UI', sans-serif";
+      ctx.fillText("This merit certificate is proudly awarded to", W / 2, 288);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 46px 'Segoe UI', sans-serif";
+      ctx.fillText(studentName.toUpperCase(), W / 2, 360);
+
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = "bold 23px 'Segoe UI', sans-serif";
+      ctx.fillText(`Class / Group: ${studentClass}`, W / 2, 408);
+
+      ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+      ctx.fillRect(120, 452, W - 240, 180);
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(120, 452, W - 240, 180);
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 22px 'Segoe UI', 'Noto Sans Telugu', sans-serif";
+      ctx.fillText(`Subjects: ${subjectLine}`, W / 2, 515);
+
+      ctx.fillStyle = "#34d399";
+      ctx.font = "900 40px 'Segoe UI', sans-serif";
+      ctx.fillText(`Total Marks Scored: ${score} / ${maxMarks}`, W / 2, 585);
+
+      const todayStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" });
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "22px 'Segoe UI', sans-serif";
+      ctx.fillText(`Issued on: ${todayStr} • Verified CBT Assessment`, W / 2, 715);
+
+      const link = document.createElement("a");
+      link.download = `${studentName.replace(/\s+/g, "_")}_Merit_Certificate.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function finalizeEntireSession(finalReason) {
+      clearInterval(timerInterval);
+      clearExamBackup();
+      stopEnjoyableBgMusic();
+      document.getElementById("camera-privacy-banner").classList.add("hidden");
+      warningBanner.classList.add("hidden");
+
+      if (sharedStream) {
+        sharedStream.getTracks().forEach(t => t.stop());
+      }
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+
+      document.getElementById("quiz-screen").classList.add("hidden");
+      proctorBox.classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      const name = nameInput.value.trim();
+      const sClass = classSelect.value;
+
+      document.getElementById("result-title").textContent = anyFlagged ? "⚠️ Auto-Submitted (Violation)" : "🎉 Exam Completed";
+      document.getElementById("result-title").style.color = anyFlagged ? "#fb7185" : "#34d399";
+      document.getElementById("result-reason").textContent = "Status: " + finalReason;
+      document.getElementById("score-display").textContent = `Total Marks: ${grandScore} / ${grandMaxMarks}`;
+      document.getElementById("sum-correct").textContent = grandCorrect;
+      document.getElementById("sum-wrong").textContent = grandWrong;
+      document.getElementById("sum-skipped").textContent = grandSkipped;
+
+      const breakdownHTML = completedSubjectSummaries.length > 1
+        ? `<div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:12px;">
+            ${completedSubjectSummaries.map(s => `<span style="background:#1e293b; border:1px solid #38bdf8; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700;">${s.label}: <strong style="color:#34d399;">${s.score}/${s.maxMarks}</strong></span>`).join("")}
+           </div>`
+        : "";
+
+      document.getElementById("review-container").innerHTML =
+        breakdownHTML + completedSubjectSummaries.map(s => s.reviewHTML).join("");
+
+      const certSubjects = completedSubjectSummaries.map(s => s.label).join(", ");
+      if (!anyFlagged) {
+        const certBtn = document.getElementById("download-cert-btn");
+        certBtn.classList.remove("hidden");
+        certBtn.onclick = () => {
+          playSound("submit");
+          generateAndDownloadCertificate(name, sClass, certSubjects, grandScore, grandMaxMarks);
+        };
+      }
+
+      // 1-Tap Share Score Summary
+      document.getElementById("share-score-btn").onclick = async () => {
+        playSound("click");
+        const shareText = `🎓 PM SHRI TGMS Pegadapally CBT Result\n👤 Student: ${name} (${sClass})\n📘 Subjects: ${certSubjects}\n🏆 Score: ${grandScore} / ${grandMaxMarks} (Correct: ${grandCorrect}, Wrong: ${grandWrong})`;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: "TGMS Exam Result", text: shareText });
+          } catch (e) {}
+        } else {
+          await navigator.clipboard.writeText(shareText);
+          alert("Score summary copied! You can paste and share it now.");
+        }
+      };
+
+      // Post-Exam Portal Review & Suggestions Handler
+      document.querySelectorAll("#feedback-stars .star-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          playSound("click");
+          selectedFeedbackStars = parseInt(btn.dataset.star);
+          document.querySelectorAll("#feedback-stars .star-btn").forEach(b => {
+            b.classList.toggle("active", parseInt(b.dataset.star) <= selectedFeedbackStars);
+          });
+        });
+      });
+
+      document.getElementById("submit-feedback-btn").onclick = async () => {
+        const comment = document.getElementById("feedback-comment").value.trim();
+        const statusMsg = document.getElementById("feedback-status-msg");
+        const fbBtn = document.getElementById("submit-feedback-btn");
+        if (!comment) {
+          statusMsg.style.color = "#fda4af";
+          statusMsg.textContent = "Please type a short review or suggestion first.";
+          return;
+        }
+        fbBtn.disabled = true;
+        try {
+          await push(ref(db, "portal_feedback"), {
+            name,
+            class: sClass,
+            subjects: certSubjects,
+            rating: selectedFeedbackStars,
+            comment,
+            submittedAt: new Date().toLocaleString("en-IN")
+          });
+          playSound("submit");
+          statusMsg.style.color = "#34d399";
+          statusMsg.textContent = "✅ Thank you! Your portal review has been sent.";
+          document.getElementById("feedback-comment").value = "";
+        } catch (e) {
+          fbBtn.disabled = false;
+          statusMsg.style.color = "#fda4af";
+          statusMsg.textContent = "Could not send right now. Check internet connection.";
+        }
+      };
+    }
+
+    // Freely Draggable Camera Box (Touch + Mouse) & 1-Tap Corner Switcher
+    (() => {
+      const box = document.getElementById("proctor-box");
+      const cornerBtn = document.getElementById("cam-corner-btn");
+      let isDragging = false;
+      let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+      const corners = [
+        { top: "auto", bottom: "84px", left: "auto", right: "10px" },
+        { top: "64px", bottom: "auto", left: "auto", right: "10px" },
+        { top: "64px", bottom: "auto", left: "10px", right: "auto" },
+        { top: "auto", bottom: "84px", left: "10px", right: "auto" }
+      ];
+      let cornerIdx = 0;
+
+      cornerBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        cornerIdx = (cornerIdx + 1) % corners.length;
+        const pos = corners[cornerIdx];
+        box.style.top = pos.top;
+        box.style.bottom = pos.bottom;
+        box.style.left = pos.left;
+        box.style.right = pos.right;
+      });
+
+      const onPointerDown = (clientX, clientY) => {
+        const rect = box.getBoundingClientRect();
+        isDragging = true;
+        startX = clientX;
+        startY = clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+        box.style.left = origLeft + "px";
+        box.style.top = origTop + "px";
+        box.style.right = "auto";
+        box.style.bottom = "auto";
+      };
+
+      const onPointerMove = (clientX, clientY) => {
+        if (!isDragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        const maxLeft = window.innerWidth - box.offsetWidth - 6;
+        const maxTop = window.innerHeight - box.offsetHeight - 6;
+        const newLeft = Math.min(Math.max(6, origLeft + dx), maxLeft);
+        const newTop = Math.min(Math.max(6, origTop + dy), maxTop);
+        box.style.left = newLeft + "px";
+        box.style.top = newTop + "px";
+      };
+
+      const onPointerUp = () => { isDragging = false; };
+
+      box.addEventListener("mousedown", (e) => {
+        if (e.target === cornerBtn) return;
+        onPointerDown(e.clientX, e.clientY);
+      });
+      window.addEventListener("mousemove", (e) => onPointerMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", onPointerUp);
+
+      box.addEventListener("touchstart", (e) => {
+        if (e.target === cornerBtn) return;
+        const t = e.touches[0];
+        onPointerDown(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener("touchmove", (e) => {
+        if (!isDragging) return;
+        const t = e.touches[0];
+        onPointerMove(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener("touchend", onPointerUp);
+    })();
+  </script>
+</body>
+</html>
