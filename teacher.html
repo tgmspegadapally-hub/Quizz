@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TGMS Teacher" />
+  <link rel="manifest" href="./manifest-teacher.json" />
+  <title>TGMS Teacher Desk - PM SHRI Telangana Model School & Jr College Pegadapally</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 12px;
+      color: #f8fafc;
+      background: radial-gradient(circle at top left, #4c1d95 0%, #1e1b4b 38%, #0f172a 75%, #064e3b 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .rangoli-corner {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      opacity: 0.2;
+      animation: spinSlow 52s linear infinite;
+    }
+    .rangoli-tl { top: -110px; left: -110px; }
+    .rangoli-br { bottom: -110px; right: -110px; animation-direction: reverse; }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(16px);
+      padding: 18px 16px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+    }
+    .card-glow::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #f43f5e, #f59e0b, #10b981, #38bdf8, #a855f7);
+      z-index: -1;
+    }
+    .school-header {
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(245, 158, 11, 0.16), rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      margin-bottom: 12px;
+    }
+    .school-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #f59e0b, #ec4899);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .school-title {
+      margin: 0;
+      font-size: clamp(16px, 3.2vw, 23px);
+      background: linear-gradient(90deg, #fde047, #fb7185, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+
+    /* PWA Install Banner */
+    .pwa-install-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.25));
+      border: 1.5px solid #34d399;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Ceremonial Principal Message Card for Faculty */
+    .principal-card {
+      background: linear-gradient(135deg, rgba(49, 46, 129, 0.78), rgba(112, 26, 117, 0.58));
+      border: 1.5px solid #fbbf24;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 25px rgba(251, 191, 36, 0.16);
+    }
+    .principal-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 7px;
+    }
+    .principal-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+      border: 2px solid #fde047;
+    }
+    .principal-name { font-size: 14.5px; font-weight: 800; color: #fde047; margin: 0; }
+    .principal-role { font-size: 11.5px; color: #fbcfe8; font-weight: 600; margin: 0; }
+    .principal-text { margin: 0; font-size: 13px; line-height: 1.55; color: #f8fafc; }
+
+    label { display: block; font-size: 12.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
+    input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1.5px solid #475569;
+      background: rgba(30, 41, 59, 0.96);
+      color: #fff;
+      font-size: 14px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #f472b6;
+      box-shadow: 0 0 10px rgba(244, 114, 182, 0.3);
+    }
+
+    button {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.35);
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; box-shadow: none; }
+    .hidden { display: none !important; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 760px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #fde047;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .stat-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-box span { font-size: 11px; color: #94a3b8; font-weight: 700; display: block; }
+    .stat-box strong { font-size: 22px; }
+
+    /* Read-Only Live Exams Strip */
+    .live-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .live-chip {
+      background: rgba(6, 78, 59, 0.65);
+      border: 1px solid #10b981;
+      color: #ecfdf5;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    /* Stream & Year Readiness Progress Bars */
+    .bar-row { margin-bottom: 9px; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .bar-track {
+      background: #1e293b;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #10b981, #fbbf24);
+      border-radius: 999px;
+      transition: width 0.4s;
+    }
+
+    /* Talent & Mentoring Cards */
+    .talent-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      background: rgba(30, 41, 59, 0.88);
+      border-radius: 11px;
+      margin-bottom: 7px;
+      border: 1px solid #334155;
+    }
+    .mentor-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      background: rgba(127, 29, 29, 0.25);
+      border-radius: 11px;
+      margin-bottom: 7px;
+      border-left: 4px solid #fb7185;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid #334155; text-align: left; }
+    th { background: rgba(30, 41, 59, 0.95); color: #fde047; font-weight: 800; }
+    tr.clickable-row { cursor: pointer; transition: background 0.12s; }
+    tr.clickable-row:hover { background: rgba(56, 189, 248, 0.14); }
+    tr.flagged-row { background: rgba(220, 38, 38, 0.16); }
+
+    /* Student Talent Snapshot Modal & Print Modal */
+    .overlay-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .snapshot-box {
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 18px;
+      padding: 18px;
+      width: 100%;
+      max-width: 540px;
+      margin-top: 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+    .print-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+      border-radius: 12px;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #print-modal, #print-modal * { visibility: visible; }
+      #print-modal { position: absolute; left: 0; top: 0; width: 100%; background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decor">
+    <svg class="rangoli-corner rangoli-tl" viewBox="0 0 200 200">
+      <g transform="translate(100,100)">
+        <circle r="92" fill="none" stroke="#f43f5e" stroke-width="3" stroke-dasharray="8 6"/>
+        <circle r="74" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="12 6"/>
+        <polygon points="0,-88 22,-22 88,0 22,22 0,88 -22,22 -88,0 -22,-22" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <circle r="18" fill="#fbbf24"/>
+      </g>
+    </svg>
+    <svg class="rangoli-corner rangoli-br" viewBox="0 0 200 200">
+      <g transform="translate(100,100)">
+        <circle r="92" fill="none" stroke="#a855f7" stroke-width="3" stroke-dasharray="10 5"/>
+        <circle r="72" fill="none" stroke="#34d399" stroke-width="4" stroke-dasharray="6 6"/>
+        <circle r="16" fill="#ec4899"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- STUDENT TALENT SNAPSHOT MODAL -->
+  <div id="snapshot-modal" class="overlay-modal hidden">
+    <div class="snapshot-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid #334155; padding-bottom:10px;">
+        <div>
+          <h3 id="snap-name" style="margin:0; color:#fde047; font-size:18px;"></h3>
+          <p id="snap-class" style="margin:2px 0 0; font-size:12.5px; color:#7dd3fc; font-weight:700;"></p>
+        </div>
+        <button type="button" id="close-snap-btn" class="btn-sm" style="background:#475569;">✖ Close</button>
+      </div>
+      <div id="snap-body" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE CLASS MARK SHEET & TOPPER LIST MODAL -->
+  <div id="print-modal" class="overlay-modal hidden" style="flex-direction:column; align-items:center;">
+    <div class="no-print" style="max-width:860px; width:100%; margin-bottom:10px; display:flex; gap:8px; justify-content:flex-end;">
+      <button type="button" id="trigger-print-btn" style="background:#10b981;">🖨️ Print / Save as PDF</button>
+      <button type="button" id="close-print-btn" style="background:#475569;">✖ Close</button>
+    </div>
+    <div id="print-area" class="print-sheet"></div>
+  </div>
+
+  <div class="container">
+    <!-- PRIVATE FACULTY LOGIN GATE (ZERO PASSWORD HINT SHOWN) -->
+    <div id="login-screen" class="card card-glow" style="max-width:440px; margin:40px auto;">
+      <div class="school-header">
+        <span class="school-badge">🎓 Faculty Performance & Talent Desk</span>
+        <h1 class="school-title" style="font-size:19px;">PM SHRI TELANGANA MODEL SCHOOL AND JR COLLEGE PEGADAPALLY</h1>
+        <p style="margin:4px 0 0; font-size:12px; color:#cbd5e1;">Student Marks, Topper Recognition & Stream Analytics</p>
+      </div>
+
+      <label for="teacher-pwd">Faculty Access Passcode</label>
+      <input type="password" id="teacher-pwd" placeholder="Enter faculty passcode..." autocomplete="off" />
+      <button type="button" id="login-btn" style="width:100%;">🔓 Enter Teacher Desk</button>
+      <p id="login-err" style="color:#fda4af; font-size:13px; font-weight:700; text-align:center; margin:10px 0 0;"></p>
+    </div>
+     <!-- UNLOCKED FACULTY PERFORMANCE & TALENT PORTAL -->
+    <div id="teacher-panel" class="hidden">
+      <div class="card card-glow" style="padding:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span class="school-badge">🎓 TGMS Teacher Desk • Read-Only Talent & Marks View</span>
+            <h1 class="school-title" style="font-size:19px; text-align:left;">PM SHRI TELANGANA MODEL SCHOOL AND JR COLLEGE PEGADAPALLY</h1>
+          </div>
+          <button type="button" id="logout-btn" class="btn-sm" style="background:#334155;">🔒 Lock Desk</button>
+        </div>
+
+        <!-- DOWNLOAD AS TEACHER APP (PWA INSTALL BANNER) -->
+        <div id="pwa-install-banner" class="pwa-install-banner hidden">
+          <div style="flex:1; min-width:190px; font-size:12.5px; color:#ecfdf5;">
+            <strong style="color:#fde047;">📲 Install TGMS Teacher Desk as App</strong><br>
+            <span id="pwa-install-desc">Pin to your phone or PC home screen for instant access to student marks!</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="pwa-install-btn" class="btn-sm" style="background:linear-gradient(135deg,#10b981,#0284c7);">Install App</button>
+            <button type="button" id="pwa-dismiss-btn" class="btn-sm" style="background:#1e293b; border:1px solid #475569;">Not Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRINCIPAL'S MESSAGE TO TEACHERS -->
+      <div class="principal-card">
+        <div class="principal-header">
+          <div class="principal-avatar">🎓</div>
+          <div>
+            <p class="principal-name">From the Desk of Principal Sri Prabhakar Reddy Kotha</p>
+            <p class="principal-role">Principal • PM SHRI Telangana Model School & Jr College, Pegadapally</p>
+          </div>
+        </div>
+        <p class="principal-text">
+          "Dear Faculty Members, we have developed this digital CBT portal to encourage our students, build competitive exam confidence, and discover their academic talent across <strong>1st & 2nd Year MPC, BiPC, and CEC</strong>. I am proceeding this portal for your access so you can monitor subject-wise marks, appreciate rising toppers in your classes, and mentor students who need extra academic support."
+        </p>
+      </div>
+
+      <!-- READ-ONLY LIVE EXAMS STATUS STRIP -->
+      <div class="card" style="padding:12px 14px;">
+        <div class="section-title" style="margin-bottom:6px; font-size:13.5px;">
+          <span>🟢 Currently LIVE Exams (<span id="live-exams-count">0</span> / 24 Subjects)</span>
+          <span style="font-size:11px; color:#94a3b8;">Read-Only Status</span>
+        </div>
+        <div class="live-chips-wrap" id="live-exams-strip"></div>
+      </div>
+        <!-- OVERALL SUMMARY STATS & STREAM READINESS BARS -->
+      <div class="card">
+        <div class="stat-row">
+          <div class="stat-box"><span>Total Attempts</span><strong id="t-stat-total" style="color:#38bdf8;">0</strong></div>
+          <div class="stat-box"><span>Completed</span><strong id="t-stat-sub" style="color:#34d399;">0</strong></div>
+          <div class="stat-box"><span>Class Average</span><strong id="t-stat-avg" style="color:#fde047;">0%</strong></div>
+          <div class="stat-box"><span>Highest Score</span><strong id="t-stat-high" style="color:#f472b6;">0%</strong></div>
+        </div>
+
+        <div class="section-title" style="font-size:13.5px;">
+          <span>📊 Stream & Year Readiness Comparison (MPC • BiPC • CEC)</span>
+        </div>
+        <div class="grid-2" id="stream-readiness-bars"></div>
+      </div>
+
+      <!-- SUBJECT-WISE TALENT FINDER & NEEDS MENTORING (< 40%) -->
+      <div class="card">
+        <div class="section-title">
+          <span>🌟 Subject-Wise Talent Finder & Student Support</span>
+          <select id="talent-filter" style="width:auto; min-width:220px; margin:0; padding:6px 10px; font-size:12.5px;"></select>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h4 style="margin:0 0 8px; color:#34d399; font-size:13.5px;">🏆 Top Performers (Tap 📲 to Appreciate)</h4>
+            <div id="topper-talent-list"></div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 8px; color:#fda4af; font-size:13.5px;">🎯 Needs Academic Mentoring (&lt; 40% Score)</h4>
+            <div id="needs-mentoring-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPLETE SEARCHABLE MARK SHEET TABLE (READ-ONLY) -->
+      <div class="card">
+        <div class="section-title">
+          <span>📋 Student Mark Sheet (Tap Any Student for Full Profile)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="print-sheet-btn" class="btn-sm" style="background:#2563eb;">🖨️ Print Mark Sheet</button>
+            <button type="button" id="export-csv-btn" class="btn-sm" style="background:#059669;">📥 Export CSV</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:8px;">
+          <input type="text" id="t-search" placeholder="🔍 Search student name..." />
+          <select id="t-class-filter">
+            <option value="ALL">All Classes & Groups</option>
+            <option value="1st Year MPC">1st Year MPC</option>
+            <option value="1st Year BiPC">1st Year BiPC</option>
+            <option value="1st Year CEC">1st Year CEC</option>
+            <option value="2nd Year MPC">2nd Year MPC</option>
+            <option value="2nd Year BiPC">2nd Year BiPC</option>
+            <option value="2nd Year CEC">2nd Year CEC</option>
+          </select>
+          <select id="t-status-filter">
+            <option value="ALL">All Statuses</option>
+            <option value="Submitted">✅ Completed Only</option>
+            <option value="In Progress">⏳ Writing Live Only</option>
+            <option value="FLAGGED">⚠️ Flagged Only</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Class / Group</th>
+                <th>Subject-Wise Marks</th>
+                <th>Total</th>
+                <th>Accuracy</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { db, playSound } from "./firebase-config.js";
+    import { ref, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    const SUBJECTS_24 = [
+      { key: "Telugu-1",            label: "తెలుగు 1st Year" },
+      { key: "English-1",           label: "English 1st Year" },
+      { key: "Maths-1A",            label: "Maths-1A (1st Year)" },
+      { key: "Maths-1B",            label: "Maths-1B (1st Year)" },
+      { key: "Physics-1",           label: "Physics 1st Year" },
+      { key: "Chemistry-1",         label: "Chemistry 1st Year" },
+      { key: "Botany-1",            label: "Botany 1st Year" },
+      { key: "Zoology-1",           label: "Zoology 1st Year" },
+      { key: "Political-Science-1", label: "Political Science 1st Year" },
+      { key: "Commerce-1",          label: "Commerce 1st Year" },
+      { key: "Economics-1",         label: "Economics 1st Year" },
+      { key: "Accountancy-1",       label: "Accountancy 1st Year" },
+
+      { key: "Telugu-2",            label: "తెలుగు 2nd Year" },
+      { key: "English-2",           label: "English 2nd Year" },
+      { key: "Maths-2A",            label: "Maths-2A (2nd Year)" },
+      { key: "Maths-2B",            label: "Maths-2B (2nd Year)" },
+      { key: "Physics-2",           label: "Physics 2nd Year" },
+      { key: "Chemistry-2",         label: "Chemistry 2nd Year" },
+      { key: "Botany-2",            label: "Botany 2nd Year" },
+      { key: "Zoology-2",           label: "Zoology 2nd Year" },
+      { key: "Political-Science-2", label: "Political Science 2nd Year" },
+      { key: "Commerce-2",          label: "Commerce 2nd Year" },
+      { key: "Economics-2",         label: "Economics 2nd Year" },
+      { key: "Accountancy-2",       label: "Accountancy 2nd Year" }
+    ];
+
+    const ALL_CLASSES = [
+      "1st Year MPC", "1st Year BiPC", "1st Year CEC",
+      "2nd Year MPC", "2nd Year BiPC", "2nd Year CEC"
+    ];
+
+    let liveExams = {};
+    let allSessions = [];
+
+    // Register Service Worker for Installable App (PWA)
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    // PWA Install Prompt Logic
+    let deferredTeacherPrompt = null;
+    const pwaBanner = document.getElementById("pwa-install-banner");
+    const pwaInstallBtn = document.getElementById("pwa-install-btn");
+    const pwaDismissBtn = document.getElementById("pwa-dismiss-btn");
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+    if (!isStandalone && localStorage.getItem("tgms_teacher_pwa_dismissed") !== "1") {
+      if (isIOS) {
+        pwaBanner.classList.remove("hidden");
+        document.getElementById("pwa-install-desc").innerHTML = "On iPhone/iPad: tap <strong>Share (⬆️)</strong> then <strong>Add to Home Screen</strong>.";
+        pwaInstallBtn.classList.add("hidden");
+      }
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredTeacherPrompt = e;
+        pwaBanner.classList.remove("hidden");
+      });
+    }
+
+    pwaInstallBtn.addEventListener("click", async () => {
+      if (!deferredTeacherPrompt) return;
+      deferredTeacherPrompt.prompt();
+      const res = await deferredTeacherPrompt.userChoice;
+      if (res.outcome === "accepted") pwaBanner.classList.add("hidden");
+      deferredTeacherPrompt = null;
+    });
+
+    pwaDismissBtn.addEventListener("click", () => {
+      pwaBanner.classList.add("hidden");
+      localStorage.setItem("tgms_teacher_pwa_dismissed", "1");
+    });
+
+    // Private Faculty Login Gate (Passcode: tgms2026 — No Default Hint Shown)
+    function unlockTeacherDesk() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("teacher-panel").classList.remove("hidden");
+      sessionStorage.setItem("tgms_teacher_unlocked", "1");
+    }
+
+    if (sessionStorage.getItem("tgms_teacher_unlocked") === "1") {
+      unlockTeacherDesk();
+    }
+
+    document.getElementById("login-btn").addEventListener("click", () => {
+      const pwd = document.getElementById("teacher-pwd").value.trim();
+      if (pwd === "tgms2026") {
+        playSound("submit");
+        unlockTeacherDesk();
+      } else {
+        document.getElementById("login-err").textContent = "❌ Incorrect passcode. Access denied.";
+      }
+    });
+
+    document.getElementById("teacher-pwd").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("login-btn").click();
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      sessionStorage.removeItem("tgms_teacher_unlocked");
+      location.reload();
+    });
+
+    // Populate Talent Finder Filter (Overall + 6 Classes + All 24 Subjects)
+    const talentFilter = document.getElementById("talent-filter");
+    talentFilter.innerHTML = `
+      <option value="ALL">🌟 Overall Top Performers (All Subjects)</option>
+      <optgroup label="By Class & Group">
+        ${ALL_CLASSES.map(c => `<option value="CLASS:${c}">${c}</option>`).join("")}
+      </optgroup>
+      <optgroup label="By Individual Subject (24 Subjects)">
+        ${SUBJECTS_24.map(s => `<option value="SUB:${s.key}">${s.label}</option>`).join("")}
+      </optgroup>
+    `;
+
+    // Read-Only Live Exams Strip Listener
+    onValue(ref(db, "exams"), (snapshot) => {
+      liveExams = snapshot.val() || {};
+      const liveList = SUBJECTS_24.filter(s => liveExams[s.key]?.questions?.length > 0);
+      document.getElementById("live-exams-count").textContent = liveList.length;
+      const strip = document.getElementById("live-exams-strip");
+
+      if (!liveList.length) {
+        strip.innerHTML = `<span style="color:#94a3b8; font-size:12.5px;">No exams are currently live.</span>`;
+        return;
+      }
+
+      strip.innerHTML = liveList.map(s => {
+        const ex = liveExams[s.key];
+        const topic = ex.topicName ? ` • ${ex.topicName}` : "";
+        return `<span class="live-chip">✅ ${s.label}${topic} (${ex.questions.length} Qs)</span>`;
+      }).join("");
+    });
+
+    // Read-Only Student Exam Sessions Listener
+    onValue(ref(db, "exam_sessions"), (snapshot) => {
+      const raw = snapshot.val() || {};
+      allSessions = Object.entries(raw)
+        .map(([id, val]) => ({ id, ...val }))
+        .reverse();
+      renderAllTeacherViews();
+    });
+    function renderAllTeacherViews() {
+      const completed = allSessions.filter(s => s.status === "Submitted" && (s.maxMarks || 0) > 0);
+      const pcts = completed.map(s => Math.round(((s.score || 0) / s.maxMarks) * 100));
+      const avgPct = pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : 0;
+      const highPct = pcts.length ? Math.max(...pcts) : 0;
+
+      document.getElementById("t-stat-total").textContent = allSessions.length;
+      document.getElementById("t-stat-sub").textContent = completed.length;
+      document.getElementById("t-stat-avg").textContent = `${avgPct}%`;
+      document.getElementById("t-stat-high").textContent = `${highPct}%`;
+
+      renderStreamReadinessBars(completed);
+      renderTalentAndMentoring(completed);
+      renderMarkSheetTable();
+    }
+
+    function renderStreamReadinessBars(completed) {
+      const container = document.getElementById("stream-readiness-bars");
+      container.innerHTML = ALL_CLASSES.map(cls => {
+        const rows = completed.filter(s => s.class === cls);
+        const avg = rows.length
+          ? Math.round(rows.reduce((acc, r) => acc + ((r.score || 0) / r.maxMarks) * 100, 0) / rows.length)
+          : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>${cls} <span style="color:#94a3b8; font-weight:600;">(${rows.length} completed)</span></span>
+              <span style="color:#34d399;">${avg}%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${avg}%;"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTalentAndMentoring(completed) {
+      const filterVal = talentFilter.value;
+      let entries = [];
+      let contextTitle = "Overall CBT Assessment";
+
+      if (filterVal.startsWith("SUB:")) {
+        const subKey = filterVal.slice(4);
+        contextTitle = SUBJECTS_24.find(s => s.key === subKey)?.label || subKey;
+        completed.forEach(s => {
+          if (s.subjectScores && s.subjectScores[subKey] && s.subjectScores[subKey].maxMarks > 0) {
+            const sc = s.subjectScores[subKey];
+            entries.push({
+              name: s.name,
+              class: s.class,
+              score: sc.score,
+              maxMarks: sc.maxMarks,
+              pct: Math.round(((sc.score || 0) / sc.maxMarks) * 100)
+            });
+          } else if (s.subject === subKey && s.maxMarks > 0) {
+            entries.push({
+              name: s.name,
+              class: s.class,
+              score: s.score,
+              maxMarks: s.maxMarks,
+              pct: Math.round(((s.score || 0) / s.maxMarks) * 100)
+            });
+          }
+        });
+      } else if (filterVal.startsWith("CLASS:")) {
+        const cls = filterVal.slice(6);
+        contextTitle = cls;
+        entries = completed
+          .filter(s => s.class === cls)
+          .map(s => ({
+            name: s.name,
+            class: s.class,
+            score: s.score,
+            maxMarks: s.maxMarks,
+            pct: Math.round(((s.score || 0) / s.maxMarks) * 100)
+          }));
+      } else {
+        entries = completed.map(s => ({
+          name: s.name,
+          class: s.class,
+          score: s.score,
+          maxMarks: s.maxMarks,
+          pct: Math.round(((s.score || 0) / s.maxMarks) * 100)
+        }));
+      }
+
+      // Top Performers (Top 8)
+      const toppers = [...entries].sort((a, b) => b.pct - a.pct || b.score - a.score).slice(0, 8);
+      const topperEl = document.getElementById("topper-talent-list");
+      const medals = ["🥇", "🥈", "🥉"];
+
+      if (!toppers.length) {
+        topperEl.innerHTML = `<p style="color:#94a3b8; font-size:12.5px;">No completed scores in this filter yet.</p>`;
+      } else {
+        topperEl.innerHTML = toppers.map((t, idx) => `
+          <div class="talent-row">
+            <div>
+              <strong>${medals[idx] || `#${idx + 1}`} ${t.name}</strong>
+              <span style="font-size:11px; color:#7dd3fc;"> (${t.class})</span>
+              <div style="font-size:12px; color:#34d399; font-weight:800;">Score: ${t.score}/${t.maxMarks} (${t.pct}%)</div>
+            </div>
+            <button type="button" class="btn-sm appreciate-btn"
+              data-name="${t.name}" data-class="${t.class}" data-score="${t.score}/${t.maxMarks}" data-pct="${t.pct}" data-ctx="${contextTitle}"
+              style="background:linear-gradient(135deg,#0284c7,#10b981);">📲 Appreciate</button>
+          </div>
+        `).join("");
+
+        topperEl.querySelectorAll(".appreciate-btn").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            playSound("click");
+            const msg = `🌟 Star Performer Recognition — PM SHRI TGMS Pegadapally\n👏 Student: ${btn.dataset.name} (${btn.dataset.class})\n📘 Assessment: ${btn.dataset.ctx}\n🏆 Score: ${btn.dataset.score} (${btn.dataset.pct}%)\nKeep up the great work!`;
+            if (navigator.share) {
+              try {
+                await navigator.share({ title: "Star Performer", text: msg });
+              } catch (e) {}
+            } else {
+              await navigator.clipboard.writeText(msg);
+              alert("Appreciation message copied! Paste it in your class group to encourage the student.");
+            }
+          });
+        });
+      }
+
+      // Needs Academic Mentoring (< 40%)
+      const needsHelp = entries.filter(e => e.pct < 40).sort((a, b) => a.pct - b.pct).slice(0, 8);
+      const mentorEl = document.getElementById("needs-mentoring-list");
+      if (!needsHelp.length) {
+        mentorEl.innerHTML = `<p style="color:#34d399; font-size:12.5px;">🎉 All attempted students in this filter scored 40% or above!</p>`;
+      } else {
+        mentorEl.innerHTML = needsHelp.map(m => `
+          <div class="mentor-row">
+            <div>
+              <strong>${m.name}</strong> <span style="font-size:11px; color:#cbd5e1;">(${m.class})</span>
+              <div style="font-size:11.5px; color:#fda4af;">Needs extra practice in ${contextTitle}</div>
+            </div>
+            <strong style="color:#fb7185; font-size:13px;">${m.score}/${m.maxMarks} (${m.pct}%)</strong>
+          </div>
+        `).join("");
+      }
+    }
+    talentFilter.addEventListener("change", () => renderAllTeacherViews());
+
+    function getFilteredMarkRows() {
+      const q = document.getElementById("t-search").value.trim().toLowerCase();
+      const clsF = document.getElementById("t-class-filter").value;
+      const stF = document.getElementById("t-status-filter").value;
+
+      return allSessions.filter(s => {
+        if (q && !(s.name || "").toLowerCase().includes(q)) return false;
+        if (clsF !== "ALL" && s.class !== clsF) return false;
+        if (stF === "Submitted" && s.status !== "Submitted") return false;
+        if (stF === "In Progress" && s.status !== "In Progress") return false;
+        if (stF === "FLAGGED" && !(s.status || "").includes("Flagged")) return false;
+        return true;
+      });
+    }
+
+    function renderMarkSheetTable() {
+      const rows = getFilteredMarkRows();
+      const tbody = document.getElementById("teacher-tbody");
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8;">No matching student records found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(s => {
+        const isFlagged = (s.status || "").includes("Flagged");
+        const pct = (s.maxMarks || 0) > 0 ? Math.round(((s.score || 0) / s.maxMarks) * 100) : 0;
+        const breakdown = s.subjectScores
+          ? Object.entries(s.subjectScores).map(([k, v]) => `${k}: ${v.score}/${v.maxMarks}`).join(", ")
+          : (s.subject || "-");
+        return `
+          <tr class="clickable-row ${isFlagged ? "flagged-row" : ""}" data-student="${encodeURIComponent(s.name || "")}">
+            <td><strong style="color:#fde047;">${s.name || "Unknown"}</strong><br><span style="font-size:10.5px; color:#7dd3fc;">Tap for full history</span></td>
+            <td>${s.class || "-"}</td>
+            <td>${breakdown}</td>
+            <td><strong style="color:#34d399;">${s.score ?? 0}</strong> / ${s.maxMarks ?? 0}</td>
+            <td><strong>${pct}%</strong></td>
+            <td><span style="color:${isFlagged ? "#fb7185" : (s.status === "Submitted" ? "#34d399" : "#fde047")}; font-weight:700;">${s.status || "-"}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll(".clickable-row").forEach(tr => {
+        tr.addEventListener("click", () => {
+          const studentName = decodeURIComponent(tr.dataset.student);
+          openStudentSnapshot(studentName);
+        });
+      });
+    }
+
+    ["t-search", "t-class-filter", "t-status-filter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderMarkSheetTable);
+      document.getElementById(id).addEventListener("change", renderMarkSheetTable);
+    });
+
+    // Student Talent Snapshot Modal
+    function openStudentSnapshot(studentName) {
+      const studentAttempts = allSessions.filter(s => (s.name || "").toLowerCase() === studentName.toLowerCase());
+      if (!studentAttempts.length) return;
+
+      document.getElementById("snap-name").textContent = `👤 ${studentAttempts[0].name}`;
+      document.getElementById("snap-class").textContent = `Class / Group: ${studentAttempts[0].class || "-"} • Total Sessions: ${studentAttempts.length}`;
+
+      document.getElementById("snap-body").innerHTML = studentAttempts.map(att => {
+        const pct = (att.maxMarks || 0) > 0 ? Math.round(((att.score || 0) / att.maxMarks) * 100) : 0;
+        const subLines = att.subjectScores
+          ? Object.entries(att.subjectScores).map(([k, v]) => `• ${k}: <strong>${v.score}/${v.maxMarks}</strong>`).join("<br>")
+          : `• ${att.subject || "Exam"}: <strong>${att.score}/${att.maxMarks}</strong>`;
+        return `
+          <div style="background:rgba(30,41,59,0.9); border:1px solid #334155; border-radius:12px; padding:10px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+              <strong style="color:#34d399;">Total: ${att.score}/${att.maxMarks} (${pct}%)</strong>
+              <span style="font-size:11.5px; color:#cbd5e1;">${att.status} (${att.submittedAt || att.startedAt || ""})</span>
+            </div>
+            <div style="font-size:12.5px; color:#e2e8f0; line-height:1.45;">${subLines}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("snapshot-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("close-snap-btn").addEventListener("click", () => {
+      document.getElementById("snapshot-modal").classList.add("hidden");
+    });
+
+    // Print Class Mark Sheet
+    document.getElementById("print-sheet-btn").addEventListener("click", () => {
+      const rows = getFilteredMarkRows();
+      const clsLabel = document.getElementById("t-class-filter").value;
+      const todayStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" });
+
+      document.getElementById("print-area").innerHTML = `
+        <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:18px;">PM SHRI TELANGANA MODEL SCHOOL AND JR COLLEGE PEGADAPALLY</h2>
+          <p style="margin:4px 0; font-weight:700; font-size:14px;">Faculty Assessment Mark Sheet (${clsLabel === "ALL" ? "All Classes" : clsLabel})</p>
+          <p style="margin:0; font-size:12px;">Generated on: ${todayStr} • Total Records: ${rows.length}</p>
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:12.5px; color:#0f172a;">
+          <thead>
+            <tr style="background:#e2e8f0;">
+              <th style="border:1px solid #94a3b8; padding:6px;">S.No</th>
+              <th style="border:1px solid #94a3b8; padding:6px;">Student Name</th>
+              <th style="border:1px solid #94a3b8; padding:6px;">Class / Group</th>
+              <th style="border:1px solid #94a3b8; padding:6px;">Subjects & Marks</th>
+              <th style="border:1px solid #94a3b8; padding:6px;">Total</th>
+              <th style="border:1px solid #94a3b8; padding:6px;">%</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, i) => {
+              const pct = (r.maxMarks || 0) > 0 ? Math.round(((r.score || 0) / r.maxMarks) * 100) : 0;
+              const breakdown = r.subjectScores
+                ? Object.entries(r.subjectScores).map(([k, v]) => `${k}: ${v.score}/${v.maxMarks}`).join(", ")
+                : (r.subject || "-");
+              return `
+                <tr>
+                  <td style="border:1px solid #94a3b8; padding:6px;">${i + 1}</td>
+                  <td style="border:1px solid #94a3b8; padding:6px;"><strong>${r.name || "-"}</strong></td>
+                  <td style="border:1px solid #94a3b8; padding:6px;">${r.class || "-"}</td>
+                  <td style="border:1px solid #94a3b8; padding:6px;">${breakdown}</td>
+                  <td style="border:1px solid #94a3b8; padding:6px;">${r.score ?? 0}/${r.maxMarks ?? 0}</td>
+                  <td style="border:1px solid #94a3b8; padding:6px;">${pct}%</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+      document.getElementById("print-modal").classList.remove("hidden");
+    });
+
+    document.getElementById("trigger-print-btn").addEventListener("click", () => window.print());
+    document.getElementById("close-print-btn").addEventListener("click", () => {
+      document.getElementById("print-modal").classList.add("hidden");
+    });
+
+    // Export CSV Mark Sheet
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      const rows = getFilteredMarkRows();
+      if (!rows.length) return;
+      const csvLines = [["Student Name", "Class", "Subject Breakdown", "Score", "Max Marks", "Accuracy %", "Status"]];
+      rows.forEach(s => {
+        const pct = (s.maxMarks || 0) > 0 ? Math.round(((s.score || 0) / s.maxMarks) * 100) : 0;
+        const breakdown = s.subjectScores
+          ? Object.entries(s.subjectScores).map(([k, v]) => `${k}: ${v.score}/${v.maxMarks}`).join("; ")
+          : (s.subject || "");
+        csvLines.push([
+          `"${(s.name || "").replace(/"/g, '""')}"`,
+          `"${s.class || ""}"`,
+          `"${breakdown}"`,
+          s.score ?? 0,
+          s.maxMarks ?? 0,
+          `${pct}%`,
+          `"${s.status || ""}"`
+        ]);
+      });
+      const blob = new Blob([csvLines.map(r => r.join(",")).join("\n")], { type: "text/csv" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `TGMS_Faculty_MarkSheet_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+    });
+  </script>
+</body>
+</html>
