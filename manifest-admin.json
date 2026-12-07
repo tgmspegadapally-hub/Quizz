@@ -1,0 +1,19 @@
+{
+  "id": "/tgms-admin-studio-app",
+  "name": "TGMS Admin Studio - PM SHRI Pegadapally",
+  "short_name": "TGMS Admin",
+  "description": "24-Subject Exam Builder & Live Proctoring Studio - PM SHRI Telangana Model School & Jr College Pegadapally",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1e1b4b",
+  "theme_color": "#1e1b4b",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%234c1d95'/%3E%3Ccircle cx='256' cy='256' r='200' fill='none' stroke='%23f472b6' stroke-width='18'/%3E%3Ctext x='256' y='285' font-size='190' text-anchor='middle'%3E🛡️%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
