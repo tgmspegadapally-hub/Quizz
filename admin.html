@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TGMS Admin" />
+  <link rel="manifest" href="./manifest-admin.json" />
+  <title>TGMS Admin Studio - PM SHRI Telangana Model School & Jr College Pegadapally</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 12px;
+      color: #f8fafc;
+      background: radial-gradient(circle at top left, #4c1d95 0%, #1e1b4b 38%, #0f172a 75%, #064e3b 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .rangoli-corner {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      opacity: 0.2;
+      animation: spinSlow 52s linear infinite;
+    }
+    .rangoli-tl { top: -110px; left: -110px; }
+    .rangoli-br { bottom: -110px; right: -110px; animation-direction: reverse; }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(16px);
+      padding: 18px 16px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+    }
+    .card-glow::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #f43f5e, #f59e0b, #10b981, #38bdf8, #a855f7);
+      z-index: -1;
+    }
+      .school-header {
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(245, 158, 11, 0.16), rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      margin-bottom: 12px;
+    }
+    .school-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #f59e0b, #ec4899);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .school-title {
+      margin: 0;
+      font-size: clamp(16px, 3.2vw, 23px);
+      background: linear-gradient(90deg, #fde047, #fb7185, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+
+    /* PWA Install Banner */
+    .pwa-install-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.25));
+      border: 1.5px solid #34d399;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 4 Clean Main Navigation Tabs */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 650px) {
+      .main-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .main-tab {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1.5px solid #475569;
+      color: #cbd5e1;
+      padding: 11px 8px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: none;
+    }
+    .main-tab.active {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+      border-color: #fde047;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.45);
+    }
+
+    label { display: block; font-size: 12.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
+    input[type="text"], input[type="password"], input[type="number"], input[type="datetime-local"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1.5px solid #475569;
+      background: rgba(30, 41, 59, 0.96);
+      color: #fff;
+      font-size: 14px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #f472b6;
+      box-shadow: 0 0 10px rgba(244, 114, 182, 0.3);
+    }
+
+    button {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.35);
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .hidden { display: none !important; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .section-box {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: #fde047;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .preset-btn {
+      background: #1e293b;
+      border: 1.5px solid #38bdf8;
+      color: #7dd3fc;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: none;
+    }
+    .preset-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 560px) {
+      .toggle-grid { grid-template-columns: 1fr; }
+    }
+    .toggle-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #475569;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 0;
+    }
+    .toggle-pill input { width: auto; margin: 0; transform: scale(1.15); accent-color: #ec4899; }
+
+    /* Checkbox Question Selector & Queue Cards */
+    .q-item-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .q-item-card svg, .q-item-card img {
+      max-width: 240px;
+      max-height: 140px;
+      display: block;
+      margin: 6px 0;
+      border-radius: 8px;
+      border: 1px solid #38bdf8;
+      background: #020617;
+      padding: 4px;
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+      box-shadow: none;
+    }
+    /* 24-Subject Manager Grid */
+    .mgr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .mgr-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .mgr-grid { grid-template-columns: 1fr; }
+    }
+    .mgr-card {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1.5px solid #334155;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mgr-card.live { border-color: #10b981; }
+    .badge-live { background: #059669; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+    .badge-draft { background: #334155; color: #94a3b8; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+
+    /* Monitor Table & Stats */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .stat-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-box span { font-size: 11px; color: #94a3b8; font-weight: 700; display: block; }
+    .stat-box strong { font-size: 22px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid #334155; text-align: left; }
+    th { background: rgba(30, 41, 59, 0.95); color: #fde047; font-weight: 800; }
+    tr.flagged-row { background: rgba(220, 38, 38, 0.18); }
+
+    /* Print Modal & Clean Print Stylesheet */
+    .print-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.94);
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .print-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px;
+      border-radius: 12px;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #print-modal, #print-modal * { visibility: visible; }
+      #print-modal { position: absolute; left: 0; top: 0; width: 100%; background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decor">
+    <svg class="rangoli-corner rangoli-tl" viewBox="0 0 200 200">
+      <g transform="translate(100,100)">
+        <circle r="92" fill="none" stroke="#f43f5e" stroke-width="3" stroke-dasharray="8 6"/>
+        <circle r="74" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="12 6"/>
+        <polygon points="0,-88 22,-22 88,0 22,22 0,88 -22,22 -88,0 -22,-22" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <circle r="18" fill="#fbbf24"/>
+      </g>
+    </svg>
+    <svg class="rangoli-corner rangoli-br" viewBox="0 0 200 200">
+      <g transform="translate(100,100)">
+        <circle r="92" fill="none" stroke="#a855f7" stroke-width="3" stroke-dasharray="10 5"/>
+        <circle r="72" fill="none" stroke="#34d399" stroke-width="4" stroke-dasharray="6 6"/>
+        <circle r="16" fill="#ec4899"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- PRINTABLE QUESTION PAPER & ANSWER KEY MODAL -->
+  <div id="print-modal" class="print-modal hidden">
+    <div class="no-print" style="max-width:820px; margin:0 auto 10px; display:flex; gap:8px; justify-content:flex-end;">
+      <button type="button" id="trigger-print-btn" style="background:#10b981;">🖨️ Print / Save as PDF</button>
+      <button type="button" id="close-print-btn" style="background:#475569;">✖ Close</button>
+    </div>
+    <div id="print-area" class="print-sheet"></div>
+  </div>
+
+  <div class="container">
+    <!-- PRIVATE ADMIN LOGIN GATE (NO PASSWORD HINT SHOWN) -->
+    <div id="login-screen" class="card card-glow" style="max-width:440px; margin:40px auto;">
+      <div class="school-header">
+        <span class="school-badge">🔐 Restricted Faculty & Admin Access</span>
+        <h1 class="school-title" style="font-size:19px;">PM SHRI TELANGANA MODEL SCHOOL AND JR COLLEGE PEGADAPALLY</h1>
+        <p style="margin:4px 0 0; font-size:12px; color:#cbd5e1;">24-Subject Exam Studio & Live Proctoring Command Center</p>
+      </div>
+
+      <label for="admin-pwd">Enter Administrator Passcode</label>
+      <input type="password" id="admin-pwd" placeholder="Enter passcode to unlock..." autocomplete="off" />
+      <button type="button" id="login-btn" style="width:100%;">🔓 Unlock Admin Studio</button>
+      <p id="login-err" style="color:#fda4af; font-size:13px; font-weight:700; text-align:center; margin:10px 0 0;"></p>
+    </div>
+      <!-- UNLOCKED ADMIN STUDIO -->
+    <div id="admin-panel" class="hidden">
+      <div class="card card-glow" style="padding:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span class="school-badge">🛡️ TGMS Admin Studio (24 Subjects • 100% Free)</span>
+            <h1 class="school-title" style="font-size:19px; text-align:left;">PM SHRI TELANGANA MODEL SCHOOL AND JR COLLEGE PEGADAPALLY</h1>
+          </div>
+          <button type="button" id="logout-btn" class="btn-sm" style="background:#334155;">🔒 Lock Panel</button>
+        </div>
+
+        <!-- DOWNLOAD AS ADMIN APP (PWA INSTALL BANNER) -->
+        <div id="pwa-install-banner" class="pwa-install-banner hidden" style="margin-top:10px; margin-bottom:0;">
+          <div style="flex:1; min-width:190px; font-size:12.5px; color:#ecfdf5;">
+            <strong style="color:#fde047;">📲 Install TGMS Admin Studio as App</strong><br>
+            <span id="pwa-install-desc">Install on your phone or PC for 1-tap exam control!</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="pwa-install-btn" class="btn-sm" style="background:linear-gradient(135deg,#10b981,#0284c7);">Install App</button>
+            <button type="button" id="pwa-dismiss-btn" class="btn-sm" style="background:#1e293b; border:1px solid #475569;">Not Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 CLEAN MAIN TABS (NO CLUTTER) -->
+      <div class="main-tabs">
+        <button type="button" class="main-tab active" data-tab="tab-builder">🛠️ Exam Builder</button>
+        <button type="button" class="main-tab" data-tab="tab-subjects">📚 24 Subjects (<span id="mgr-live-count">0</span>/24)</button>
+        <button type="button" class="main-tab" data-tab="tab-monitor">📊 Live Monitor & Marks</button>
+        <button type="button" class="main-tab" data-tab="tab-feedback">💬 Student Feedback</button>
+      </div>
+        <!-- TAB 1: EXAM BUILDER -->
+      <div id="tab-builder">
+        <div class="card">
+          <div class="section-title">
+            <span>1️⃣ Select Class Year, Subject & Exam Rules</span>
+            <span id="shared-stream-hint" style="font-size:11.5px; color:#34d399; background:rgba(16,185,129,0.18); padding:3px 10px; border-radius:999px; border:1px solid #10b981;"></span>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label for="builder-year">Academic Year</label>
+              <select id="builder-year">
+                <option value="1">1st Year (Foundation / Trainers)</option>
+                <option value="2">2nd Year (JEE / NEET / CLAT Target)</option>
+              </select>
+            </div>
+            <div>
+              <label for="builder-subject">Subject (12 per Year)</label>
+              <select id="builder-subject"></select>
+            </div>
+            <div>
+              <label for="builder-topic">Topic / Chapter Name (Separate Title)</label>
+              <input type="text" id="builder-topic" placeholder="e.g., Thermodynamics / Indian Polity" />
+            </div>
+          </div>
+
+          <label>⚡ 1-Click Exam Marking Presets:</label>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-marks="1" data-neg="0" data-mins="15">TG EAPCET (+1 / 0)</button>
+            <button type="button" class="preset-btn" data-marks="4" data-neg="1" data-mins="20">JEE Main / NEET (+4 / -1)</button>
+            <button type="button" class="preset-btn" data-marks="1" data-neg="0.25" data-mins="15">CLAT CEC (+1 / -0.25)</button>
+            <button type="button" class="preset-btn" data-marks="1" data-neg="0" data-mins="10">IPE Board Practice (+1 / 0)</button>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label for="builder-mins">Duration (Minutes)</label>
+              <input type="number" id="builder-mins" value="15" min="1" max="180" />
+            </div>
+            <div>
+              <label for="builder-marks">Correct Answer (+ Marks)</label>
+              <input type="number" id="builder-marks" value="1" step="0.25" min="0.25" />
+            </div>
+            <div>
+              <label for="builder-neg">Wrong Answer (- Negative)</label>
+              <input type="number" id="builder-neg" value="0" step="0.25" min="0" />
+            </div>
+          </div>
+
+          <div class="toggle-grid">
+            <label class="toggle-pill"><input type="checkbox" id="builder-proctor" checked /> 🛡️ AI Camera Proctoring (ON)</label>
+            <label class="toggle-pill"><input type="checkbox" id="builder-ai-exp" checked /> 💡 Show Explanations After Exam</label>
+            <label class="toggle-pill"><input type="checkbox" id="builder-shuffle" checked /> 🔀 Shuffle Question Order</label>
+            <label class="toggle-pill"><input type="checkbox" id="builder-single-attempt" /> 🔒 Single Attempt Lock (Fair Rank)</label>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="builder-start-time">⏰ Optional Auto-Open Time (Leave blank for Immediate)</label>
+              <input type="datetime-local" id="builder-start-time" />
+            </div>
+            <div>
+              <label for="builder-end-time">⏰ Optional Auto-Close Time</label>
+              <input type="datetime-local" id="builder-end-time" />
+            </div>
+          </div>
+        </div>
+           <!-- QUESTION GENERATORS & IMPORTERS -->
+        <div class="card">
+          <div class="section-title">
+            <span>2️⃣ Generate or Import Questions (Pure Plain-Typed Format)</span>
+            <span style="font-size:11px; color:#7dd3fc;">Zero raw LaTeX/code signs • Free Tier Ready</span>
+          </div>
+
+          <!-- A. GEMINI FREE AI GENERATOR (SEARCH & CREATE) -->
+          <div class="section-box">
+            <div class="section-title" style="font-size:13.5px;">
+              <span>🤖 Gemini AI "Search & Create" Generator (Free Tier)</span>
+              <span style="font-size:11px; color:#34d399;">Model: gemini-3.8-flash</span>
+            </div>
+            <div class="grid-3">
+              <div>
+                <label for="gemini-api-key">Google AI Studio Free API Key</label>
+                <div style="display:flex; gap:5px;">
+                  <input type="password" id="gemini-api-key" placeholder="AIzaSy..." style="margin-bottom:0;" />
+                  <button type="button" id="save-key-btn" class="btn-sm" style="background:#059669;">Save</button>
+                  <button type="button" id="clear-key-btn" class="btn-sm" style="background:#475569;">Clear</button>
+                </div>
+              </div>
+              <div>
+                <label for="gemini-diff">Exam Standard / Level</label>
+                <select id="gemini-diff">
+                  <option value="Competitive (JEE Main / TG EAPCET / NEET / CLAT)">Competitive (JEE / TG EAPCET / NEET / CLAT)</option>
+                  <option value="Intermediate Board (IPE Conceptual & Numericals)">Intermediate Board (IPE Standard)</option>
+                  <option value="Foundation Trainers (Core Concept Builder)">Foundation Trainers (Step-by-Step)</option>
+                </select>
+              </div>
+              <div>
+                <label for="gemini-count">Questions to Generate</label>
+                <select id="gemini-count">
+                  <option value="5">5 Questions</option>
+                  <option value="10" selected>10 Questions</option>
+                  <option value="15">15 Questions</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="toggle-grid" style="margin-top:8px;">
+              <label class="toggle-pill"><input type="checkbox" id="gemini-web-search" checked /> 🌐 Search & Create (Web Grounding)</label>
+              <label class="toggle-pill"><input type="checkbox" id="gemini-diagrams" checked /> 📐 Include Labeled SVG Diagrams</label>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" id="gemini-gen-btn" style="background:linear-gradient(135deg,#0284c7,#7c3aed);">✨ Generate with Gemini AI</button>
+              <button type="button" id="load-builtin-btn" style="background:linear-gradient(135deg,#059669,#0d9488);">📚 Load Free Built-In Subject Bank</button>
+            </div>
+            <p id="gemini-status" style="margin:8px 0 0; font-size:12.5px; font-weight:700; color:#fde047;"></p>
+          </div>
+
+          <!-- B. SMART BULK PASTE (WORD / WHATSAPP) -->
+          <details class="section-box">
+            <summary style="cursor:pointer; font-weight:800; color:#7dd3fc; font-size:13.5px;">📋 Smart Bulk Paste (From Word / PDF / WhatsApp)</summary>
+            <p style="font-size:11.5px; color:#cbd5e1; margin:6px 0;">
+              Paste multiple questions formatted like: <code>Q1. Question text? A) Opt1 B) Opt2 C) Opt3 D) Opt4 Ans: B</code>
+            </p>
+            <textarea id="bulk-paste-text" rows="4" placeholder="Q1. What is the SI unit of electric flux?&#10;A) N m²/C&#10;B) N/C&#10;C) J/C&#10;D) C/m²&#10;Ans: A"></textarea>
+            <button type="button" id="parse-bulk-btn" class="btn-sm" style="background:#2563eb;">⚡ Parse & Preview Questions</button>
+          </details>
+
+          <!-- C. MANUAL SINGLE QUESTION + DIAGRAM IMAGE + PASSAGE -->
+          <details class="section-box">
+            <summary style="cursor:pointer; font-weight:800; color:#f472b6; font-size:13.5px;">✍️ Add Custom Question / Image Diagram / CLAT Passage</summary>
+            <div style="margin-top:8px;">
+              <label for="man-passage">Optional Reading / Legal Passage (For CLAT & English)</label>
+              <textarea id="man-passage" rows="2" placeholder="Paste reading or legal reasoning passage (leave blank if not needed)..."></textarea>
+
+              <label for="man-q">Question Text (Pure Plain Typed)</label>
+              <textarea id="man-q" rows="2" placeholder="Type question clearly..."></textarea>
+
+              <div class="grid-2">
+                <div>
+                  <label for="man-img-file">Upload Diagram Image (PNG/JPG/WEBP)</label>
+                  <input type="file" id="man-img-file" accept="image/*" style="font-size:12px; color:#cbd5e1; margin-bottom:8px;" />
+                </div>
+                <div>
+                  <label for="man-svg-code">Or Paste SVG Diagram Code (Optional)</label>
+                  <input type="text" id="man-svg-code" placeholder="<svg viewBox='0 0 200 120'>...</svg>" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <input type="text" id="man-opt0" placeholder="Option A" />
+                <input type="text" id="man-opt1" placeholder="Option B" />
+                <input type="text" id="man-opt2" placeholder="Option C" />
+                <input type="text" id="man-opt3" placeholder="Option D" />
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label for="man-ans">Correct Answer</label>
+                  <select id="man-ans">
+                    <option value="0">Option A</option>
+                    <option value="1">Option B</option>
+                    <option value="2">Option C</option>
+                    <option value="3">Option D</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="man-exp">Solution / Explanation (Shown after exam)</label>
+                  <input type="text" id="man-exp" placeholder="Step-by-step plain solution..." />
+                </div>
+              </div>
+
+              <button type="button" id="add-manual-btn" class="btn-sm" style="background:#db2777;">➕ Add Question to Exam</button>
+            </div>
+          </details>
+        </div>
+          <!-- CHECKBOX QUESTION SELECTOR (PICK & CHOOSE GENERATED QUESTIONS) -->
+        <div id="selector-box" class="card hidden" style="border-color:#38bdf8;">
+          <div class="section-title">
+            <span>☑️ Select Questions to Include in Exam</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" id="sel-all-btn" class="btn-sm" style="background:#0284c7;">Select All</button>
+              <button type="button" id="desel-all-btn" class="btn-sm" style="background:#334155;">Deselect All</button>
+              <button type="button" id="clear-selector-btn" class="btn-sm" style="background:#7f1d1d;">Dismiss</button>
+            </div>
+          </div>
+          <div id="selector-list" style="max-height:360px; overflow-y:auto;"></div>
+          <button type="button" id="add-selected-btn" style="width:100%; margin-top:8px; background:linear-gradient(135deg,#10b981,#059669);">
+            ➕ Add Checked Questions to Exam Queue
+          </button>
+        </div>
+
+        <!-- FINAL EXAM QUEUE & PUBLISH BAR -->
+        <div class="card">
+          <div class="section-title">
+            <span>3️⃣ Final Exam Queue (<span id="queue-count">0</span> Questions Ready)</span>
+            <button type="button" id="clear-queue-btn" class="btn-sm" style="background:#7f1d1d;">🗑️ Clear Queue</button>
+          </div>
+          <div id="exam-queue-list"></div>
+          <button type="button" id="publish-exam-btn" style="width:100%; margin-top:10px; font-size:15.5px; background:linear-gradient(135deg,#10b981,#0284c7,#7c3aed);">
+            🚀 Publish Exam LIVE to Students
+          </button>
+          <p id="publish-status" style="margin:8px 0 0; text-align:center; font-weight:800; font-size:13.5px; color:#34d399;"></p>
+        </div>
+      </div>
+        <!-- TAB 2: 24-SUBJECT MANAGER -->
+      <div id="tab-subjects" class="hidden">
+        <div class="card">
+          <div class="section-title">
+            <span>📚 All 24 Subjects Manager (1st Year & 2nd Year)</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" id="export-json-btn" class="btn-sm" style="background:#0284c7;">💾 Backup All 24 (.json)</button>
+              <label class="btn-sm" style="background:#4f46e5; cursor:pointer; margin:0; display:inline-flex; align-items:center;">
+                📂 Restore Backup
+                <input type="file" id="import-json-file" accept=".json" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="preset-btn mgr-filter active" data-mfilter="ALL">All 24 Subjects</button>
+            <button type="button" class="preset-btn mgr-filter" data-mfilter="1">1st Year (12)</button>
+            <button type="button" class="preset-btn mgr-filter" data-mfilter="2">2nd Year (12)</button>
+            <button type="button" class="preset-btn mgr-filter" data-mfilter="LIVE">Live Only</button>
+          </div>
+
+          <div class="mgr-grid" id="subjects-24-grid"></div>
+        </div>
+      </div>
+       <!-- TAB 3: LIVE PROCTOR MONITOR, LEADERBOARD & ANALYTICS -->
+      <div id="tab-monitor" class="hidden">
+        <!-- LIVE SCHOOL FLASH NOTICE TICKER CONTROL -->
+        <div class="card">
+          <div class="section-title"><span>📢 Live School Flash Notice Ticker (Appears on Student Home)</span></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="notice-input" placeholder="e.g., Inter 1st & 2nd Year MPC/BiPC/CEC Weekend CBT Exams are LIVE now!" style="flex:1; min-width:220px; margin-bottom:0;" />
+            <button type="button" id="publish-notice-btn" class="btn-sm" style="background:#10b981;">📢 Broadcast</button>
+            <button type="button" id="hide-notice-btn" class="btn-sm" style="background:#475569;">Hide</button>
+          </div>
+          <p id="notice-status" style="margin:6px 0 0; font-size:12px; color:#fde047; font-weight:700;"></p>
+        </div>
+
+        <!-- LIVE PROCTORING & MARKS TABLE -->
+        <div class="card">
+          <div class="section-title">
+            <span>🛡️ Live Student Exam Monitor & Marks</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" id="export-csv-btn" class="btn-sm" style="background:#059669;">📥 Export CSV Mark Sheet</button>
+              <button type="button" id="clear-sessions-btn" class="btn-sm" style="background:#7f1d1d;">🗑️ Clear Logs</button>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-box"><span>Total Students</span><strong id="stat-total" style="color:#38bdf8;">0</strong></div>
+            <div class="stat-box"><span>Writing Live</span><strong id="stat-active" style="color:#fde047;">0</strong></div>
+            <div class="stat-box"><span>Submitted</span><strong id="stat-sub" style="color:#34d399;">0</strong></div>
+            <div class="stat-box"><span>🚨 Flagged</span><strong id="stat-flag" style="color:#fb7185;">0</strong></div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:8px;">
+            <input type="text" id="mon-search" placeholder="🔍 Search student name..." />
+            <select id="mon-class-filter">
+              <option value="ALL">All Classes & Groups</option>
+              <option value="1st Year MPC">1st Year MPC</option>
+              <option value="1st Year BiPC">1st Year BiPC</option>
+              <option value="1st Year CEC">1st Year CEC</option>
+              <option value="2nd Year MPC">2nd Year MPC</option>
+              <option value="2nd Year BiPC">2nd Year BiPC</option>
+              <option value="2nd Year CEC">2nd Year CEC</option>
+            </select>
+            <select id="mon-status-filter">
+              <option value="ALL">All Statuses</option>
+              <option value="FLAGGED">🚨 Flagged Violations Only</option>
+              <option value="In Progress">⏳ Writing Live Only</option>
+              <option value="Submitted">✅ Submitted Only</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Class</th>
+                  <th>Subject(s) & Breakdown</th>
+                  <th>Score</th>
+                  <th>Status / AI Proctor Reason</th>
+                </tr>
+              </thead>
+              <tbody id="sessions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TOPPER LEADERBOARD & CLASS ANALYTICS -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">
+              <span>🏆 Topper Leaderboard</span>
+              <select id="topper-filter" style="width:auto; margin:0; padding:5px 9px; font-size:12px;">
+                <option value="ALL">Overall Toppers</option>
+                <option value="1st Year MPC">1st Year MPC</option>
+                <option value="1st Year BiPC">1st Year BiPC</option>
+                <option value="1st Year CEC">1st Year CEC</option>
+                <option value="2nd Year MPC">2nd Year MPC</option>
+                <option value="2nd Year BiPC">2nd Year BiPC</option>
+                <option value="2nd Year CEC">2nd Year CEC</option>
+              </select>
+            </div>
+            <div id="topper-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-title"><span>📊 Class & Subject Performance Insights</span></div>
+            <div id="analytics-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: STUDENT PORTAL FEEDBACK INBOX -->
+      <div id="tab-feedback" class="hidden">
+        <div class="card">
+          <div class="section-title">
+            <span>💬 Student Portal Reviews & Improvement Suggestions <span id="fb-avg-badge" style="color:#fde047;"></span></span>
+            <button type="button" id="clear-feedback-btn" class="btn-sm" style="background:#7f1d1d;">🗑️ Clear Feedback</button>
+          </div>
+          <div id="feedback-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { db, playSound } from "./firebase-config.js";
+    import { ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    const SUBJECTS_24 = [
+      { key: "Telugu-1",            year: "1", label: "తెలుగు 1st Year",            streams: "Shared: MPC, BiPC, CEC" },
+      { key: "English-1",           year: "1", label: "English 1st Year",           streams: "Shared: MPC, BiPC, CEC" },
+      { key: "Maths-1A",            year: "1", label: "Maths-1A (1st Year)",        streams: "1st Year MPC Only" },
+      { key: "Maths-1B",            year: "1", label: "Maths-1B (1st Year)",        streams: "1st Year MPC Only" },
+      { key: "Physics-1",           year: "1", label: "Physics 1st Year",           streams: "Shared: 1st Yr MPC & BiPC" },
+      { key: "Chemistry-1",         year: "1", label: "Chemistry 1st Year",         streams: "Shared: 1st Yr MPC & BiPC" },
+      { key: "Botany-1",            year: "1", label: "Botany 1st Year",            streams: "1st Year BiPC Only" },
+      { key: "Zoology-1",           year: "1", label: "Zoology 1st Year",           streams: "1st Year BiPC Only" },
+      { key: "Political-Science-1", year: "1", label: "Political Science 1st Year", streams: "1st Year CEC (CLAT)" },
+      { key: "Commerce-1",          year: "1", label: "Commerce 1st Year",          streams: "1st Year CEC (CLAT)" },
+      { key: "Economics-1",         year: "1", label: "Economics 1st Year",         streams: "1st Year CEC (CLAT)" },
+      { key: "Accountancy-1",       year: "1", label: "Accountancy 1st Year",       streams: "1st Year CEC (CLAT)" },
+
+      { key: "Telugu-2",            year: "2", label: "తెలుగు 2nd Year",            streams: "Shared: MPC, BiPC, CEC" },
+      { key: "English-2",           year: "2", label: "English 2nd Year",           streams: "Shared: MPC, BiPC, CEC" },
+      { key: "Maths-2A",            year: "2", label: "Maths-2A (2nd Year)",        streams: "2nd Year MPC Only" },
+      { key: "Maths-2B",            year: "2", label: "Maths-2B (2nd Year)",        streams: "2nd Year MPC Only" },
+      { key: "Physics-2",           year: "2", label: "Physics 2nd Year",           streams: "Shared: 2nd Yr MPC & BiPC" },
+      { key: "Chemistry-2",         year: "2", label: "Chemistry 2nd Year",         streams: "Shared: 2nd Yr MPC & BiPC" },
+      { key: "Botany-2",            year: "2", label: "Botany 2nd Year",            streams: "2nd Year BiPC Only" },
+      { key: "Zoology-2",           year: "2", label: "Zoology 2nd Year",           streams: "2nd Year BiPC Only" },
+      { key: "Political-Science-2", year: "2", label: "Political Science 2nd Year", streams: "2nd Year CEC (CLAT)" },
+      { key: "Commerce-2",          year: "2", label: "Commerce 2nd Year",          streams: "2nd Year CEC (CLAT)" },
+      { key: "Economics-2",         year: "2", label: "Economics 2nd Year",         streams: "2nd Year CEC (CLAT)" },
+      { key: "Accountancy-2",       year: "2", label: "Accountancy 2nd Year",       streams: "2nd Year CEC (CLAT)" }
+    ];
+
+    let liveExams = {};
+    let allSessions = [];
+    let allFeedback = [];
+    let candidateQuestions = [];
+    let examQueue = [];
+    let currentMgrFilter = "ALL";
+
+    // Register Service Worker for Installable App (PWA)
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    // PWA Install Prompt Logic
+    let deferredAdminPrompt = null;
+    const pwaBanner = document.getElementById("pwa-install-banner");
+    const pwaInstallBtn = document.getElementById("pwa-install-btn");
+    const pwaDismissBtn = document.getElementById("pwa-dismiss-btn");
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+    if (!isStandalone && localStorage.getItem("tgms_admin_pwa_dismissed") !== "1") {
+      if (isIOS) {
+        pwaBanner.classList.remove("hidden");
+        document.getElementById("pwa-install-desc").innerHTML = "On iPhone/iPad: tap <strong>Share (⬆️)</strong> then <strong>Add to Home Screen</strong>.";
+        pwaInstallBtn.classList.add("hidden");
+      }
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredAdminPrompt = e;
+        pwaBanner.classList.remove("hidden");
+      });
+    }
+
+    pwaInstallBtn.addEventListener("click", async () => {
+      if (!deferredAdminPrompt) return;
+      deferredAdminPrompt.prompt();
+      const res = await deferredAdminPrompt.userChoice;
+      if (res.outcome === "accepted") pwaBanner.classList.add("hidden");
+      deferredAdminPrompt = null;
+    });
+
+    pwaDismissBtn.addEventListener("click", () => {
+      pwaBanner.classList.add("hidden");
+      localStorage.setItem("tgms_admin_pwa_dismissed", "1");
+    });
+
+    // Private Admin Auth Gate
+    function unlockAdminPanel() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("admin-panel").classList.remove("hidden");
+      sessionStorage.setItem("tgms_admin_unlocked", "1");
+    }
+
+    if (sessionStorage.getItem("tgms_admin_unlocked") === "1") {
+      unlockAdminPanel();
+    }
+
+    document.getElementById("login-btn").addEventListener("click", () => {
+      const pwd = document.getElementById("admin-pwd").value.trim();
+      if (pwd === "tgms2026" || pwd === "admin2026") {
+        playSound("submit");
+        unlockAdminPanel();
+      } else {
+        document.getElementById("login-err").textContent = "❌ Incorrect passcode. Access denied.";
+      }
+    });
+
+    document.getElementById("admin-pwd").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("login-btn").click();
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      sessionStorage.removeItem("tgms_admin_unlocked");
+      location.reload();
+    });
+     // Pure Plain-Typed Auto-Sanitizer (Strips all $, \frac, \sqrt, LaTeX/code symbols)
+    function sanitizePlainText(str) {
+      if (!str || typeof str !== "string") return "";
+      let s = str.replace(/\$\$/g, "").replace(/\$/g, "");
+      s = s.replace(/\\text\{([^}]*)\}/g, "$1");
+      s = s.replace(/\\mathrm\{([^}]*)\}/g, "$1");
+      s = s.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "($1/$2)");
+      s = s.replace(/\\sqrt\{([^}]*)\}/g, "√($1)").replace(/\\sqrt/g, "√");
+      s = s.replace(/\^2\b/g, "²").replace(/\^3\b/g, "³");
+      s = s.replace(/\\times/g, "×").replace(/\\div/g, "÷").replace(/\\pm/g, "±");
+      s = s.replace(/\\theta/g, "θ").replace(/\\pi/g, "π").replace(/\\alpha/g, "α").replace(/\\beta/g, "β");
+      s = s.replace(/\\rightarrow|\\to|\\longrightarrow/g, "→").replace(/\\rightleftharpoons/g, "⇌");
+      s = s.replace(/\\leq/g, "≤").replace(/\\geq/g, "≥").replace(/\\neq/g, "≠").replace(/\\approx/g, "≈");
+      s = s.replace(/\\[a-zA-Z]+/g, " ").replace(/[{}]/g, "");
+      return s.replace(/\s+/g, " ").trim();
+    }
+
+    function sanitizeQuestionObject(raw) {
+      const opts = Array.isArray(raw.options) ? raw.options.slice(0, 4).map(sanitizePlainText) : ["Option A", "Option B", "Option C", "Option D"];
+      while (opts.length < 4) opts.push("None of these");
+      return {
+        q: sanitizePlainText(raw.q || ""),
+        passage: sanitizePlainText(raw.passage || ""),
+        diagram: (raw.diagram && typeof raw.diagram === "string") ? raw.diagram.trim() : "",
+        options: opts,
+        answer: Math.min(3, Math.max(0, parseInt(raw.answer) || 0)),
+        explanation: sanitizePlainText(raw.explanation || "")
+      };
+    }
+
+    // 4-Tab Switcher
+    document.querySelectorAll(".main-tab").forEach(tabBtn => {
+      tabBtn.addEventListener("click", () => {
+        playSound("click");
+        document.querySelectorAll(".main-tab").forEach(b => b.classList.remove("active"));
+        tabBtn.classList.add("active");
+        const targetId = tabBtn.dataset.tab;
+        ["tab-builder", "tab-subjects", "tab-monitor", "tab-feedback"].forEach(id => {
+          document.getElementById(id).classList.toggle("hidden", id !== targetId);
+        });
+      });
+    });
+
+    // Populate Year-Filtered Subject Dropdown (12 per Year)
+    const yearSelect = document.getElementById("builder-year");
+    const subSelect = document.getElementById("builder-subject");
+    const streamHint = document.getElementById("shared-stream-hint");
+
+    function populateSubjectDropdown(yearVal, keepKey) {
+      const filtered = SUBJECTS_24.filter(s => s.year === yearVal);
+      subSelect.innerHTML = filtered.map(s => `<option value="${s.key}">${s.label}</option>`).join("");
+      if (keepKey && filtered.some(s => s.key === keepKey)) {
+        subSelect.value = keepKey;
+      }
+      updateSharedStreamBadge();
+    }
+
+    function updateSharedStreamBadge() {
+      const found = SUBJECTS_24.find(s => s.key === subSelect.value);
+      streamHint.textContent = found ? `👥 ${found.streams}` : "";
+    }
+
+    yearSelect.addEventListener("change", () => populateSubjectDropdown(yearSelect.value));
+    subSelect.addEventListener("change", updateSharedStreamBadge);
+    populateSubjectDropdown("1");
+      // 1-Click Marking Presets
+    document.querySelectorAll(".preset-btn[data-marks]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playSound("click");
+        document.getElementById("builder-marks").value = btn.dataset.marks;
+        document.getElementById("builder-neg").value = btn.dataset.neg;
+        document.getElementById("builder-mins").value = btn.dataset.mins;
+      });
+    });
+
+    // Compress Uploaded Diagram Image to Light DataURL
+    function compressImageToDataURL(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 540;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/webp", 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Add Manual Custom Question
+    document.getElementById("add-manual-btn").addEventListener("click", async () => {
+      const qText = document.getElementById("man-q").value.trim();
+      const opts = [
+        document.getElementById("man-opt0").value.trim(),
+        document.getElementById("man-opt1").value.trim(),
+        document.getElementById("man-opt2").value.trim(),
+        document.getElementById("man-opt3").value.trim()
+      ];
+      if (!qText || opts.some(o => !o)) {
+        alert("Please fill in the Question and all 4 Options (A, B, C, D).");
+        return;
+      }
+
+      let diag = document.getElementById("man-svg-code").value.trim();
+      const fileInput = document.getElementById("man-img-file");
+      if (fileInput.files && fileInput.files[0]) {
+        diag = await compressImageToDataURL(fileInput.files[0]);
+      }
+
+      const cleanQ = sanitizeQuestionObject({
+        q: qText,
+        passage: document.getElementById("man-passage").value.trim(),
+        diagram: diag,
+        options: opts,
+        answer: parseInt(document.getElementById("man-ans").value),
+        explanation: document.getElementById("man-exp").value.trim()
+      });
+
+      examQueue.push(cleanQ);
+      renderExamQueue();
+      playSound("submit");
+
+      document.getElementById("man-q").value = "";
+      document.getElementById("man-passage").value = "";
+      document.getElementById("man-svg-code").value = "";
+      fileInput.value = "";
+      [0, 1, 2, 3].forEach(i => document.getElementById(`man-opt${i}`).value = "");
+      document.getElementById("man-exp").value = "";
+    });
+     // Smart Bulk Text-to-MCQ Parser (Word / WhatsApp)
+    document.getElementById("parse-bulk-btn").addEventListener("click", () => {
+      const raw = document.getElementById("bulk-paste-text").value.trim();
+      if (!raw) {
+        alert("Paste your questions into the text box first.");
+        return;
+      }
+
+      const blocks = raw.split(/\n(?=(?:Q?\d+[\.\)]\s))/i).map(b => b.trim()).filter(Boolean);
+      const parsed = [];
+
+      blocks.forEach(block => {
+        const ansMatch = block.match(/(?:Ans|Answer|Key)\s*[:\-]\s*([A-D1-4])/i);
+        let ansIdx = 0;
+        if (ansMatch) {
+          const token = ansMatch[1].toUpperCase();
+          ansIdx = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 }[token] ?? 0;
+        }
+
+        const cleanedBlock = block.replace(/(?:Ans|Answer|Key)\s*[:\-]\s*[A-D1-4].*$/im, "").trim();
+        const optRegex = /(?:^|\n|\s)[\(\[]?([A-D])[\)\.\]]\s+/g;
+        const parts = cleanedBlock.split(optRegex);
+
+        if (parts.length >= 9) {
+          const qPrompt = parts[0].replace(/^Q?\d+[\.\)]\s*/i, "").trim();
+          const options = [parts[2].trim(), parts[4].trim(), parts[6].trim(), parts[8].trim()];
+          if (qPrompt && options.every(Boolean)) {
+            parsed.push(sanitizeQuestionObject({ q: qPrompt, options, answer: ansIdx }));
+          }
+        }
+      });
+
+      if (!parsed.length) {
+        alert("Could not detect questions. Ensure format is: Q1. Question? A) Opt1 B) Opt2 C) Opt3 D) Opt4 Ans: B");
+        return;
+      }
+
+      candidateQuestions = parsed;
+      renderSelectorList();
+      playSound("submit");
+    });
+
+    // 100% Free Built-In Question Bank (Pure Plain-Typed + Diagrams + CLAT Passages)
+    const BUILTIN_BANK = {
+      "Telugu-1": [
+        { q: "‘రామాలయం’ అనే పదం ఏ సంధికి చెందినది?", options: ["సవర్ణదీర్ఘ సంధి", "గుణ సంధి", "యణాదేశ సంధి", "వృద్ధి సంధి"], answer: 0, explanation: "రామ + ఆలయం = రామాలయం (అ + ఆ = ఆ) సవర్ణదీర్ఘ సంధి." },
+        { q: "‘ధర్మరాజు’ అనే పదం ఏ సమాసము?", options: ["తత్పురుష సమాసం", "ద్వంద్వ సమాసం", "బహువ్రీహి సమాసం", "కర్మధారయ సమాసం"], answer: 3, explanation: "ధర్మమైన రాజు — విశేషణ పూర్వపద కర్మధారయ సమాసం." }
+      ],
+      "English-1": [
+        { q: "Choose the correct passive voice: 'The teacher praised the diligent student.'", options: ["The diligent student was praised by the teacher.", "The diligent student is praised by the teacher.", "The diligent student had praised by the teacher.", "The diligent student were praised by the teacher."], answer: 0, explanation: "Simple past active ('praised') changes to 'was + past participle' in passive voice." },
+        { q: "Fill in the blank with the right preposition: 'She has been preparing for JEE _____ June.'", options: ["for", "since", "from", "by"], answer: 1, explanation: "'Since' is used with a specific starting point in time." }
+      ],
+      "Maths-1A": [
+        { q: "If A = [[2, 3], [1, 4]], what is the determinant det(A)?", options: ["5", "11", "-5", "8"], answer: 0, explanation: "det(A) = (2 × 4) - (3 × 1) = 8 - 3 = 5." },
+        { q: "What is the value of sin(30°) + cos(60°)?", options: ["1", "0", "1/2", "√3"], answer: 0, explanation: "sin(30°) = 1/2 and cos(60°) = 1/2, so 1/2 + 1/2 = 1." }
+      ],
+      "Maths-1B": [
+        { q: "Find the slope of the straight line 3x - 4y + 12 = 0.", options: ["3/4", "-3/4", "4/3", "-4/3"], answer: 0, explanation: "Slope m = -a/b = -3/(-4) = 3/4." },
+        { q: "Evaluate the derivative d/dx (x³ + 5x).", options: ["3x² + 5", "3x + 5", "x² + 5", "3x²"], answer: 0, explanation: "Using power rule, d/dx(x³) = 3x² and d/dx(5x) = 5." }
+      ],
+      "Physics-1": [
+        { q: "In the velocity-time graph shown below, what does the slope of the straight line represent?", diagram: "<svg viewBox='0 0 240 130'><line x1='35' y1='105' x2='215' y2='105' stroke='#38bdf8' stroke-width='2'/><line x1='35' y1='105' x2='35' y2='15' stroke='#38bdf8' stroke-width='2'/><line x1='35' y1='95' x2='190' y2='25' stroke='#fde047' stroke-width='3'/><text x='185' y='122' fill='#cbd5e1' font-size='11'>Time (t)</text><text x='5' y='25' fill='#cbd5e1' font-size='11'>v</text></svg>", options: ["Uniform Acceleration", "Displacement", "Retardation", "Constant Velocity"], answer: 0, explanation: "The slope dv/dt of a velocity-time graph equals acceleration." },
+        { q: "What is the dimensional formula of Force?", options: ["[M L T⁻²]", "[M L² T⁻²]", "[M L T⁻¹]", "[M L⁻¹ T⁻²]"], answer: 0, explanation: "Force = Mass × Acceleration = [M][L T⁻²] = [M L T⁻²]." }
+      ],
+      "Chemistry-1": [
+        { q: "Which quantum number determines the shape of an atomic orbital?", options: ["Azimuthal quantum number (l)", "Principal quantum number (n)", "Magnetic quantum number (m)", "Spin quantum number (s)"], answer: 0, explanation: "Azimuthal quantum number (l) defines subshell shape (s, p, d, f)." },
+        { q: "What is the hybridisation of carbon in methane (CH₄)?", options: ["sp³", "sp²", "sp", "dsp²"], answer: 0, explanation: "Carbon forms 4 sigma bonds in CH₄, corresponding to sp³ hybridisation." }
+      ],
+      "Botany-1": [
+        { q: "Which tissue in plants is responsible for the upward transport of water and minerals?", options: ["Xylem", "Phloem", "Collenchyma", "Parenchyma"], answer: 0, explanation: "Xylem vessels and tracheids conduct water and dissolved minerals from roots to shoots." },
+        { q: "In which phase of mitosis do chromosomes align at the equatorial plate?", options: ["Metaphase", "Prophase", "Anaphase", "Telophase"], answer: 0, explanation: "During Metaphase, spindle fibers align chromosomes along the metaphase plate." }
+      ],
+      "Zoology-1": [
+        { q: "Which cells in sponges create water currents through the canal system?", options: ["Choanocytes (Collar cells)", "Cnidoblasts", "Flame cells", "Nephridia"], answer: 0, explanation: "Flagellated choanocytes line the spongocoel and maintain water flow in Porifera." },
+        { q: "Which respiratory pigment is present in human red blood cells?", options: ["Haemoglobin", "Haemocyanin", "Chlorocruorin", "Myoglobin"], answer: 0, explanation: "Haemoglobin binds oxygen in erythrocytes for transport across tissues." }
+      ]
+    };
+      Object.assign(BUILTIN_BANK, {
+      "Political-Science-1": [
+        { passage: "Article 14 of the Constitution of India guarantees to every person equality before the law and the equal protection of the laws within the territory of India.", q: "Under Article 14, equality before law is available to:", options: ["Every person within India (citizens and foreigners)", "Only Indian citizens above 18 years", "Only government officials", "Only residents of Union Territories"], answer: 0, explanation: "Article 14 uses the term 'any person', extending protection to both citizens and non-citizens." },
+        { q: "Who was the Chairman of the Drafting Committee of the Indian Constitution?", options: ["Dr. B. R. Ambedkar", "Dr. Rajendra Prasad", "Jawaharlal Nehru", "Sardar Vallabhbhai Patel"], answer: 0, explanation: "Dr. B. R. Ambedkar chaired the 7-member Drafting Committee appointed in August 1947." }
+      ],
+      "Commerce-1": [
+        { q: "In which form of business organisation is the liability of the owner unlimited and single-handed?", options: ["Sole Proprietorship", "Public Limited Company", "Cooperative Society", "Limited Liability Partnership"], answer: 0, explanation: "A sole proprietor bears sole control and unlimited personal liability for business debts." },
+        { q: "Which document is issued by a seller to a buyer when goods are returned by the buyer?", options: ["Credit Note", "Debit Note", "Promissory Note", "Bill of Lading"], answer: 0, explanation: "A Credit Note informs the buyer that their account has been credited for returned goods." }
+      ],
+      "Economics-1": [
+        { q: "According to the Law of Demand, other things remaining constant, when price increases:", options: ["Quantity demanded decreases", "Quantity demanded increases", "Demand curve shifts right", "Supply becomes zero"], answer: 0, explanation: "Price and quantity demanded share an inverse relationship ceteris paribus." },
+        { q: "Who is regarded as the father of modern Economics who authored 'The Wealth of Nations'?", options: ["Adam Smith", "Alfred Marshall", "John Maynard Keynes", "Lionel Robbins"], answer: 0, explanation: "Adam Smith published 'An Inquiry into the Nature and Causes of the Wealth of Nations' in 1776." }
+      ],
+      "Accountancy-1": [
+        { q: "According to the accounting equation, Assets are always equal to:", options: ["Liabilities + Capital", "Liabilities - Capital", "Revenue - Expenses", "Cash + Bank"], answer: 0, explanation: "Fundamental Accounting Equation: Assets = Liabilities + Owner's Equity (Capital)." },
+        { q: "What is the Golden Rule for Real Accounts?", options: ["Debit what comes in, Credit what goes out", "Debit the receiver, Credit the giver", "Debit all expenses, Credit all incomes", "Debit liabilities, Credit assets"], answer: 0, explanation: "Real accounts relate to tangible/intangible assets: Debit what comes in, Credit what goes out." }
+      ],
+      "Telugu-2": [
+        { q: "‘దేశమును ప్రేమించుమన్నా’ అనే గేయాన్ని రచించిన కవి ఎవరు?", options: ["గురజాడ అప్పారావు", "శ్రీశ్రీ", "దాశరథి కృష్ణమాచార్య", "విశ్వనాథ సత్యనారాయణ"], answer: 0, explanation: "‘దేశమును ప్రేమించుమన్నా’ గేయాన్ని గురజాడ అప్పారావు రచించారు." }
+      ],
+      "English-2": [
+        { q: "Identify the figure of speech in: 'The classroom was a zoo during the break.'", options: ["Metaphor", "Simile", "Personification", "Alliteration"], answer: 0, explanation: "A direct comparison without using 'like' or 'as' is a Metaphor." }
+      ],
+      "Maths-2A": [
+        { q: "What is the modulus of the complex number z = 3 + 4i?", options: ["5", "7", "25", "1"], answer: 0, explanation: "|z| = √(3² + 4²) = √(9 + 16) = √25 = 5." }
+      ],
+      "Maths-2B": [
+        { q: "What is the radius of the circle x² + y² = 49?", options: ["7", "49", "14", "√7"], answer: 0, explanation: "Comparing with x² + y² = r², r² = 49 so radius r = 7." }
+      ],
+      "Physics-2": [
+        { q: "According to Coulomb's law, electrostatic force between two point charges is inversely proportional to:", options: ["Square of the distance between them (r²)", "Distance (r)", "Cube of distance (r³)", "Square root of distance (√r)"], answer: 0, explanation: "F = (1 / 4πε₀) × (q₁q₂ / r²), following the inverse-square law." }
+      ],
+      "Chemistry-2": [
+        { q: "Which law states that partial vapour pressure of each volatile component is directly proportional to its mole fraction?", options: ["Raoult's Law", "Henry's Law", "Faraday's Law", "Dalton's Law"], answer: 0, explanation: "Raoult's law governs vapour pressure of ideal liquid solutions." }
+      ],
+      "Botany-2": [
+        { q: "Which enzyme fixes atmospheric CO₂ during the Calvin Cycle (C₃ pathway)?", options: ["RuBisCO", "PEP Carboxylase", "Nitrogenase", "Catalase"], answer: 0, explanation: "RuBisCO catalyzes carboxylation of RuBP in the stroma of chloroplasts." }
+      ],
+      "Zoology-2": [
+        { q: "Which valve prevents backflow of blood from the left ventricle into the left atrium?", options: ["Bicuspid (Mitral) valve", "Tricuspid valve", "Semilunar valve", "Eustachian valve"], answer: 0, explanation: "The mitral (bicuspid) valve guards the left atrioventricular opening." }
+      ],
+      "Political-Science-2": [
+        { q: "Which Constitutional Amendment lowered the voting age in India from 21 years to 18 years?", options: ["61st Amendment Act, 1988", "42nd Amendment Act, 1976", "44th Amendment Act, 1978", "73rd Amendment Act, 1992"], answer: 0, explanation: "The 61st Amendment amended Article 326 to reduce voting age to 18." }
+      ],
+      "Commerce-2": [
+        { q: "Which regulatory body oversees the securities and stock markets in India?", options: ["SEBI", "RBI", "IRDAI", "NABARD"], answer: 0, explanation: "Securities and Exchange Board of India (SEBI) regulates capital markets." }
+      ],
+      "Economics-2": [
+        { q: "Which apex institution controls monetary policy and money supply in India?", options: ["Reserve Bank of India (RBI)", "NITI Aayog", "Ministry of Commerce", "State Bank of India"], answer: 0, explanation: "RBI is India's central bank responsible for monetary policy." }
+      ],
+      "Accountancy-2": [
+        { q: "In the absence of a Partnership Deed, interest on a partner's loan to the firm is allowed at:", options: ["6% per annum", "10% per annum", "12% per annum", "No interest is allowed"], answer: 0, explanation: "Under the Indian Partnership Act, 1932, interest on partner's loan is 6% p.a." }
+      ]
+    });
+
+    document.getElementById("load-builtin-btn").addEventListener("click", () => {
+      const subKey = subSelect.value;
+      const list = BUILTIN_BANK[subKey] || [];
+      if (!list.length) {
+        alert("No built-in sample questions for this subject yet.");
+        return;
+      }
+      candidateQuestions = list.map(sanitizeQuestionObject);
+      renderSelectorList();
+      playSound("submit");
+    });
+
+    // Checkbox Question Selector Renderer
+    function renderSelectorList() {
+      const box = document.getElementById("selector-box");
+      const listEl = document.getElementById("selector-list");
+      box.classList.remove("hidden");
+
+      listEl.innerHTML = candidateQuestions.map((item, idx) => `
+        <div class="q-item-card">
+          <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; margin:0;">
+            <input type="checkbox" class="cand-check" data-cidx="${idx}" checked style="width:auto; margin-top:3px; transform:scale(1.2); accent-color:#10b981;" />
+            <div style="flex:1;">
+              ${item.passage ? `<div style="font-size:11.5px; color:#a5b4fc; margin-bottom:4px;">📖 Passage: ${item.passage}</div>` : ""}
+              <strong>Q${idx + 1}. ${item.q}</strong>
+              ${item.diagram ? (item.diagram.startsWith("<svg") ? item.diagram : `<img src="${item.diagram}" alt="Diagram" />`) : ""}
+              <div style="font-size:12px; color:#cbd5e1; margin-top:4px;">
+                A) ${item.options[0]} &nbsp;|&nbsp; B) ${item.options[1]} &nbsp;|&nbsp; C) ${item.options[2]} &nbsp;|&nbsp; D) ${item.options[3]}
+                <br><span style="color:#34d399; font-weight:800;">✔ Correct: ${["A", "B", "C", "D"][item.answer]}</span>
+              </div>
+            </div>
+          </label>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("sel-all-btn").addEventListener("click", () => {
+      document.querySelectorAll(".cand-check").forEach(cb => cb.checked = true);
+    });
+    document.getElementById("desel-all-btn").addEventListener("click", () => {
+      document.querySelectorAll(".cand-check").forEach(cb => cb.checked = false);
+    });
+    document.getElementById("clear-selector-btn").addEventListener("click", () => {
+      candidateQuestions = [];
+      document.getElementById("selector-box").classList.add("hidden");
+    });
+
+    document.getElementById("add-selected-btn").addEventListener("click", () => {
+      const checked = Array.from(document.querySelectorAll(".cand-check:checked")).map(cb => parseInt(cb.dataset.cidx));
+      if (!checked.length) {
+        alert("Tick at least one question checkbox first.");
+        return;
+      }
+      checked.forEach(idx => examQueue.push(candidateQuestions[idx]));
+      candidateQuestions = [];
+      document.getElementById("selector-box").classList.add("hidden");
+      renderExamQueue();
+      playSound("submit");
+    });
+
+    // Final Exam Queue Renderer
+    function renderExamQueue() {
+      document.getElementById("queue-count").textContent = examQueue.length;
+      const container = document.getElementById("exam-queue-list");
+      if (!examQueue.length) {
+        container.innerHTML = `<p style="color:#94a3b8; font-size:13px; text-align:center;">No questions in queue yet. Generate with Gemini AI, load Built-In Bank, or paste questions above.</p>`;
+        return;
+      }
+
+      container.innerHTML = examQueue.map((item, idx) => `
+        <div class="q-item-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div style="flex:1;">
+              ${item.passage ? `<div style="font-size:11.5px; color:#a5b4fc; margin-bottom:4px;">📖 Passage: ${item.passage}</div>` : ""}
+              <strong>Q${idx + 1}. ${item.q}</strong>
+              ${item.diagram ? (item.diagram.startsWith("<svg") ? item.diagram : `<img src="${item.diagram}" alt="Diagram" />`) : ""}
+              <div style="font-size:12px; color:#cbd5e1; margin-top:4px;">
+                A) ${item.options[0]} &nbsp;|&nbsp; B) ${item.options[1]} &nbsp;|&nbsp; C) ${item.options[2]} &nbsp;|&nbsp; D) ${item.options[3]}
+                <br><span style="color:#34d399; font-weight:800;">✔ Ans: ${["A", "B", "C", "D"][item.answer]}</span>
+              </div>
+            </div>
+            <button type="button" class="btn-sm del-q-btn" data-qidx="${idx}" style="background:#7f1d1d;">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".del-q-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          examQueue.splice(parseInt(btn.dataset.qidx), 1);
+          renderExamQueue();
+        });
+      });
+    }
+
+    document.getElementById("clear-queue-btn").addEventListener("click", () => {
+      if (examQueue.length && confirm("Clear all questions from the current builder queue?")) {
+        examQueue = [];
+        renderExamQueue();
+      }
+    });
+    renderExamQueue();
+      // Restore Saved Gemini API Key
+    const apiKeyInput = document.getElementById("gemini-api-key");
+    apiKeyInput.value = localStorage.getItem("tgms_gemini_api_key") || "";
+
+    document.getElementById("save-key-btn").addEventListener("click", () => {
+      localStorage.setItem("tgms_gemini_api_key", apiKeyInput.value.trim());
+      document.getElementById("gemini-status").textContent = "✅ API key saved in this browser.";
+    });
+
+    document.getElementById("clear-key-btn").addEventListener("click", () => {
+      localStorage.removeItem("tgms_gemini_api_key");
+      apiKeyInput.value = "";
+      document.getElementById("gemini-status").textContent = "API key cleared.";
+    });
+
+    async function callGeminiFreeEndpoint(apiKey, modelName, promptText, useWebSearch) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const bodyObj = {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: { temperature: 0.45 }
+      };
+      if (useWebSearch) {
+        bodyObj.tools = [{ google_search: {} }];
+      }
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bodyObj)
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n") || "";
+    }
+
+    document.getElementById("gemini-gen-btn").addEventListener("click", async () => {
+      const apiKey = apiKeyInput.value.trim();
+      const statusEl = document.getElementById("gemini-status");
+      const genBtn = document.getElementById("gemini-gen-btn");
+
+      if (!apiKey) {
+        statusEl.style.color = "#fda4af";
+        statusEl.textContent = "❌ Paste your free Google AI Studio API key first (or click 'Load Free Built-In Subject Bank').";
+        return;
+      }
+
+      localStorage.setItem("tgms_gemini_api_key", apiKey);
+      const subObj = SUBJECTS_24.find(s => s.key === subSelect.value);
+      const topicVal = document.getElementById("builder-topic").value.trim() || "Core Syllabus Topics";
+      const diffVal = document.getElementById("gemini-diff").value;
+      const countVal = document.getElementById("gemini-count").value;
+      const useSearch = document.getElementById("gemini-web-search").checked;
+      const useDiagrams = document.getElementById("gemini-diagrams").checked;
+
+      const langRule = subObj.key.startsWith("Telugu")
+        ? "Write all questions, options, and explanations in pure Telugu script (తెలుగు)."
+        : "Write in clear English.";
+
+      const diagRule = useDiagrams
+        ? "For 2 or 3 questions that benefit from a visual (graphs, circuits, triangles, cells, financial charts), include a clean inline <svg viewBox='0 0 240 130'>...</svg> string in the 'diagram' field using high-contrast colors (#38bdf8, #fde047, #34d399) on dark backgrounds; otherwise set 'diagram' to ''."
+        : "Set 'diagram' to ''.";
+
+      const passageRule = (subObj.key.startsWith("Political") || subObj.key.startsWith("English"))
+        ? "If appropriate for CLAT or comprehension, include a short 2-sentence 'passage'; otherwise set 'passage' to ''."
+        : "Set 'passage' to ''.";
+
+      const promptText = `You are an expert Telangana Intermediate & Competitive Exam setter (TG EAPCET, JEE, NEET, CLAT).
+Generate ${countVal} multiple-choice questions for Subject: "${subObj.label}" (${subObj.streams}), Topic: "${topicVal}", Level: "${diffVal}".
+${langRule}
+CRITICAL FORMATTING RULE: Output PURE PLAIN-TYPED TEXT ONLY. NEVER use $, $$, \\frac, \\sqrt, \\times, curly braces, or raw LaTeX/code signs. Write clean Unicode symbols like √, ², ³, ×, ÷, π, θ, →, ₹, /.
+${diagRule}
+${passageRule}
+Return ONLY a valid JSON array (no markdown fences) where each item has exact keys:
+{"q": string, "passage": string, "diagram": string, "options": [string, string, string, string], "answer": 0|1|2|3, "explanation": string}`;
+
+      genBtn.disabled = true;
+      statusEl.style.color = "#fde047";
+      statusEl.textContent = useSearch
+        ? "🌐 Searching web & generating pure plain-typed questions with Gemini..."
+        : "🤖 Generating pure plain-typed questions with Gemini...";
+
+      try {
+        let rawReply = "";
+        try {
+          rawReply = await callGeminiFreeEndpoint(apiKey, "gemini-3.8-flash", promptText, useSearch);
+        } catch (primaryErr) {
+          // Automatic free-tier fallback (without search grounding or on gemini-3.5-flash-lite)
+          try {
+            rawReply = await callGeminiFreeEndpoint(apiKey, "gemini-3.8-flash", promptText, false);
+          } catch (secondErr) {
+            rawReply = await callGeminiFreeEndpoint(apiKey, "gemini-3.5-flash-lite", promptText, false);
+          }
+        }
+
+        const jsonMatch = rawReply.match(/\[[\s\S]*\]/);
+        if (!jsonMatch) throw new Error("Could not parse JSON array from Gemini response.");
+        const parsedArr = JSON.parse(jsonMatch[0]);
+        if (!Array.isArray(parsedArr) || !parsedArr.length) throw new Error("Empty question list returned.");
+
+        candidateQuestions = parsedArr.map(sanitizeQuestionObject);
+        renderSelectorList();
+        playSound("submit");
+        statusEl.style.color = "#34d399";
+        statusEl.textContent = `✅ Generated ${candidateQuestions.length} pure plain-typed questions! Tick the ones you want below.`;
+      } catch (err) {
+        statusEl.style.color = "#fda4af";
+        statusEl.textContent = `❌ Gemini Error: ${err.message}`;
+      } finally {
+        genBtn.disabled = false;
+      }
+    });
+      // Publish Exam LIVE to Firebase
+    document.getElementById("publish-exam-btn").addEventListener("click", async () => {
+      const subKey = subSelect.value;
+      const statusEl = document.getElementById("publish-status");
+
+      if (!examQueue.length) {
+        statusEl.style.color = "#fda4af";
+        statusEl.textContent = "❌ Add at least 1 question to the exam queue before publishing.";
+        return;
+      }
+
+      const payload = {
+        subject: subKey,
+        topicName: sanitizePlainText(document.getElementById("builder-topic").value.trim()),
+        durationSeconds: (parseInt(document.getElementById("builder-mins").value) || 15) * 60,
+        marksPerQuestion: parseFloat(document.getElementById("builder-marks").value) || 1,
+        negativeMarks: parseFloat(document.getElementById("builder-neg").value) || 0,
+        proctored: document.getElementById("builder-proctor").checked,
+        aiExplanationEnabled: document.getElementById("builder-ai-exp").checked,
+        shuffleQuestions: document.getElementById("builder-shuffle").checked,
+        singleAttempt: document.getElementById("builder-single-attempt").checked,
+        scheduleStart: document.getElementById("builder-start-time").value || "",
+        scheduleEnd: document.getElementById("builder-end-time").value || "",
+        updatedAt: String(Date.now()),
+        questions: examQueue
+      };
+
+      try {
+        await set(ref(db, "exams/" + subKey), payload);
+        playSound("submit");
+        const meta = SUBJECTS_24.find(s => s.key === subKey);
+        statusEl.style.color = "#34d399";
+        statusEl.textContent = `🚀 Published ${meta.label} (${examQueue.length} Qs) LIVE! (${meta.streams})`;
+      } catch (err) {
+        statusEl.style.color = "#fda4af";
+        statusEl.textContent = "❌ Publish failed: " + err.message;
+      }
+    });
+
+    // Listen to All 24 Exams in Firebase
+    onValue(ref(db, "exams"), (snapshot) => {
+      liveExams = snapshot.val() || {};
+      const liveTotal = SUBJECTS_24.filter(s => liveExams[s.key]?.questions?.length).length;
+      document.getElementById("mgr-live-count").textContent = liveTotal;
+      renderSubjects24Manager();
+    });
+
+    document.querySelectorAll(".mgr-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mgr-filter").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMgrFilter = btn.dataset.mfilter;
+        renderSubjects24Manager();
+      });
+    });
+
+    function renderSubjects24Manager() {
+      const grid = document.getElementById("subjects-24-grid");
+      const list = SUBJECTS_24.filter(s => {
+        const isLive = Boolean(liveExams[s.key]?.questions?.length);
+        if (currentMgrFilter === "1") return s.year === "1";
+        if (currentMgrFilter === "2") return s.year === "2";
+        if (currentMgrFilter === "LIVE") return isLive;
+        return true;
+      });
+
+      grid.innerHTML = list.map(s => {
+        const ex = liveExams[s.key];
+        const isLive = Boolean(ex && Array.isArray(ex.questions) && ex.questions.length > 0);
+        return `
+          <div class="mgr-card ${isLive ? "live" : ""}">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <strong style="font-size:14px; color:#fde047;">${s.label}</strong>
+                <span class="${isLive ? "badge-live" : "badge-draft"}">${isLive ? `LIVE (${ex.questions.length} Qs)` : "Not Set"}</span>
+              </div>
+              <div style="font-size:11px; color:#7dd3fc; margin-top:3px;">${s.streams}</div>
+              ${isLive ? `
+                <div style="font-size:11.5px; color:#cbd5e1; margin-top:5px;">
+                  ${ex.topicName ? `📌 Topic: <strong>${ex.topicName}</strong><br>` : ""}
+                  ⏱️ ${Math.round((ex.durationSeconds || 600) / 60)}m • +${ex.marksPerQuestion}/-${ex.negativeMarks || 0} • ${ex.proctored === false ? "Practice" : "Proctored"}
+                  ${ex.singleAttempt ? " • 🔒 1-Attempt" : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+              ${isLive ? `
+                <button type="button" class="btn-sm mgr-edit" data-sub="${s.key}" style="background:#2563eb;">✏️ Edit</button>
+                <button type="button" class="btn-sm mgr-clone" data-sub="${s.key}" style="background:#7c3aed;">📋 Clone</button>
+                <button type="button" class="btn-sm mgr-reset" data-sub="${s.key}" style="background:#d97706;" title="Allow students to re-attempt">🔄 Reset Lock</button>
+                <button type="button" class="btn-sm mgr-print" data-sub="${s.key}" style="background:#059669;">🖨️ Print</button>
+                <button type="button" class="btn-sm mgr-del" data-sub="${s.key}" style="background:#7f1d1d;">🗑️</button>
+              ` : `
+                <button type="button" class="btn-sm mgr-create" data-sub="${s.key}" data-year="${s.year}" style="background:#334155;">➕ Create Exam</button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Create New -> Jump to Builder
+      grid.querySelectorAll(".mgr-create").forEach(btn => {
+        btn.addEventListener("click", () => {
+          yearSelect.value = btn.dataset.year;
+          populateSubjectDropdown(btn.dataset.year, btn.dataset.sub);
+          document.querySelector('.main-tab[data-tab="tab-builder"]').click();
+        });
+      });
+
+      // Load & Edit Live Exam
+      grid.querySelectorAll(".mgr-edit").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const subKey = btn.dataset.sub;
+          const ex = liveExams[subKey];
+          const meta = SUBJECTS_24.find(s => s.key === subKey);
+          if (!ex || !meta) return;
+
+          yearSelect.value = meta.year;
+          populateSubjectDropdown(meta.year, subKey);
+          document.getElementById("builder-topic").value = ex.topicName || "";
+          document.getElementById("builder-mins").value = Math.round((ex.durationSeconds || 600) / 60);
+          document.getElementById("builder-marks").value = ex.marksPerQuestion || 1;
+          document.getElementById("builder-neg").value = ex.negativeMarks || 0;
+          document.getElementById("builder-proctor").checked = ex.proctored !== false;
+          document.getElementById("builder-ai-exp").checked = ex.aiExplanationEnabled !== false;
+          document.getElementById("builder-shuffle").checked = ex.shuffleQuestions === true;
+          document.getElementById("builder-single-attempt").checked = ex.singleAttempt === true;
+          document.getElementById("builder-start-time").value = ex.scheduleStart || "";
+          document.getElementById("builder-end-time").value = ex.scheduleEnd || "";
+
+          examQueue = (ex.questions || []).map(sanitizeQuestionObject);
+          renderExamQueue();
+          document.querySelector('.main-tab[data-tab="tab-builder"]').click();
+          playSound("click");
+        });
+      });
+
+      // 1-Click Clone to Another Subject
+      grid.querySelectorAll(".mgr-clone").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const srcKey = btn.dataset.sub;
+          const validKeys = SUBJECTS_24.map(s => s.key).join(", ");
+          const targetKey = prompt(`Enter target subject key to clone ${srcKey} into:\n(${validKeys})`);
+          if (!targetKey || !SUBJECTS_24.some(s => s.key === targetKey.trim())) return;
+          const cleanTarget = targetKey.trim();
+          const cloned = { ...liveExams[srcKey], subject: cleanTarget, updatedAt: String(Date.now()) };
+          await set(ref(db, "exams/" + cleanTarget), cloned);
+          playSound("submit");
+          alert(`Cloned ${srcKey} into ${cleanTarget}!`);
+        });
+      });
+
+      // Reset Single-Attempt Lock for Re-Tests
+      grid.querySelectorAll(".mgr-reset").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const subKey = btn.dataset.sub;
+          const updated = { ...liveExams[subKey], updatedAt: String(Date.now()) };
+          await set(ref(db, "exams/" + subKey), updated);
+          playSound("submit");
+          alert(`🔄 Re-Test Unlocked for ${subKey}! Students can now take this exam again.`);
+        });
+      });
+
+      // Print Question Paper & Answer Key
+      grid.querySelectorAll(".mgr-print").forEach(btn => {
+        btn.addEventListener("click", () => openPrintableExam(btn.dataset.sub));
+      });
+
+      // Unpublish Exam
+      grid.querySelectorAll(".mgr-del").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const subKey = btn.dataset.sub;
+          if (confirm(`Unpublish and remove live exam for ${subKey}?`)) {
+            await remove(ref(db, "exams/" + subKey));
+          }
+        });
+      });
+    }
+
+    // Export & Restore All 24 Exams (.json)
+    document.getElementById("export-json-btn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(liveExams, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `TGMS_24Subjects_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+    });
+
+    document.getElementById("import-json-file").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (typeof imported !== "object" || !imported) throw new Error("Invalid backup file.");
+          if (confirm("Restore all exams from this backup file into Firebase?")) {
+            await set(ref(db, "exams"), imported);
+            playSound("submit");
+            alert("✅ All exams restored successfully!");
+          }
+        } catch (err) {
+          alert("❌ Restore failed: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+    // Printable Question Paper & Answer Key Generator
+    function openPrintableExam(subKey) {
+      const ex = liveExams[subKey];
+      const meta = SUBJECTS_24.find(s => s.key === subKey);
+      if (!ex || !meta) return;
+
+      const mins = Math.round((ex.durationSeconds || 600) / 60);
+      const maxMarks = ex.questions.length * (parseFloat(ex.marksPerQuestion) || 1);
+
+      const questionsHTML = ex.questions.map((item, i) => `
+        <div style="margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid #cbd5e1;">
+          ${item.passage ? `<div style="background:#f1f5f9; padding:8px; border-left:3px solid #334155; margin-bottom:6px; font-size:12.5px;"><strong>Passage:</strong> ${item.passage}</div>` : ""}
+          <p style="margin:0 0 6px; font-size:14px;"><strong>Q${i + 1}.</strong> ${item.q}</p>
+          ${item.diagram ? `<div style="margin:6px 0;">${item.diagram.startsWith("<svg") ? item.diagram : `<img src="${item.diagram}" style="max-height:150px;" />`}</div>` : ""}
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:13px;">
+            <div>(A) ${item.options[0]}</div>
+            <div>(B) ${item.options[1]}</div>
+            <div>(C) ${item.options[2]}</div>
+            <div>(D) ${item.options[3]}</div>
+          </div>
+        </div>
+      `).join("");
+
+      const keyHTML = ex.questions.map((item, i) =>
+        `<span style="display:inline-block; margin:3px 8px; font-size:12.5px;"><strong>Q${i + 1}:</strong> ${["A", "B", "C", "D"][item.answer]}</span>`
+      ).join("");
+
+      document.getElementById("print-area").innerHTML = `
+        <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:18px;">PM SHRI TELANGANA MODEL SCHOOL AND JR COLLEGE PEGADAPALLY</h2>
+          <p style="margin:4px 0; font-weight:700; font-size:14px;">${meta.label}${ex.topicName ? ` — ${ex.topicName}` : ""}</p>
+          <p style="margin:0; font-size:12.5px;">Time: ${mins} Mins &nbsp;|&nbsp; Max Marks: ${maxMarks} &nbsp;|&nbsp; Marking: +${ex.marksPerQuestion} / -${ex.negativeMarks || 0}</p>
+        </div>
+        ${questionsHTML}
+        <div style="margin-top:18px; padding:10px; background:#f8fafc; border:1px solid #94a3b8; border-radius:8px;">
+          <strong>🔑 Answer Key:</strong><br>${keyHTML}
+        </div>
+      `;
+
+      document.getElementById("print-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("trigger-print-btn").addEventListener("click", () => window.print());
+    document.getElementById("close-print-btn").addEventListener("click", () => {
+      document.getElementById("print-modal").classList.add("hidden");
+    });
+
+    // Live School Flash Notice Ticker Control
+    onValue(ref(db, "school_notice"), (snapshot) => {
+      const data = snapshot.val();
+      const statusEl = document.getElementById("notice-status");
+      if (data && data.active && data.message) {
+        document.getElementById("notice-input").value = data.message;
+        statusEl.textContent = `🟢 Live Notice Active: "${data.message}"`;
+      } else {
+        statusEl.textContent = "⚪ Notice ticker is currently hidden on student home.";
+      }
+    });
+
+    document.getElementById("publish-notice-btn").addEventListener("click", async () => {
+      const msg = document.getElementById("notice-input").value.trim();
+      if (!msg) return;
+      await set(ref(db, "school_notice"), { active: true, message: msg });
+      playSound("submit");
+    });
+
+    document.getElementById("hide-notice-btn").addEventListener("click", async () => {
+      await set(ref(db, "school_notice"), { active: false, message: "" });
+    });
+     // Live Student Exam Sessions Listener
+    onValue(ref(db, "exam_sessions"), (snapshot) => {
+      const rawObj = snapshot.val() || {};
+      allSessions = Object.entries(rawObj)
+        .map(([id, val]) => ({ id, ...val }))
+        .reverse();
+      renderMonitorAndAnalytics();
+    });
+
+    function renderMonitorAndAnalytics() {
+      const searchQ = document.getElementById("mon-search").value.trim().toLowerCase();
+      const classF = document.getElementById("mon-class-filter").value;
+      const statusF = document.getElementById("mon-status-filter").value;
+
+      const totalCount = allSessions.length;
+      const activeCount = allSessions.filter(s => s.status === "In Progress").length;
+      const subCount = allSessions.filter(s => s.status === "Submitted").length;
+      const flagCount = allSessions.filter(s => (s.status || "").includes("Flagged")).length;
+
+      document.getElementById("stat-total").textContent = totalCount;
+      document.getElementById("stat-active").textContent = activeCount;
+      document.getElementById("stat-sub").textContent = subCount;
+      document.getElementById("stat-flag").textContent = flagCount;
+
+      const filtered = allSessions.filter(s => {
+        if (searchQ && !(s.name || "").toLowerCase().includes(searchQ)) return false;
+        if (classF !== "ALL" && s.class !== classF) return false;
+        if (statusF === "FLAGGED" && !(s.status || "").includes("Flagged")) return false;
+        if (statusF === "In Progress" && s.status !== "In Progress") return false;
+        if (statusF === "Submitted" && s.status !== "Submitted") return false;
+        return true;
+      });
+
+      const tbody = document.getElementById("sessions-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8;">No matching student exam records found.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(s => {
+          const isFlagged = (s.status || "").includes("Flagged");
+          const subBreakdown = s.subjectScores
+            ? Object.entries(s.subjectScores).map(([k, v]) => `${k}: ${v.score}/${v.maxMarks}`).join(", ")
+            : (s.subject || "-");
+          return `
+            <tr class="${isFlagged ? "flagged-row" : ""}">
+              <td><strong>${s.name || "Unknown"}</strong><br><span style="font-size:11px; color:#94a3b8;">${s.startedAt || ""}</span></td>
+              <td>${s.class || "-"}</td>
+              <td>${subBreakdown}</td>
+              <td><strong style="color:#34d399;">${s.score ?? 0}</strong> / ${s.maxMarks ?? 0}</td>
+              <td>
+                <strong style="color:${isFlagged ? "#fb7185" : (s.status === "Submitted" ? "#34d399" : "#fde047")};">${s.status || "-"}</strong>
+                <div style="font-size:11px; color:#cbd5e1;">${s.reason || ""}</div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      renderTopperLeaderboard();
+      renderClassAnalytics();
+    }
+
+    ["mon-search", "mon-class-filter", "mon-status-filter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderMonitorAndAnalytics);
+      document.getElementById(id).addEventListener("change", renderMonitorAndAnalytics);
+    });
+
+    // Topper Leaderboard
+    function renderTopperLeaderboard() {
+      const filterVal = document.getElementById("topper-filter").value;
+      const valid = allSessions
+        .filter(s => s.status === "Submitted" && s.maxMarks > 0 && (filterVal === "ALL" || s.class === filterVal))
+        .map(s => ({ ...s, pct: Math.round(((s.score || 0) / s.maxMarks) * 100) }))
+        .sort((a, b) => b.pct - a.pct || (b.score || 0) - (a.score || 0))
+        .slice(0, 8);
+
+      const listEl = document.getElementById("topper-list");
+      if (!valid.length) {
+        listEl.innerHTML = `<p style="color:#94a3b8; font-size:12.5px;">No submitted exams in this category yet.</p>`;
+        return;
+      }
+
+      const medals = ["🥇", "🥈", "🥉"];
+      listEl.innerHTML = valid.map((s, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:rgba(30,41,59,0.85); border-radius:10px; margin-bottom:6px; border:1px solid #334155;">
+          <div>
+            <strong>${medals[idx] || `#${idx + 1}`} ${s.name}</strong>
+            <span style="font-size:11px; color:#7dd3fc;"> (${s.class})</span>
+          </div>
+          <div style="font-weight:800; color:#34d399; font-size:13px;">${s.score}/${s.maxMarks} (${s.pct}%)</div>
+        </div>
+      `).join("");
+    }
+    document.getElementById("topper-filter").addEventListener("change", renderTopperLeaderboard);
+
+    // Subject & Class Weak-Area Analytics
+    function renderClassAnalytics() {
+      const statsMap = {};
+      allSessions.forEach(s => {
+        if (!s.subjectScores) return;
+        Object.entries(s.subjectScores).forEach(([subKey, val]) => {
+          if (!val || !val.maxMarks) return;
+          if (!statsMap[subKey]) statsMap[subKey] = { count: 0, totalPct: 0 };
+          statsMap[subKey].count++;
+          statsMap[subKey].totalPct += ((val.score || 0) / val.maxMarks) * 100;
+        });
+      });
+
+      const entries = Object.entries(statsMap)
+        .map(([subKey, data]) => ({ subKey, count: data.count, avgPct: Math.round(data.totalPct / data.count) }))
+        .sort((a, b) => a.avgPct - b.avgPct);
+
+      const grid = document.getElementById("analytics-grid");
+      if (!entries.length) {
+        grid.innerHTML = `<p style="color:#94a3b8; font-size:12.5px;">Subject average percentages will appear once students submit exams.</p>`;
+        return;
+      }
+
+      grid.innerHTML = entries.map(e => `
+        <div style="padding:8px 10px; background:rgba(30,41,59,0.85); border-radius:10px; margin-bottom:6px; border-left:4px solid ${e.avgPct < 50 ? "#fb7185" : "#34d399"};">
+          <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+            <strong>${e.subKey} (${e.count} attempts)</strong>
+            <strong style="color:${e.avgPct < 50 ? "#fb7185" : "#34d399"};">Avg: ${e.avgPct}%</strong>
+          </div>
+          <div style="font-size:11px; color:#cbd5e1;">${e.avgPct < 50 ? "⚠️ Needs classroom revision" : "✅ Strong student accuracy"}</div>
+        </div>
+      `).join("");
+    }
+
+    // Export CSV Mark Sheet
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      if (!allSessions.length) return;
+      const rows = [["Student Name", "Class", "Subjects", "Score", "Max Marks", "Status", "Reason", "Submitted At"]];
+      allSessions.forEach(s => {
+        rows.push([
+          `"${(s.name || "").replace(/"/g, '""')}"`,
+          `"${s.class || ""}"`,
+          `"${s.subject || ""}"`,
+          s.score ?? 0,
+          s.maxMarks ?? 0,
+          `"${s.status || ""}"`,
+          `"${(s.reason || "").replace(/"/g, '""')}"`,
+          `"${s.submittedAt || ""}"`
+        ]);
+      });
+      const csvBlob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(csvBlob);
+      link.download = `TGMS_Exam_Marks_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+    });
+
+    document.getElementById("clear-sessions-btn").addEventListener("click", async () => {
+      if (confirm("Delete all student exam logs from Firebase?")) {
+        await remove(ref(db, "exam_sessions"));
+      }
+    });
+
+    // Student Portal Feedback Inbox Listener
+    onValue(ref(db, "portal_feedback"), (snapshot) => {
+      const raw = snapshot.val() || {};
+      allFeedback = Object.entries(raw).map(([id, val]) => ({ id, ...val })).reverse();
+      const listEl = document.getElementById("feedback-list");
+      const avgEl = document.getElementById("fb-avg-badge");
+
+      if (!allFeedback.length) {
+        avgEl.textContent = "";
+        listEl.innerHTML = `<p style="color:#94a3b8; font-size:13px;">No student portal reviews submitted yet.</p>`;
+        return;
+      }
+
+      const avg = (allFeedback.reduce((a, b) => a + (parseInt(b.rating) || 5), 0) / allFeedback.length).toFixed(1);
+      avgEl.textContent = `• Avg Rating: ${avg} ★ (${allFeedback.length} reviews)`;
+
+      listEl.innerHTML = allFeedback.map(f => `
+        <div class="q-item-card" style="border-left:4px solid #a855f7;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div>
+              <strong style="color:#fde047;">${f.name || "Student"}</strong>
+              <span style="font-size:11.5px; color:#7dd3fc;"> (${f.class || "-"} • ${f.subjects || "-"})</span>
+            </div>
+            <span style="background:rgba(245,158,11,0.25); border:1px solid #fbbf24; color:#fde047; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:800;">
+              ${"★".repeat(f.rating || 5)} (${f.rating || 5}/5)
+            </span>
+          </div>
+          <p style="margin:6px 0 4px; font-size:13.5px; color:#f8fafc;">${f.comment || ""}</p>
+          <div style="font-size:11px; color:#94a3b8;">${f.submittedAt || ""}</div>
+        </div>
+      `).join("");
+    });
+
+    document.getElementById("clear-feedback-btn").addEventListener("click", async () => {
+      if (confirm("Clear all student feedback messages?")) {
+        await remove(ref(db, "portal_feedback"));
+      }
+    });
+  </script>
+</body>
+</html>
